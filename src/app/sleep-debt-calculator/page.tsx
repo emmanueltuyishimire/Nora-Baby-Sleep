@@ -25,7 +25,7 @@ export default function SleepDebtCalculatorPage() {
           <Calculator className="w-8 h-8 text-primary" />
         </div>
         <h1 className="text-4xl font-bold tracking-tighter md:text-5xl lg:text-6xl font-headline">
-          Sleep Debt Calculator — Track &amp; Repay Your Sleep Deficit
+          Sleep Debt Calculator — Track & Repay Your Sleep Deficit
         </h1>
         <p className="max-w-3xl text-lg text-muted-foreground">
           Log your sleep, discover your sleep debt, and get personalized, AI-powered tips to reclaim your rest. Understand how much sleep you truly owe your body.
@@ -62,7 +62,7 @@ export default function SleepDebtCalculatorPage() {
         </p>
         <pre className="p-4 my-4 rounded-md bg-muted">
           <code className="font-code">
-            For each day:  Actual_Sleep_Hours = Wake_Time - Bed_Time
+            For each day:  Actual_Sleep_Hours = Wake_Time − Bed_Time
           </code>
         </pre>
         <p>
@@ -78,7 +78,7 @@ export default function SleepDebtCalculatorPage() {
         </p>
         <pre className="p-4 my-4 rounded-md bg-muted">
           <code className="font-code">
-            Total_Target_Sleep = Daily_Sleep_Target * 7
+            Total_Target_Sleep = Daily_Sleep_Target × 7
           </code>
         </pre>
         <p>
@@ -86,7 +86,7 @@ export default function SleepDebtCalculatorPage() {
         </p>
         <pre className="p-4 my-4 font-bold rounded-md bg-muted text-primary">
           <code className="font-code">
-            Weekly_Sleep_Debt = Total_Target_Sleep - Total_Actual_Sleep
+            Weekly_Sleep_Debt = Total_Target_Sleep − Total_Actual_Sleep
           </code>
         </pre>
         <p>
@@ -120,9 +120,9 @@ export default function SleepDebtCalculatorPage() {
             <p><strong>Inputs:</strong> Target = 8 hours. Weekday sleep: 23:30 to 05:30 (6 hrs). Weekend sleep: 23:00 to 07:00 (8 hrs).</p>
             <p><strong>Calculation:</strong></p>
             <ul className="pl-6 list-disc">
-                <li>Total Actual Sleep: (5 days * 6 hrs) + (2 days * 8 hrs) = 30 + 16 = 46 hours.</li>
-                <li>Total Target Sleep: 8 hours * 7 days = 56 hours.</li>
-                <li><strong>Sleep Debt: 56 - 46 = 10 hours.</strong></li>
+                <li>Total Actual Sleep: (5 days × 6 hrs) + (2 days × 8 hrs) = 30 + 16 = 46 hours.</li>
+                <li>Total Target Sleep: 8 hours × 7 days = 56 hours.</li>
+                <li><strong>Sleep Debt: 56 − 46 = 10 hours.</strong></li>
             </ul>
           </CardContent>
         </Card>
@@ -133,9 +133,9 @@ export default function SleepDebtCalculatorPage() {
             <p><strong>Inputs:</strong> Target = 7 hours. Mon-Thurs sleep: 02:00 to 07:00 (5 hrs). Fri-Sat sleep: 01:00 to 11:00 (10 hrs). Sun sleep: 23:00 to 07:00 (8 hrs).</p>
             <p><strong>Calculation:</strong></p>
             <ul className="pl-6 list-disc">
-                <li>Total Actual Sleep: (4 * 5) + (2 * 10) + 8 = 20 + 20 + 8 = 48 hours.</li>
-                <li>Total Target Sleep: 7 hours * 7 days = 49 hours.</li>
-                <li><strong>Sleep Debt: 49 - 48 = 1 hour.</strong></li>
+                <li>Total Actual Sleep: (4 × 5) + (2 × 10) + 8 = 20 + 20 + 8 = 48 hours.</li>
+                <li>Total Target Sleep: 7 hours × 7 days = 49 hours.</li>
+                <li><strong>Sleep Debt: 49 − 48 = 1 hour.</strong></li>
             </ul>
           </CardContent>
         </Card>
@@ -146,9 +146,9 @@ export default function SleepDebtCalculatorPage() {
             <p><strong>Inputs:</strong> Target = 9 hours. Weekday sleep: 22:00 to 07:00 (9 hrs). Weekend sleep: 22:00 to 08:00 (10 hrs).</p>
             <p><strong>Calculation:</strong></p>
             <ul className="pl-6 list-disc">
-                <li>Total Actual Sleep: (5 * 9) + (2 * 10) = 45 + 20 = 65 hours.</li>
-                <li>Total Target Sleep: 9 hours * 7 days = 63 hours.</li>
-                <li><strong>Sleep Debt: 63 - 65 = -2 hours (a 2-hour surplus).</strong></li>
+                <li>Total Actual Sleep: (5 × 9) + (2 × 10) = 45 + 20 = 65 hours.</li>
+                <li>Total Target Sleep: 9 hours × 7 days = 63 hours.</li>
+                <li><strong>Sleep Debt: 63 − 65 = -2 hours (a 2-hour surplus).</strong></li>
             </ul>
           </CardContent>
         </Card>
