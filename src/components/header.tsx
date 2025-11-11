@@ -13,9 +13,9 @@ const navLinks = [
 export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b backdrop-blur-sm bg-background/80">
-      <div className="container flex items-center justify-between h-16">
+      <div className="container flex items-center justify-between h-20">
         <Link href="/" className="flex items-center gap-2 mr-6">
-          <Image src="/logo.png" alt="Nora Baby Sleep Logo" width={40} height={40} className="w-10 h-10" />
+          <Image src="/logo.png" alt="Nora Baby Sleep Logo" width={56} height={56} className="w-14 h-14" />
           <span className="hidden text-xl font-bold sm:inline-block font-headline">Nora Baby Sleep</span>
         </Link>
         
@@ -41,7 +41,7 @@ export function Header() {
               <SheetContent side="left">
                 <div className="flex flex-col gap-6 mt-8">
                   <Link href="/" className="flex items-center gap-2 mb-4">
-                      <Image src="/logo.png" alt="Nora Baby Sleep Logo" width={40} height={40} className="w-10 h-10" />
+                      <Image src="/logo.png" alt="Nora Baby Sleep Logo" width={56} height={56} className="w-14 h-14" />
                       <span className="text-xl font-bold font-headline">Nora Baby Sleep</span>
                   </Link>
                   {navLinks.map(link => (
