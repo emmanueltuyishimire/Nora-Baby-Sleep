@@ -1,4 +1,4 @@
-import { Calculator, Percent, Recycle, Clock, Timer, Bed, Baby, CalendarDays, ToyBrick, ClipboardList, Hourglass } from "lucide-react";
+import { Calculator, Percent, Recycle, Clock, Timer, Bed, Baby, CalendarDays, ToyBrick, ClipboardList, Hourglass, TrendingUp, BatteryCharging, BrainCircuit, Sunrise, Plane, Coffee, Smartphone, TrendingDown, Eye, HelpCircle } from "lucide-react";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
@@ -74,6 +74,72 @@ const babySleepTools = [
     },
 ];
 
+const recoveryTools = [
+  {
+    title: "Sleep Recovery Calculator",
+    description: "Shows how many nights to recover from sleep loss.",
+    href: "/sleep-recovery-calculator",
+    icon: <TrendingUp className="w-8 h-8 text-primary" />,
+  },
+  {
+    title: "Nap Duration Calculator",
+    description: "Suggests best nap length (power nap vs full cycle).",
+    href: "/nap-duration-calculator",
+    icon: <BatteryCharging className="w-8 h-8 text-primary" />,
+  },
+  {
+    title: "Sleep Deprivation Impact Calculator",
+    description: "Estimates cognitive or mood loss from poor sleep.",
+    href: "/sleep-deprivation-impact-calculator",
+    icon: <BrainCircuit className="w-8 h-8 text-primary" />,
+  },
+  {
+    title: "Circadian Rhythm Calculator",
+    description: "Suggests ideal bedtime based on chronotype.",
+    href: "/circadian-rhythm-calculator",
+    icon: <Sunrise className="w-8 h-8 text-primary" />,
+  },
+  {
+    title: "Jet Lag Recovery Calculator",
+    description: "Estimates adjustment time for new time zones.",
+    href: "/jet-lag-recovery-calculator",
+    icon: <Plane className="w-8 h-8 text-primary" />,
+  },
+];
+
+const lifestyleTools = [
+  {
+    title: "Caffeine Cutoff Calculator",
+    description: "Suggests last safe time to consume caffeine.",
+    href: "/caffeine-cutoff-calculator",
+    icon: <Coffee className="w-8 h-8 text-primary" />,
+  },
+  {
+    title: "Screen Time Sleep Impact Calculator",
+    description: "Estimates sleep loss from device usage.",
+    href: "/screen-time-sleep-impact-calculator",
+    icon: <Smartphone className="w-8 h-8 text-primary" />,
+  },
+  {
+    title: "Sleep Productivity Loss Calculator",
+    description: "Measures work efficiency loss due to sleep deprivation.",
+    href: "/sleep-productivity-loss-calculator",
+    icon: <TrendingDown className="w-8 h-8 text-primary" />,
+  },
+  {
+    title: "Blue Light Exposure Calculator",
+    description: "Estimates sleep disruption from screen/LED exposure.",
+    href: "/blue-light-exposure-calculator",
+    icon: <Eye className="w-8 h-8 text-primary" />,
+  },
+  {
+    title: "Sleep Chronotype Quiz Calculator",
+    description: "Identifies if user is night owl or early bird.",
+    href: "/sleep-chronotype-quiz-calculator",
+    icon: <HelpCircle className="w-8 h-8 text-primary" />,
+  },
+];
+
 
 export default function Home() {
   return (
@@ -126,8 +192,43 @@ export default function Home() {
             </Link>
           ))}
         </div>
-        <div className="p-8 mt-6 text-center border rounded-lg border-dashed">
-            <p className="text-muted-foreground">More calculators coming soon...</p>
+      </div>
+
+      <div className="container max-w-5xl mt-16">
+        <h2 className="mb-8 text-3xl font-bold text-center font-headline">Recovery, Performance & Health</h2>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {recoveryTools.map((tool) => (
+            <Link key={tool.title} href={tool.href} className="flex">
+              <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
+                <CardHeader className="items-center text-center">
+                  <div className="p-3 mb-4 rounded-full bg-accent">
+                    {tool.icon}
+                  </div>
+                  <CardTitle>{tool.title}</CardTitle>
+                  <CardDescription>{tool.description}</CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <div className="container max-w-5xl mt-16">
+        <h2 className="mb-8 text-3xl font-bold text-center font-headline">Lifestyle & Habit Integration</h2>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {lifestyleTools.map((tool) => (
+            <Link key={tool.title} href={tool.href} className="flex">
+              <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
+                <CardHeader className="items-center text-center">
+                  <div className="p-3 mb-4 rounded-full bg-accent">
+                    {tool.icon}
+                  </div>
+                  <CardTitle>{tool.title}</CardTitle>
+                  <CardDescription>{tool.description}</CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+          ))}
         </div>
       </div>
     </div>
