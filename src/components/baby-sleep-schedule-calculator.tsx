@@ -89,7 +89,7 @@ export function BabySleepScheduleCalculator() {
 
     let feedCounter = 1;
 
-    for (let i = 0; i < dataForAge.wakeWindows.length -1; i++) {
+    for (let i = 0; i < dataForAge.napLengths.length; i++) {
         const wakeWindowMins = dataForAge.wakeWindows[i];
         
         // Nap time
