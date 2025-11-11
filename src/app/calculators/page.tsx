@@ -1,9 +1,31 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { sleepDurationTools, babySleepTools, recoveryTools, lifestyleTools } from '@/lib/calculator-links';
+import calculatorLinks from '@/lib/calculator-links';
 import JsonLd from '@/components/json-ld';
-import { Calculator } from 'lucide-react';
+import { Calculator, Percent, Recycle, Clock, Timer, Bed, Baby, CalendarDays, ToyBrick, ClipboardList, Hourglass, TrendingUp, BatteryCharging, BrainCircuit, Sunrise, Plane, Coffee, Smartphone } from 'lucide-react';
+import React from 'react';
+
+const iconMap: { [key: string]: React.ReactNode } = {
+    Calculator: <Calculator className="w-8 h-8 text-primary" />,
+    Percent: <Percent className="w-8 h-8 text-primary" />,
+    Recycle: <Recycle className="w-8 h-8 text-primary" />,
+    Clock: <Clock className="w-8 h-8 text-primary" />,
+    Timer: <Timer className="w-8 h-8 text-primary" />,
+    Bed: <Bed className="w-8 h-8 text-primary" />,
+    Baby: <Baby className="w-8 h-8 text-primary" />,
+    CalendarDays: <CalendarDays className="w-8 h-8 text-primary" />,
+    ToyBrick: <ToyBrick className="w-8 h-8 text-primary" />,
+    ClipboardList: <ClipboardList className="w-8 h-8 text-primary" />,
+    Hourglass: <Hourglass className="w-8 h-8 text-primary" />,
+    TrendingUp: <TrendingUp className="w-8 h-8 text-primary" />,
+    BatteryCharging: <BatteryCharging className="w-8 h-8 text-primary" />,
+    BrainCircuit: <BrainCircuit className="w-8 h-8 text-primary" />,
+    Sunrise: <Sunrise className="w-8 h-8 text-primary" />,
+    Plane: <Plane className="w-8 h-8 text-primary" />,
+    Coffee: <Coffee className="w-8 h-8 text-primary" />,
+    Smartphone: <Smartphone className="w-8 h-8 text-primary" />,
+};
 
 export const metadata: Metadata = {
   title: 'All Sleep Calculators — Nora Baby Sleep',
@@ -29,14 +51,16 @@ const breadcrumbSchema = {
   }]
 };
 
-const toolCategories = [
-    { title: 'Sleep Duration & Quality', tools: sleepDurationTools },
-    { title: 'Baby & Child Sleep', tools: babySleepTools },
-    { title: 'Recovery, Performance & Health', tools: recoveryTools },
-    { title: 'Lifestyle & Habit Integration', tools: lifestyleTools },
-];
-
 export default function CalculatorsPage() {
+    const { sleepDurationTools, babySleepTools, recoveryTools, lifestyleTools } = calculatorLinks;
+
+    const toolCategories = [
+        { title: 'Sleep Duration & Quality', tools: sleepDurationTools },
+        { title: 'Baby & Child Sleep', tools: babySleepTools },
+        { title: 'Recovery, Performance & Health', tools: recoveryTools },
+        { title: 'Lifestyle & Habit Integration', tools: lifestyleTools },
+    ];
+
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
@@ -63,7 +87,7 @@ export default function CalculatorsPage() {
                             <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
                             <CardHeader className="items-center text-center">
                                 <div className="p-3 mb-4 rounded-full bg-accent">
-                                {tool.icon}
+                                {iconMap[tool.icon]}
                                 </div>
                                 <CardTitle>{tool.title}</CardTitle>
                                 <CardDescription>{tool.description}</CardDescription>

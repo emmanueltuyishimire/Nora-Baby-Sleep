@@ -2,13 +2,30 @@ import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { SleepCalculator } from "@/components/sleep-calculator";
 import JsonLd from "@/components/json-ld";
-import {
-  sleepDurationTools,
-  babySleepTools,
-  recoveryTools,
-  lifestyleTools,
-} from '@/lib/calculator-links';
-import { Bed } from "lucide-react";
+import calculatorLinks from '@/lib/calculator-links';
+import { Bed, Calculator, Percent, Recycle, Clock, Timer, Baby, CalendarDays, ToyBrick, ClipboardList, Hourglass, TrendingUp, BatteryCharging, BrainCircuit, Sunrise, Plane, Coffee, Smartphone } from "lucide-react";
+import React from "react";
+
+const iconMap: { [key: string]: React.ReactNode } = {
+  Calculator: <Calculator className="w-8 h-8 text-primary" />,
+  Percent: <Percent className="w-8 h-8 text-primary" />,
+  Recycle: <Recycle className="w-8 h-8 text-primary" />,
+  Clock: <Clock className="w-8 h-8 text-primary" />,
+  Timer: <Timer className="w-8 h-8 text-primary" />,
+  Bed: <Bed className="w-8 h-8 text-primary" />,
+  Baby: <Baby className="w-8 h-8 text-primary" />,
+  CalendarDays: <CalendarDays className="w-8 h-8 text-primary" />,
+  ToyBrick: <ToyBrick className="w-8 h-8 text-primary" />,
+  ClipboardList: <ClipboardList className="w-8 h-8 text-primary" />,
+  Hourglass: <Hourglass className="w-8 h-8 text-primary" />,
+  TrendingUp: <TrendingUp className="w-8 h-8 text-primary" />,
+  BatteryCharging: <BatteryCharging className="w-8 h-8 text-primary" />,
+  BrainCircuit: <BrainCircuit className="w-8 h-8 text-primary" />,
+  Sunrise: <Sunrise className="w-8 h-8 text-primary" />,
+  Plane: <Plane className="w-8 h-8 text-primary" />,
+  Coffee: <Coffee className="w-8 h-8 text-primary" />,
+  Smartphone: <Smartphone className="w-8 h-8 text-primary" />,
+};
 
 const webPageSchema = {
   "@context": "https://schema.org",
@@ -30,6 +47,8 @@ const webPageSchema = {
 };
 
 export default function Home() {
+  const { sleepDurationTools, babySleepTools, recoveryTools, lifestyleTools } = calculatorLinks;
+  
   return (
     <>
       <JsonLd data={webPageSchema} />
@@ -62,7 +81,7 @@ export default function Home() {
                 <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
                   <CardHeader className="items-center text-center">
                     <div className="p-3 mb-4 rounded-full bg-accent">
-                      {tool.icon}
+                      {iconMap[tool.icon]}
                     </div>
                     <CardTitle>{tool.title}</CardTitle>
                     <CardDescription>{tool.description}</CardDescription>
@@ -81,7 +100,7 @@ export default function Home() {
                 <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
                   <CardHeader className="items-center text-center">
                     <div className="p-3 mb-4 rounded-full bg-accent">
-                      {tool.icon}
+                      {iconMap[tool.icon]}
                     </div>
                     <CardTitle>{tool.title}</CardTitle>
                     <CardDescription>{tool.description}</CardDescription>
@@ -100,7 +119,7 @@ export default function Home() {
                 <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
                   <CardHeader className="items-center text-center">
                     <div className="p-3 mb-4 rounded-full bg-accent">
-                      {tool.icon}
+                      {iconMap[tool.icon]}
                     </div>
                     <CardTitle>{tool.title}</CardTitle>
                     <CardDescription>{tool.description}</CardDescription>
@@ -119,7 +138,7 @@ export default function Home() {
                 <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
                   <CardHeader className="items-center text-center">
                     <div className="p-3 mb-4 rounded-full bg-accent">
-                      {tool.icon}
+                      {iconMap[tool.icon]}
                     </div>
                     <CardTitle>{tool.title}</CardTitle>
                     <CardDescription>{tool.description}</CardDescription>
