@@ -17,18 +17,14 @@ import {
 export async function analyzeScreenTimeImpact(
   input: ScreenTimeImpactInput
 ): Promise<ScreenTimeImpactOutput> {
-  const screenTimeImpactFlow = ai.defineFlow(
-    {
-      name: 'screenTimeImpactFlow',
-      inputSchema: ScreenTimeImpactInputSchema,
-      outputSchema: ScreenTimeImpactOutputSchema,
-    },
-    async input => {
-      const prompt = ai.definePrompt({
-        name: 'screenTimeImpactPrompt',
-        input: {schema: ScreenTimeImpactInputSchema},
-        output: {schema: ScreenTimeImpactOutputSchema},
-        prompt: `You are a sleep scientist and expert on the effects of blue light. A user has provided data on their screen time habits. Your task is to provide a detailed, science-backed analysis of how their habits are likely impacting their sleep.
+  return screenTimeImpactFlow(input);
+}
+
+const screenTimeImpactPrompt = ai.definePrompt({
+  name: 'screenTimeImpactPrompt',
+  input: {schema: ScreenTimeImpactInputSchema},
+  output: {schema: ScreenTimeImpactOutputSchema},
+  prompt: `You are a sleep scientist and expert on the effects of blue light. A user has provided data on their screen time habits. Your task is to provide a detailed, science-backed analysis of how their habits are likely impacting their sleep.
 
 User Data:
 - Total Daily Screen Time: {{totalScreenTime}}
@@ -53,10 +49,16 @@ IMPORTANT FORMATTING RULES:
 - Use clean HTML for formatting. Use paragraphs, bullet points, and lists for clarity.
 - For all bolding, you MUST use <strong>html tags</strong>. Do NOT use markdown asterisks (* or **).
 - For section titles, use a new paragraph with the title in <strong> tags. Do NOT use markdown hashtags (#).`,
-      });
-      const {output} = await prompt(input);
-      return output!;
-    }
-  );
-  return screenTimeImpactFlow(input);
-}
+});
+
+const screenTimeImpactFlow = ai.defineFlow(
+  {
+    name: 'screenTimeImpactFlow',
+    inputSchema: ScreenTimeImpactInputSchema,
+    outputSchema: ScreenTimeImpactOutputSchema,
+  },
+  async input => {
+    const {output} = await screenTimeImpactPrompt(input);
+    return output!;
+  }
+);

@@ -6,6 +6,19 @@ import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { ThemeProvider } from '@/components/theme-provider';
 import JsonLd from '@/components/json-ld';
+import { Lora, Inter } from 'next/font/google';
+
+const lora = Lora({ 
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-lora',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://norababysleep.store'),
@@ -48,13 +61,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
       </head>
-      <body className={cn('font-body antialiased min-h-screen bg-background text-foreground')}>
+      <body className={cn('font-body antialiased min-h-screen bg-background text-foreground', inter.variable, lora.variable)}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

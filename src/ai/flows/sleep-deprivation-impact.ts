@@ -17,18 +17,14 @@ import {
 export async function analyzeSleepDeprivationImpact(
   input: SleepDeprivationImpactInput
 ): Promise<SleepDeprivationImpactOutput> {
-  const sleepDeprivationImpactFlow = ai.defineFlow(
-    {
-      name: 'sleepDeprivationImpactFlow',
-      inputSchema: SleepDeprivationImpactInputSchema,
-      outputSchema: SleepDeprivationImpactOutputSchema,
-    },
-    async input => {
-      const prompt = ai.definePrompt({
-        name: 'sleepDeprivationImpactPrompt',
-        input: {schema: SleepDeprivationImpactInputSchema},
-        output: {schema: SleepDeprivationImpactOutputSchema},
-        prompt: `You are a sleep science and neuroscience expert. A user has provided information about their sleep deprivation and the symptoms they are experiencing. Your task is to provide a detailed analysis of how their sleep debt is likely impacting their cognitive function, mood, and physical well-being.
+  return sleepDeprivationImpactFlow(input);
+}
+
+const sleepDeprivationImpactPrompt = ai.definePrompt({
+  name: 'sleepDeprivationImpactPrompt',
+  input: {schema: SleepDeprivationImpactInputSchema},
+  output: {schema: SleepDeprivationImpactOutputSchema},
+  prompt: `You are a sleep science and neuroscience expert. A user has provided information about their sleep deprivation and the symptoms they are experiencing. Your task is to provide a detailed analysis of how their sleep debt is likely impacting their cognitive function, mood, and physical well-being.
 
 User Data:
 - Sleep Debt: {{sleepDebt}} hours
@@ -47,12 +43,16 @@ IMPORTANT FORMATTING RULES:
 - Use clean HTML for formatting. Use paragraphs and bullet points for clarity.
 - For all bolding, you MUST use <strong>html tags</strong>. Do NOT use markdown asterisks (* or **).
 - For section titles, use a new paragraph with the title in <strong> tags. Do NOT use markdown hashtags (#).`,
-      });
+});
 
-      const {output} = await prompt(input);
-      return output!;
-    }
-  );
-
-  return sleepDeprivationImpactFlow(input);
-}
+const sleepDeprivationImpactFlow = ai.defineFlow(
+  {
+    name: 'sleepDeprivationImpactFlow',
+    inputSchema: SleepDeprivationImpactInputSchema,
+    outputSchema: SleepDeprivationImpactOutputSchema,
+  },
+  async input => {
+    const {output} = await sleepDeprivationImpactPrompt(input);
+    return output!;
+  }
+);

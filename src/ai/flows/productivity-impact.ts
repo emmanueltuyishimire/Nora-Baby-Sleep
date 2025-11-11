@@ -18,18 +18,14 @@ import {
 export async function analyzeProductivityImpact(
   input: ProductivityImpactInput
 ): Promise<ProductivityImpactOutput> {
-  const productivityImpactFlow = ai.defineFlow(
-    {
-      name: 'productivityImpactFlow',
-      inputSchema: ProductivityImpactInputSchema,
-      outputSchema: ProductivityImpactOutputSchema,
-    },
-    async input => {
-      const prompt = ai.definePrompt({
-        name: 'productivityImpactPrompt',
-        input: {schema: ProductivityImpactInputSchema},
-        output: {schema: ProductivityImpactOutputSchema},
-        prompt: `You are an occupational psychologist and sleep science expert. A user has provided data about their sleep habits and self-reported productivity issues. Your task is to provide a detailed, science-backed analysis of how their sleep is likely impacting their work performance.
+  return productivityImpactFlow(input);
+}
+
+const productivityImpactPrompt = ai.definePrompt({
+  name: 'productivityImpactPrompt',
+  input: {schema: ProductivityImpactInputSchema},
+  output: {schema: ProductivityImpactOutputSchema},
+  prompt: `You are an occupational psychologist and sleep science expert. A user has provided data about their sleep habits and self-reported productivity issues. Your task is to provide a detailed, science-backed analysis of how their sleep is likely impacting their work performance.
 
 User Data:
 - Average Hours Slept Per Night: {{avgSleepHours}}
@@ -53,10 +49,16 @@ IMPORTANT FORMATTING RULES:
 - Use clean HTML for formatting. Use paragraphs, bullet points, and lists for clarity.
 - For all bolding, you MUST use <strong>html tags</strong>. Do NOT use markdown asterisks (* or **).
 - For section titles, use a new paragraph with the title in <strong> tags. Do NOT use markdown hashtags (#).`,
-      });
-      const {output} = await prompt(input);
-      return output!;
-    }
-  );
-  return productivityImpactFlow(input);
-}
+});
+
+const productivityImpactFlow = ai.defineFlow(
+  {
+    name: 'productivityImpactFlow',
+    inputSchema: ProductivityImpactInputSchema,
+    outputSchema: ProductivityImpactOutputSchema,
+  },
+  async input => {
+    const {output} = await productivityImpactPrompt(input);
+    return output!;
+  }
+);

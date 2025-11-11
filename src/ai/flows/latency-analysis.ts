@@ -17,18 +17,14 @@ import {
 export async function analyzeSleepLatency(
   input: LatencyAnalysisInput
 ): Promise<LatencyAnalysisOutput> {
-  const latencyAnalysisFlow = ai.defineFlow(
-    {
-      name: 'latencyAnalysisFlow',
-      inputSchema: LatencyAnalysisInputSchema,
-      outputSchema: LatencyAnalysisOutputSchema,
-    },
-    async input => {
-      const prompt = ai.definePrompt({
-        name: 'latencyAnalysisPrompt',
-        input: {schema: LatencyAnalysisInputSchema},
-        output: {schema: LatencyAnalysisOutputSchema},
-        prompt: `You are a sleep science expert. Analyze the user's sleep latency based on the provided data.
+  return latencyAnalysisFlow(input);
+}
+
+const latencyAnalysisPrompt = ai.definePrompt({
+  name: 'latencyAnalysisPrompt',
+  input: {schema: LatencyAnalysisInputSchema},
+  output: {schema: LatencyAnalysisOutputSchema},
+  prompt: `You are a sleep science expert. Analyze the user's sleep latency based on the provided data.
   Provide a concise, HTML-formatted analysis (2-4 paragraphs) explaining how their habits likely impact their sleep latency.
   
   User Data:
@@ -50,11 +46,16 @@ export async function analyzeSleepLatency(
   - Format the output as clean HTML. Use paragraphs and bullet points if needed.
   - For all bolding, you MUST use <strong>html tags</strong>. Do NOT use markdown asterisks (* or **).
   - Do NOT use markdown hashtags (#) for titles.`,
-      });
+});
 
-      const {output} = await prompt(input);
-      return output!;
-    }
-  );
-  return latencyAnalysisFlow(input);
-}
+const latencyAnalysisFlow = ai.defineFlow(
+  {
+    name: 'latencyAnalysisFlow',
+    inputSchema: LatencyAnalysisInputSchema,
+    outputSchema: LatencyAnalysisOutputSchema,
+  },
+  async input => {
+    const {output} = await latencyAnalysisPrompt(input);
+    return output!;
+  }
+);
