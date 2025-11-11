@@ -127,12 +127,6 @@ const lifestyleTools = [
     icon: <TrendingDown className="w-8 h-8 text-primary" />,
   },
   {
-    title: "Blue Light Exposure Calculator",
-    description: "Estimates sleep disruption from screen/LED exposure.",
-    href: "/blue-light-exposure-calculator",
-    icon: <Eye className="w-8 h-8 text-primary" />,
-  },
-  {
     title: "Sleep Chronotype Quiz Calculator",
     description: "Identifies if user is night owl or early bird.",
     href: "/sleep-chronotype-quiz-calculator",
