@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function SleepDebtCalculatorPage() {
   return (
-    <div className="flex flex-col items-center w-full px-4 py-8 md:py_12">
+    <div className="flex flex-col items-center w-full px-4 py-8 md:py-12">
       <div className="container flex flex-col items-center gap-8 text-center">
         <div className="p-3 rounded-full bg-accent">
           <Calculator className="w-8 h-8 text-primary" />
@@ -94,7 +94,7 @@ export default function SleepDebtCalculatorPage() {
         </p>
         <pre className="p-4 my-4 rounded-md bg-muted text-primary">
           <code className="font-code">
-            &lt;strong&gt;Weekly_Sleep_Debt = Total_Target_Sleep − Total_Actual_Sleep&lt;/strong&gt;
+            <strong>Weekly_Sleep_Debt = Total_Target_Sleep − Total_Actual_Sleep</strong>
           </code>
         </pre>
         <p>
@@ -168,6 +168,30 @@ export default function SleepDebtCalculatorPage() {
         <p className="mt-4">
           Beyond parenting, anyone can use this tool to enhance performance and health. Are you feeling groggy and unproductive at work? Quantifying your sleep debt can provide the motivation to adjust your habits. Use the results to set a more consistent bedtime, perhaps with the help of the <Link href="/wake-up-time-calculator">Wake-Up Time Calculator</Link> to ensure you wake up refreshed. For those recovering from illness or intense physical training, ensuring you have a sleep surplus is key to recovery. By monitoring your sleep debt, you can make informed decisions to improve your focus, mood, and overall health.
         </p>
+
+        <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Quick Hacks & Tips</h3>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Problem</TableHead>
+              <TableHead>Solution</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell><strong>You have a large sleep debt but can't sleep more at night.</strong></TableCell>
+              <TableCell>Incorporate short "power naps" during the day. A 20-minute nap can boost alertness without causing grogginess. Use the <Link href="/nap-duration-calculator">Nap Duration Calculator</Link> to find the perfect nap length.</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell><strong>Your baby or toddler's sleep is inconsistent.</strong></TableCell>
+              <TableCell>Focus on total sleep in a 24-hour period, not just one long stretch. Sum up all naps and nighttime sleep. If the total is consistently below the recommended range for their age, they are accumulating a sleep debt.</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell><strong>Weekends throw off your whole schedule.</strong></TableCell>
+              <TableCell>Try to limit "sleeping in" to no more than 1-2 hours past your usual wake-up time. This helps repay some debt without completely disrupting your internal clock (circadian rhythm).</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Common Mistakes & How to Avoid Them</h3>
         <Table>

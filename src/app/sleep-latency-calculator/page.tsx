@@ -2,7 +2,6 @@
 
 import { Timer } from "lucide-react";
 import Link from "next/link";
-import { Metadata } from 'next';
 import {
   Accordion,
   AccordionContent,
@@ -19,13 +18,6 @@ import {
 } from "@/components/ui/table";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SleepLatencyCalculator } from "@/components/sleep-latency-calculator";
-
-// This metadata would be used in a server component layout if this page were not a client component.
-// For client components, metadata should be handled in parent layouts or via the new Metadata API hooks if applicable.
-// export const metadata: Metadata = {
-//   title: "Sleep Latency Calculator — How Long to Fall Asleep?",
-//   description: "Measure your sleep onset latency—the exact time it takes you to transition from wakefulness to sleep. Optimize your bedtime routine for more efficient and restorative rest.",
-// };
 
 export default function SleepLatencyCalculatorPage() {
   return (
@@ -134,10 +126,30 @@ export default function SleepLatencyCalculatorPage() {
         <p className="mt-4">
          For adults, a consistently long sleep latency is a red flag for insomnia. By tracking this metric, you can test the effectiveness of interventions like reducing caffeine intake (use the <Link href="/caffeine-cutoff-calculator">Caffeine Cutoff Calculator</Link>) or establishing a relaxing pre-sleep routine. Conversely, falling asleep too quickly isn't always a good sign; it often indicates you're not getting enough sleep overall. Pairing this tool with the <Link href="/sleep-cycle-calculator">Sleep Cycle Calculator</Link> can help you create a schedule that gives you both sufficient quantity and quality of sleep.
         </p>
-
-        <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Quick Hacks & Tips</h3>
-        <p>If you're struggling with falling asleep, here are some quick tips. <strong>Problem:</strong> You lie in bed for over 30 minutes with your mind racing. <strong>Hack:</strong> Get out of bed. Go to a different room and do something calming, like reading a book under dim light, for 15-20 minutes until you feel sleepy again. This prevents your brain from associating your bed with wakeful anxiety. <strong>Problem:</strong> Your child fights bedtime for an hour every night. <strong>Hack:</strong> Implement a "bedtime fading" technique. Start bedtime 30 minutes later than usual for a few nights until they fall asleep quickly, then gradually move it earlier by 10-15 minutes every few days. This aligns their bedtime with their natural sleep window. You can use the <Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link> to find your target.</p>
         
+        <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Quick Hacks & Tips</h3>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Problem</TableHead>
+              <TableHead>Solution</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell><strong>Mind is racing in bed for over 30 mins.</strong></TableCell>
+              <TableCell>Get out of bed. Do something calming in a different room (e.g., read under dim light) for 15-20 minutes until you feel sleepy. This breaks the brain's association of your bed with wakeful anxiety.</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell><strong>Child fights bedtime for an hour every night.</strong></TableCell>
+              <TableCell>Try "bedtime fading." Start their bedtime 30 minutes later for a few nights until they fall asleep quickly. Then, gradually move it earlier by 10-15 minutes every few days to align with their natural sleep window. Use the <Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link> to find your target.</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell><strong>You fall asleep almost instantly (&lt;5 mins).</strong></TableCell>
+              <TableCell>This is a sign of sleep debt. Use the <Link href="/sleep-debt-calculator">Sleep Debt Calculator</Link> to see how much sleep you're missing and prioritize getting more sleep, even if it's just an extra 15-30 minutes per night.</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Common Mistakes & How to Avoid Them</h3>
         <Table>

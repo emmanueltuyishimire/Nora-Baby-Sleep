@@ -136,11 +136,35 @@ export default function SleepEfficiencyCalculatorPage() {
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Real-Life Use Cases</h3>
         <p>
-          The Sleep Efficiency Calculator is a versatile tool with powerful applications for various aspects of life. For parents, it provides a crucial metric for both their own well-being and their child's. A chronically low efficiency score in a parent can be a sign of burnout, highlighting the need for support or a change in the sleep schedule. For a baby, tracking sleep efficiency can help identify if they are struggling to link sleep cycles, which might be addressed by adjusting their routine with insights from the <Link href="/baby-sleep-schedule-calculator">Baby Sleep Schedule Calculator</Link>. A consistently low efficiency (e.g., below 80%) is a strong indicator that it might be time to consult a pediatrician or sleep consultant.
+          The Sleep Efficiency Calculator is a versatile tool with powerful applications for various aspects of life. For parents, it provides a crucial metric for both their own well-being and their child's. A chronically low efficiency score in a parent can be a sign of burnout, highlighting the need for support or a change in the sleep schedule. For a baby, tracking sleep efficiency can help you identify if they are struggling to link sleep cycles, which might be addressed by adjusting their routine with insights from the <Link href="/baby-sleep-schedule-calculator">Baby Sleep Schedule Calculator</Link>. A consistently low efficiency (e.g., below 80%) is a strong indicator that it might be time to consult a pediatrician or sleep consultant.
         </p>
         <p className="mt-4">
           Beyond parenting, adults can use this tool to optimize their health and performance. If you feel tired despite spending 8 hours in bed, your efficiency score can reveal the truth. A low score might encourage you to improve your "sleep hygiene" by avoiding caffeine late in the day (check our <Link href="/caffeine-cutoff-calculator">Caffeine Cutoff Calculator</Link>) or reducing screen time before bed (see the <Link href="/blue-light-exposure-calculator">Blue Light Exposure Calculator</Link>). By tracking your efficiency over time, you can measure the impact of lifestyle changes and build a routine that maximizes the restorative power of your sleep.
         </p>
+
+        <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Quick Hacks & Tips</h3>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Problem</TableHead>
+              <TableHead>Solution</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell><strong>Sleep efficiency is low due to long sleep latency.</strong></TableCell>
+              <TableCell>Create a "wind-down" routine for 30-60 mins before bed. Avoid screens, dim the lights, and do a calming activity like reading. Use our <Link href="/sleep-latency-calculator">Sleep Latency Calculator</Link> to track improvements.</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell><strong>Frequent nighttime awakenings are ruining your score.</strong></TableCell>
+              <TableCell>Assess your sleep environment. Is it dark, quiet, and cool? Blackout curtains or a white noise machine can make a huge difference. Also, check the <Link href="/caffeine-cutoff-calculator">Caffeine Cutoff Calculator</Link> to ensure evening drinks aren't the culprit.</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell><strong>You feel groggy despite a good efficiency score.</strong></TableCell>
+              <TableCell>You might be waking up in the middle of a deep sleep cycle. Use the <Link href="/sleep-cycle-calculator">Sleep Cycle Calculator</Link> to align your alarm with the end of a cycle, which can lead to feeling much more refreshed.</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Common Mistakes & How to Avoid Them</h3>
         <Table>
