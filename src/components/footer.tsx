@@ -12,7 +12,7 @@ export function Footer() {
   return (
     <footer className="w-full py-6 mt-auto border-t">
       <div className="container text-center text-muted-foreground">
-        <p>&copy; {year} Nora Sleep. All rights reserved.</p>
+        <p>&copy; {year} norababysleep.store. All rights reserved.</p>
       </div>
     </footer>
   );
