@@ -6,8 +6,8 @@ import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 
 export const metadata: Metadata = {
-  title: 'Nora Baby Sleep - Sleep Calculators & Trackers',
-  description: 'Explore 20+ free tools to optimize your sleep, naps, and recovery. Understand your sleep debt, efficiency, and cycles to improve your overall wellness.',
+  title: 'Sleep Debt Calculator — Track Your Baby’s & Your Sleep Accurately',
+  description: 'Estimate your accumulated sleep deficit based on your weekly sleep. Understand your sleep debt, efficiency, and cycles to improve your overall wellness.',
 };
 
 export default function RootLayout({
