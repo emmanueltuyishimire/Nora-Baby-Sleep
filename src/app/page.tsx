@@ -121,10 +121,10 @@ const lifestyleTools = [
     icon: <Smartphone className="w-8 h-8 text-primary" />,
   },
   {
-    title: "Sleep Productivity Loss Calculator",
+    title: "Sleep & Productivity Calculator",
     description: "Measures work efficiency loss due to sleep deprivation.",
     href: "/sleep-productivity-loss-calculator",
-    icon: <TrendingDown className="w-8 h-8 text-primary" />,
+    icon: <BrainCircuit className="w-8 h-8 text-primary" />,
   },
   {
     title: "Sleep Chronotype Quiz Calculator",

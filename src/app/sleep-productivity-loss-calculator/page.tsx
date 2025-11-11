@@ -1,4 +1,4 @@
-import { TrendingDown } from "lucide-react";
+import { BrainCircuit } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from 'next';
 import {
@@ -19,7 +19,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SleepProductivityLossCalculator } from "@/components/sleep-productivity-loss-calculator";
 
 export const metadata: Metadata = {
-  title: "Sleep Productivity Loss Calculator — Quantify the Cost of Poor Sleep",
+  title: "Sleep & Productivity Calculator — Quantify the Cost of Poor Sleep",
   description: "Get a personalized, AI-driven analysis of how your sleep habits are impacting your focus, creativity, and productivity at work. Understand and reverse the effects of sleep debt.",
 };
 
@@ -29,7 +29,7 @@ export default function SleepProductivityLossCalculatorPage() {
     <div className="flex flex-col items-center w-full px-4 py-8 md:py-12">
       <div className="container flex flex-col items-center gap-8 text-center">
         <div className="p-3 rounded-full bg-accent">
-          <TrendingDown className="w-8 h-8 text-primary" />
+          <BrainCircuit className="w-8 h-8 text-primary" />
         </div>
         <h1 className="text-4xl font-bold tracking-tighter md:text-5xl lg:text-6xl font-headline">
           Sleep & Productivity Calculator
@@ -47,7 +47,7 @@ export default function SleepProductivityLossCalculatorPage() {
         <h2 className="mb-4 text-3xl font-bold text-center font-headline">The Unseen Anchor on Your Career</h2>
         
         <p>
-          In a culture that often treats sleep as a luxury rather than a biological necessity, millions of professionals are unknowingly sabotaging their own success. The primary pain point isn't just feeling tired; it's the tangible, frustrating consequences that show up at work: the "brain fog" that descends during an important meeting, the inability to focus on a complex task, the creative wellspring that suddenly runs dry, and the embarrassing, avoidable errors. You might be working longer hours but achieving less, feeling stuck in a cycle of inefficiency. This is why we created the <strong>Sleep Productivity Loss Calculator</strong>. It's an advanced AI tool designed to draw a clear, undeniable line between your sleep patterns and your professional performance. By analyzing your sleep quantity, consistency, and your specific work-related struggles, it provides a personalized, science-backed report that explains *why* you're feeling unproductive. It's the first step to transforming your sleep from a liability into your ultimate productivity tool, best used after you've quantified your deficit with our <Link href="/sleep-debt-calculator">Sleep Debt Calculator</Link>.
+          In a culture that often treats sleep as a luxury rather than a biological necessity, millions of professionals are unknowingly sabotaging their own success. The primary pain point isn't just feeling tired; it's the tangible, frustrating consequences that show up at work: the "brain fog" that descends during an important meeting, the inability to focus on a complex task, the creative wellspring that suddenly runs dry, and the embarrassing, avoidable errors. You might be working longer hours but achieving less, feeling stuck in a cycle of inefficiency. This is why we created the <strong>Sleep & Productivity Calculator</strong>. It's an advanced AI tool designed to draw a clear, undeniable line between your sleep patterns and your professional performance. By analyzing your sleep quantity, consistency, and your specific work-related struggles, it provides a personalized, science-backed report that explains *why* you're feeling unproductive. It's the first step to transforming your sleep from a liability into your ultimate productivity tool, best used after you've quantified your deficit with our <Link href="/sleep-debt-calculator">Sleep Debt Calculator</Link>.
         </p>
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">How the Calculator Works</h3>
@@ -141,6 +141,63 @@ export default function SleepProductivityLossCalculatorPage() {
         <p className="mt-4">
          It also serves as a powerful corporate wellness tool. Managers can encourage their teams to use it to understand the importance of rest. An employee could even use their personalized report to have a constructive conversation about workload or flexible hours, framed around performance optimization rather than just complaints. For entrepreneurs and freelancers, who set their own schedules, this calculator is a guide to structuring their days for maximum output. A "Night Owl" creative might learn to stop forcing unproductive early mornings and instead schedule their most important creative work in the evening, aligning their work with their body's natural peak.
         </p>
+
+        <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Quick Hacks & Tips</h3>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Problem</TableHead>
+              <TableHead>Solution</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell><strong>You feel an afternoon slump and can't focus.</strong></TableCell>
+              <TableCell>Instead of powering through, take a strategic 20-minute "power nap." Use our <Link href="/nap-duration-calculator">Nap Duration Calculator</Link> to time it perfectly. It can dramatically improve focus and alertness for the rest of the workday.</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell><strong>You're a Night Owl in a Morning Lark's world.</strong></TableCell>
+              <TableCell>Get bright sunlight for 15 minutes immediately upon waking. This is the most powerful signal to help reset your internal clock and improve morning alertness. If possible, save your most complex tasks for the afternoon.</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell><strong>You're too stressed from work to fall asleep.</strong></TableCell>
+              <TableCell>Create a "work shutdown" ritual at the end of your day. Write down tomorrow's to-do list, close your laptop, and mentally disengage. Follow this with a screen-free wind-down routine for at least 30 minutes before bed.</TableCell>
+            </TableRow>
+             <TableRow>
+              <TableCell><strong>You rely on caffeine to get through the day.</strong></TableCell>
+              <TableCell>Caffeine masks sleepiness but doesn't restore cognitive function. Use it strategically. Use our <Link href="/caffeine-cutoff-calculator">Caffeine Cutoff Calculator</Link> to find your ideal last-call time to prevent it from disrupting your sleep.</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+
+        <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Common Mistakes & How to Avoid Them</h3>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Mistake</TableHead>
+              <TableHead>Why It Happens</TableHead>
+              <TableHead>Correction</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell>Working in Bed</TableCell>
+              <TableCell>People try to squeeze in a few last emails, blurring the line between work and rest.</TableCell>
+              <TableCell>Your brain should associate your bed with sleep only. Make a strict rule: your bedroom is a work-free zone. This strengthens the psychological association and improves sleep quality.</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>The "Sleep When I'm Dead" Mentality</TableCell>
+              <TableCell>Hustle culture often glorifies sleep deprivation as a sign of dedication.</TableCell>
+              <TableCell>Reframe sleep as a core component of performance, not an obstacle to it. Use the data from this calculator to prove that more sleep leads to higher quality, more efficient work.</TableCell>
+            </TableRow>
+             <TableRow>
+              <TableCell>Ignoring Circadian Rhythms</TableCell>
+              <TableCell>A Night Owl tries to force themselves to be productive at 8 AM, leading to frustration.</TableCell>
+              <TableCell>Understand your chronotype with our <Link href="/circadian-rhythm-calculator">Circadian Rhythm Calculator</Link>. Work *with* your body's natural energy peaks and troughs, not against them. Schedule your day accordingly.</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+
 
         <Accordion type="single" collapsible className="w-full mt-8">
           <AccordionItem value="item-1">
