@@ -1,9 +1,10 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { FileText } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Terms and Conditions — Nora Baby Sleep',
-  description: 'Read the terms and conditions for using Nora Baby Sleep.',
+  description: 'Read the Terms and Conditions for using the Nora Baby Sleep website and tools.',
 };
 
 export default function TermsAndConditionsPage() {
@@ -22,46 +23,65 @@ export default function TermsAndConditionsPage() {
         </p>
         
         <p>
-            Please read these Terms and Conditions ("Terms") carefully before using the norababysleep.com website (the "Service") operated by Nora Baby Sleep ("us", "we", or "our").
-        </p>
-
-        <p className='p-4 text-center border rounded-lg bg-muted'>
-            <strong>Note:</strong> This is a template for Terms and Conditions. It is not legal advice. You must replace this content with your own official terms, drafted in consultation with a legal professional.
+            Welcome to Nora Baby Sleep (the "Service"), operated by norababysleep.store ("we", "us", or "our"). These Terms and Conditions ("Terms") govern your use of our website located at norababysleep.com and the tools and information provided therein. Please read these Terms carefully before using our Service.
         </p>
 
         <h2 className="font-headline">1. Acceptance of Terms</h2>
         <p>
-            By accessing and using our Service, you accept and agree to be bound by these Terms. If you disagree with any part of the terms, then you may not access the Service.
+            By accessing or using the Service, you agree to be bound by these Terms and our <Link href="/privacy-policy">Privacy Policy</Link>. If you do not agree with any part of these Terms, you must not use the Service. Your continued use of the Service constitutes your acceptance of these Terms, which may be updated by us from time to time.
         </p>
 
-        <h2 className="font-headline">2. Use of Tools and Information</h2>
+        <h2 className="font-headline">2. Description of Service</h2>
         <p>
-            The calculators, guides, and all other content on this website are for informational and educational purposes only. They are not intended as a substitute for professional medical advice, diagnosis, or treatment. Please see our <a href="/disclaimer">Disclaimer</a> for more information.
+            Nora Baby Sleep provides a suite of free, online calculators, educational guides, and AI-powered analytical tools designed to help users better understand sleep health for themselves and their families. These tools are for informational and educational purposes only.
         </p>
 
-        <h2 className="font-headline">3. Intellectual Property</h2>
+        <h2 className="font-headline">3. Disclaimer: Not Medical Advice</h2>
         <p>
-            The Service and its original content, features, and functionality are and will remain the exclusive property of Nora Baby Sleep and its licensors.
+            <strong>The most critical point for you to understand is that our Service does not provide medical advice.</strong> The content, calculators, AI-generated analyses, and any other information on this website are not intended to be a substitute for professional medical advice, diagnosis, or treatment. Our tools provide generalized information and calculations based on established sleep science averages and user-provided data.
+        </p>
+        <p>
+            Always seek the advice of a qualified health provider (such as a physician, pediatrician, or sleep specialist) with any questions you may have regarding a medical condition or the health and well-being of yourself or your child. Never disregard professional medical advice or delay in seeking it because of something you have read on this website. For a complete understanding of our limitations, please review our full <Link href="/disclaimer">Disclaimer</Link>.
+        </p>
+
+        <h2 className="font-headline">4. Use of AI-Powered Tools</h2>
+        <p>
+            Several of our calculators use third-party generative artificial intelligence (AI) to provide personalized analyses based on the data you provide. While these tools are designed to offer helpful insights, you acknowledge that:
+        </p>
+        <ul className="list-disc">
+            <li>AI-generated content may contain inaccuracies or errors. It is not guaranteed to be correct, complete, or up-to-date.</li>
+            <li>The analyses are automated and do not represent the opinion of a human medical professional.</li>
+            <li>Your use of AI-powered tools is at your own risk. The input data you provide is processed as described in our <Link href="/privacy-policy">Privacy Policy</Link>.</li>
+        </ul>
+
+        <h2 className="font-headline">5. User Conduct and Responsibilities</h2>
+        <p>
+            You agree to use the Service only for lawful purposes. You are responsible for the accuracy of the data you input into the calculators. You agree not to use the Service in any way that could damage, disable, or impair the Service or interfere with any other party's use of the Service.
+        </p>
+
+        <h2 className="font-headline">6. Intellectual Property</h2>
+        <p>
+            The Service and all of its original content, including but not limited to the text, graphics, logos, icons, calculators, tools, and the arrangement thereof, are the exclusive property of norababysleep.store and are protected by international copyright, trademark, and other intellectual property laws. You may not reproduce, distribute, modify, or create derivative works of any part of the Service without our express written permission.
         </p>
         
-        <h2 className="font-headline">4. Limitation of Liability</h2>
+        <h2 className="font-headline">7. Limitation of Liability</h2>
         <p>
-            In no event shall Nora Baby Sleep, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the Service.
+            In no event shall norababysleep.store, its owners, employees, or affiliates be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, damages for loss of profits, data, use, goodwill, or other intangible losses, resulting from (i) your access to or use of or inability to access or use the Service; (ii) any conduct or content of any third party on the Service; (iii) any content obtained from the Service; and (iv) unauthorized access, use or alteration of your transmissions or content, whether based on warranty, contract, tort (including negligence) or any other legal theory, whether or not we have been informed of the possibility of such damage.
         </p>
 
-        <h2 className="font-headline">5. Governing Law</h2>
+        <h2 className="font-headline">8. Governing Law</h2>
         <p>
-            These Terms shall be governed and construed in accordance with the laws of [Your Jurisdiction], without regard to its conflict of law provisions.
+            These Terms shall be governed and construed in accordance with the laws of the jurisdiction in which norababysleep.store is based, without regard to its conflict of law provisions.
         </p>
         
-        <h2 className="font-headline">6. Changes to Terms</h2>
+        <h2 className="font-headline">9. Changes to Terms</h2>
         <p>
-            We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will provide at least 30 days' notice prior to any new terms taking effect.
+            We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material, we will provide at least 30 days' notice prior to any new terms taking effect by updating the "Last Updated" date on this page. What constitutes a material change will be determined at our sole discretion.
         </p>
 
-        <h2 className="font-headline">7. Contact Us</h2>
+        <h2 className="font-headline">10. Contact Us</h2>
         <p>
-            If you have any questions about these Terms, please <a href="/contact">contact us</a>.
+            If you have any questions about these Terms, please <Link href="/contact">contact us</Link>.
         </p>
       </div>
     </div>
