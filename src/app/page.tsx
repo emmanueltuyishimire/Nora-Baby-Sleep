@@ -1,8 +1,8 @@
-import { Calculator, Percent, Recycle, Clock, Timer, Bed } from "lucide-react";
+import { Calculator, Percent, Recycle, Clock, Timer, Bed, Baby, CalendarDays, ToyBrick, ClipboardList, Hourglass } from "lucide-react";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
-const tools = [
+const sleepDurationTools = [
   {
     title: "Sleep Debt Calculator",
     description: "Estimate your accumulated sleep deficit based on your weekly sleep.",
@@ -41,6 +41,40 @@ const tools = [
   },
 ];
 
+const babySleepTools = [
+    {
+        title: "Baby Nap Calculator",
+        description: "Suggests nap duration and timing by age.",
+        href: "/baby-nap-calculator",
+        icon: <Baby className="w-8 h-8 text-primary" />,
+    },
+    {
+        title: "Baby Sleep Schedule Calculator",
+        description: "Generates daily sleep-wake routines.",
+        href: "/baby-sleep-schedule-calculator",
+        icon: <CalendarDays className="w-8 h-8 text-primary" />,
+    },
+    {
+        title: "Toddler Sleep Calculator",
+        description: "Calculates total daily sleep for toddlers.",
+        href: "/toddler-sleep-calculator",
+        icon: <ToyBrick className="w-8 h-8 text-primary" />,
+    },
+    {
+        title: "Newborn Sleep Tracker Calculator",
+        description: "Logs total daily sleep time for newborns.",
+        href: "/newborn-sleep-tracker",
+        icon: <ClipboardList className="w-8 h-8 text-primary" />,
+    },
+    {
+        title: "Bedtime by Age Calculator",
+        description: "Recommends ideal bedtime for infants to teens.",
+        href: "/bedtime-by-age-calculator",
+        icon: <Hourglass className="w-8 h-8 text-primary" />,
+    },
+];
+
+
 export default function Home() {
   return (
     <div className="flex flex-col items-center w-full px-4 py-8 md:py-12">
@@ -59,7 +93,7 @@ export default function Home() {
       <div className="container max-w-5xl mt-16">
         <h2 className="mb-8 text-3xl font-bold text-center font-headline">Sleep Duration & Quality</h2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {tools.map((tool) => (
+          {sleepDurationTools.map((tool) => (
             <Link key={tool.title} href={tool.href} className="flex">
               <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
                 <CardHeader className="items-center text-center">
@@ -72,6 +106,28 @@ export default function Home() {
               </Card>
             </Link>
           ))}
+        </div>
+      </div>
+
+      <div className="container max-w-5xl mt-16">
+        <h2 className="mb-8 text-3xl font-bold text-center font-headline">Baby &amp; Child Sleep</h2>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {babySleepTools.map((tool) => (
+            <Link key={tool.title} href={tool.href} className="flex">
+              <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
+                <CardHeader className="items-center text-center">
+                  <div className="p-3 mb-4 rounded-full bg-accent">
+                    {tool.icon}
+                  </div>
+                  <CardTitle>{tool.title}</CardTitle>
+                  <CardDescription>{tool.description}</CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+          ))}
+        </div>
+        <div className="p-8 mt-6 text-center border rounded-lg border-dashed">
+            <p className="text-muted-foreground">More calculators coming soon...</p>
         </div>
       </div>
     </div>
