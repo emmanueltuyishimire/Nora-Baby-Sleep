@@ -4,27 +4,15 @@
  * @fileOverview Analyzes sleep latency based on user habits and provides personalized feedback.
  *
  * - analyzeSleepLatency - A function that analyzes sleep latency.
- * - LatencyAnalysisInput - The input type for the analyzeSleepLatency function.
- * - LatencyAnalysisOutput - The return type for the analyzeSleepLatency function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
-
-const LatencyAnalysisInputSchema = z.object({
-  latency: z.number().describe('The user\'s sleep latency in minutes.'),
-  ageGroup: z.string().describe('The user\'s age group.'),
-  caffeine: z.string().describe('Caffeine consumption before bed.'),
-  screenTime: z.string().describe('Screen time in the hour before bed.'),
-  lightLevel: z.string().describe('The light level in the bedroom.'),
-  stressLevel: z.string().describe('The user\'s perceived stress level.'),
-});
-export type LatencyAnalysisInput = z.infer<typeof LatencyAnalysisInputSchema>;
-
-const LatencyAnalysisOutputSchema = z.object({
-  analysis: z.string().describe('A markdown-formatted analysis of the user\'s sleep latency based on their habits.'),
-});
-export type LatencyAnalysisOutput = z.infer<typeof LatencyAnalysisOutputSchema>;
+import {
+  LatencyAnalysisInputSchema,
+  LatencyAnalysisOutputSchema,
+  type LatencyAnalysisInput,
+  type LatencyAnalysisOutput,
+} from '@/ai/schemas/latency-analysis';
 
 export async function analyzeSleepLatency(
   input: LatencyAnalysisInput

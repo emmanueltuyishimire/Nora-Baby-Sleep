@@ -4,23 +4,15 @@
  * @fileOverview Generates personalized sleep tips based on sleep debt and habits.
  *
  * - generatePersonalizedSleepTips - A function that generates personalized sleep tips.
- * - PersonalizedSleepTipsInput - The input type for the generatePersonalizedSleepTips function.
- * - PersonalizedSleepTipsOutput - The return type for the generatePersonalizedSleepTips function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
-
-const PersonalizedSleepTipsInputSchema = z.object({
-  sleepDebt: z.number().describe('The user\'s current sleep debt in hours.'),
-  sleepHabits: z.string().describe('A description of the user\'s sleep habits.'),
-});
-export type PersonalizedSleepTipsInput = z.infer<typeof PersonalizedSleepTipsInputSchema>;
-
-const PersonalizedSleepTipsOutputSchema = z.object({
-  tips: z.array(z.string()).describe('An array of personalized sleep tips.'),
-});
-export type PersonalizedSleepTipsOutput = z.infer<typeof PersonalizedSleepTipsOutputSchema>;
+import {
+  PersonalizedSleepTipsInputSchema,
+  PersonalizedSleepTipsOutputSchema,
+  type PersonalizedSleepTipsInput,
+  type PersonalizedSleepTipsOutput,
+} from '@/ai/schemas/personalized-sleep-tips';
 
 export async function generatePersonalizedSleepTips(
   input: PersonalizedSleepTipsInput

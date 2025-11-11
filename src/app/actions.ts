@@ -1,8 +1,13 @@
 'use server';
 
-import { generatePersonalizedSleepTips, PersonalizedSleepTipsInput } from '@/ai/flows/personalized-sleep-tips';
-import { analyzeSleepLatency, LatencyAnalysisInput } from '@/ai/flows/latency-analysis';
-import { analyzeSleepDeprivationImpact, SleepDeprivationImpactInput } from '@/ai/flows/sleep-deprivation-impact';
+import { generatePersonalizedSleepTips } from '@/ai/flows/personalized-sleep-tips';
+import { type PersonalizedSleepTipsInput } from '@/ai/schemas/personalized-sleep-tips';
+
+import { analyzeSleepLatency } from '@/ai/flows/latency-analysis';
+import { type LatencyAnalysisInput } from '@/ai/schemas/latency-analysis';
+
+import { analyzeSleepDeprivationImpact } from '@/ai/flows/sleep-deprivation-impact';
+import { type SleepDeprivationImpactInput } from '@/ai/schemas/sleep-deprivation-impact';
 
 export async function getSleepTips(input: PersonalizedSleepTipsInput) {
   try {
