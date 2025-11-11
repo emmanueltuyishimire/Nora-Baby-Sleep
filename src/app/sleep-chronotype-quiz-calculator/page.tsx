@@ -1,24 +1,24 @@
-import { HelpCircle } from "lucide-react";
+'use client';
 
-export default function SleepChronotypeQuizCalculatorPage() {
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { LoaderCircle } from 'lucide-react';
+
+export default function SleepChronotypeQuizRedirectPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    router.replace('/circadian-rhythm-calculator');
+  }, [router]);
+
   return (
-    <div className="flex flex-col items-center w-full px-4 py-8 md:py-12">
+    <div className="flex flex-col items-center justify-center w-full min-h-[50vh] px-4 py-8 md:py-12">
       <div className="container flex flex-col items-center gap-8 text-center">
-        <div className="p-3 rounded-full bg-accent">
-          <HelpCircle className="w-8 h-8 text-primary" />
-        </div>
-        <h1 className="text-4xl font-bold tracking-tighter md:text-5xl lg:text-6xl font-headline">
-          Sleep Chronotype Quiz Calculator
-        </h1>
+        <LoaderCircle className="w-12 h-12 text-primary animate-spin" />
+        <h1 className="text-2xl font-bold tracking-tighter md:text-3xl">Redirecting...</h1>
         <p className="max-w-2xl text-lg text-muted-foreground">
-          Identifies if user is night owl or early bird. This tool is coming soon!
+          The Chronotype Quiz has been merged with our Circadian Rhythm Calculator. Redirecting you now...
         </p>
-      </div>
-
-      <div className="container max-w-5xl mt-12">
-        <div className="p-8 text-center border rounded-lg border-dashed">
-          <p className="text-muted-foreground">Calculator coming soon...</p>
-        </div>
       </div>
     </div>
   );

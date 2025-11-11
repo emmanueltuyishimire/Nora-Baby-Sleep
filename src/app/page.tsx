@@ -61,7 +61,7 @@ const babySleepTools = [
         icon: <ToyBrick className="w-8 h-8 text-primary" />,
     },
     {
-        title: "Newborn Sleep Tracker Calculator",
+        title: "Newborn Sleep Tracker",
         description: "Logs total daily sleep time for newborns.",
         href: "/newborn-sleep-tracker",
         icon: <ClipboardList className="w-8 h-8 text-primary" />,
@@ -95,7 +95,7 @@ const recoveryTools = [
   },
   {
     title: "Circadian Rhythm Calculator",
-    description: "Suggests ideal bedtime based on chronotype.",
+    description: "Discover if you are a night owl or an early bird.",
     href: "/circadian-rhythm-calculator",
     icon: <Sunrise className="w-8 h-8 text-primary" />,
   },
@@ -125,12 +125,6 @@ const lifestyleTools = [
     description: "Measures work efficiency loss due to sleep deprivation.",
     href: "/sleep-productivity-loss-calculator",
     icon: <BrainCircuit className="w-8 h-8 text-primary" />,
-  },
-  {
-    title: "Sleep Chronotype Quiz Calculator",
-    description: "Identifies if user is night owl or early bird.",
-    href: "/sleep-chronotype-quiz-calculator",
-    icon: <HelpCircle className="w-8 h-8 text-primary" />,
   },
 ];
 
