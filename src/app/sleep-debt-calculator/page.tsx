@@ -16,6 +16,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Sleep Debt Calculator — Accurately Track Baby & Parent Sleep",
+  description: "Calculate your family's sleep deficit with our evidence-based Sleep Debt Calculator. Log sleep schedules, get AI-powered advice, and improve overall wellness.",
+};
+
 
 export default function SleepDebtCalculatorPage() {
   return (
