@@ -1,4 +1,4 @@
-import {z} from 'genkit';
+import {z} from 'zod';
 
 export const ProductivityImpactInputSchema = z.object({
   avgSleepHours: z.string().describe('The user\'s self-reported average hours of sleep per night.'),
@@ -14,6 +14,6 @@ export const ProductivityImpactOutputSchema = z.object({
       'A detailed, HTML-formatted analysis of how sleep patterns are impacting workplace productivity, with actionable advice.'
     ),
 });
-export type ProductivityimpactOutput = z.infer<
+export type ProductivityImpactOutput = z.infer<
   typeof ProductivityImpactOutputSchema
 >;

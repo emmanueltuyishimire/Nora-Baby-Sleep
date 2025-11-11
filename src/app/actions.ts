@@ -1,19 +1,29 @@
 'use server';
 
-import { generatePersonalizedSleepTips } from '@/ai/flows/personalized-sleep-tips';
-import { type PersonalizedSleepTipsInput } from '@/ai/schemas/personalized-sleep-tips';
+import {
+  generatePersonalizedSleepTips,
+  type PersonalizedSleepTipsInput,
+} from '@/ai/flows/personalized-sleep-tips';
 
-import { analyzeSleepLatency } from '@/ai/flows/latency-analysis';
-import { type LatencyAnalysisInput } from '@/ai/schemas/latency-analysis';
+import {
+  analyzeSleepLatency,
+  type LatencyAnalysisInput,
+} from '@/ai/flows/latency-analysis';
 
-import { analyzeSleepDeprivationImpact } from '@/ai/flows/sleep-deprivation-impact';
-import { type SleepDeprivationImpactInput } from '@/ai/schemas/sleep-deprivation-impact';
+import {
+  analyzeSleepDeprivationImpact,
+  type SleepDeprivationImpactInput,
+} from '@/ai/flows/sleep-deprivation-impact';
 
-import { analyzeScreenTimeImpact } from '@/ai/flows/screen-time-impact';
-import { type ScreenTimeImpactInput } from '@/ai/schemas/screen-time-impact';
+import {
+  analyzeScreenTimeImpact,
+  type ScreenTimeImpactInput,
+} from '@/ai/flows/screen-time-impact';
 
-import { analyzeProductivityImpact } from '@/ai/flows/productivity-impact';
-import { type ProductivityImpactInput } from '@/ai/schemas/productivity-impact';
+import {
+  analyzeProductivityImpact,
+  type ProductivityImpactInput,
+} from '@/ai/flows/productivity-impact';
 
 export async function getSleepTips(input: PersonalizedSleepTipsInput) {
   try {

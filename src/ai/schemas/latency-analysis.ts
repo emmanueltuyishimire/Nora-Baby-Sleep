@@ -1,4 +1,4 @@
-import {z} from 'genkit';
+import {z} from 'zod';
 
 export const LatencyAnalysisInputSchema = z.object({
   latency: z.number().describe("The user's sleep latency in minutes."),

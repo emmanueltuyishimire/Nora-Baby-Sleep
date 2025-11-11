@@ -1,4 +1,4 @@
-import {z} from 'genkit';
+import {z} from 'zod';
 
 export const ScreenTimeImpactInputSchema = z.object({
   totalScreenTime: z.string().describe('Total hours of daily screen time.'),

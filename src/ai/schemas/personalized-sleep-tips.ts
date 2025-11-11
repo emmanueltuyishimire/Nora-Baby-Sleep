@@ -1,4 +1,4 @@
-import {z} from 'genkit';
+import {z} from 'zod';
 
 export const PersonalizedSleepTipsInputSchema = z.object({
   sleepDebt: z.number().describe("The user's current sleep debt in hours."),
