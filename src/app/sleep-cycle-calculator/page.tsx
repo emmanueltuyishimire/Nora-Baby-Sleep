@@ -53,12 +53,13 @@ export default function SleepCycleCalculatorPage() {
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">How the Calculator Works</h3>
         <p>
-          The Sleep Cycle Calculator uses established principles of sleep science to reverse-engineer your ideal sleep schedule. The core logic is based on two key factors: the average duration of a human sleep cycle and the average time it takes to fall asleep (known as sleep latency).
+          The Sleep Cycle Calculator uses established principles of sleep science to reverse-engineer your ideal sleep schedule. The core logic is based on two key factors: the average duration of a human sleep cycle and the average time it takes to fall asleep (known as sleep latency). It is now enhanced with age-specific recommendations to ensure the suggested sleep duration aligns with clinical guidelines.
         </p>
         <p>
           <strong>Input Requirements:</strong>
         </p>
         <ul className="pl-6 list-disc">
+          <li><strong>Age Group:</strong> Select the age group to tailor the number of recommended sleep cycles to clinical guidelines.</li>
           <li><strong>Calculation Goal:</strong> You can choose whether you want to find the best time to wake up or the best time to go to bed.</li>
           <li><strong>Bedtime or Wake-Up Time:</strong> Based on your goal, you will input either your desired bedtime or your target wake-up time.</li>
         </ul>
@@ -66,7 +67,7 @@ export default function SleepCycleCalculatorPage() {
           <strong>Internal Logic & Formula:</strong>
         </p>
         <p>
-         The calculator assumes that the average person takes about <strong>15 minutes</strong> to fall asleep and that each sleep cycle lasts approximately <strong>90 minutes</strong>. The tool then calculates several optimal times by adding or subtracting multiples of these 90-minute cycles.
+         The calculator assumes that the average person takes about <strong>15 minutes</strong> to fall asleep and that each sleep cycle lasts approximately <strong>90 minutes</strong>. The tool then calculates several optimal times by adding or subtracting multiples of these 90-minute cycles, personalized for the selected age group.
         </p>
         <p>When calculating wake-up times:</p>
         <pre className="p-4 my-4 rounded-md bg-muted">
@@ -75,7 +76,7 @@ export default function SleepCycleCalculatorPage() {
           </code>
         </pre>
         <p>
-          Where 'N' is the number of sleep cycles (e.g., 4, 5, or 6 for 6, 7.5, or 9 hours of sleep, respectively). The calculator provides you with several options, allowing you to aim for a shorter or longer night's rest.
+          Where 'N' is the number of recommended sleep cycles for the age group (e.g., 5-6 for adults, 6-7 for school-age children).
         </p>
         <p>When calculating bedtimes:</p>
         <pre className="p-4 my-4 rounded-md bg-muted">
@@ -89,8 +90,9 @@ export default function SleepCycleCalculatorPage() {
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Features of the Sleep Cycle Tool</h3>
         <ul className="pl-6 list-disc">
+          <li><strong>Age-Specific Recommendations:</strong> Automatically suggests the optimal number of sleep cycles based on guidelines for newborns, infants, adults, and more.</li>
           <li><strong>Dual Calculation Mode:</strong> Choose to either calculate your ideal wake-up time from your bedtime or find the best bedtime based on your desired wake-up time.</li>
-          <li><strong>Multiple Suggestions:</strong> The tool provides several optimal times, corresponding to different numbers of sleep cycles (e.g., 4, 5, 6 cycles), giving you flexibility.</li>
+          <li><strong>Multiple Suggestions:</strong> The tool provides several optimal times, corresponding to different numbers of sleep cycles, giving you flexibility.</li>
           <li><strong>Based on Sleep Science:</strong> The calculations are grounded in the well-established 90-minute sleep cycle theory and account for average sleep latency.</li>
           <li><strong>Actionable Results:</strong> Instantly see a list of times, so you can set your alarm with confidence.</li>
           <li><strong>Mobile-Friendly Design:</strong> Plan your sleep on the go, from any device.</li>
@@ -98,37 +100,37 @@ export default function SleepCycleCalculatorPage() {
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Step-by-Step Instructions</h3>
         <ol className="pl-6 list-decimal">
-          <li><strong>Select Your Goal:</strong> At the top of the calculator, choose either "I want to wake up at" or "I need to wake up at".</li>
+          <li><strong>Select Your Age Group:</strong> Choose the appropriate age range from the dropdown menu to tailor the recommendations.</li>
+          <li><strong>Select Your Goal:</strong> At the top of the calculator, choose either "I want to go to bed at..." or "I need to wake up at...".</li>
           <li><strong>Input Your Time:</strong> Use the time selector to set either the time you plan to go to bed or the time you need to wake up.</li>
           <li><strong>Calculate:</strong> Click the "Calculate" button.</li>
-          <li><strong>View Your Results:</strong> The calculator will display a list of optimal times. If you calculated wake-up times, it will show you the best times to set your alarm. If you calculated bedtimes, it will show you the best times to go to sleep.</li>
+          <li><strong>View Your Results:</strong> The calculator will display a list of optimal times based on the recommended number of sleep cycles for the selected age group.</li>
         </ol>
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Worked Examples</h3>
         <Card className="my-4">
-          <CardHeader><CardTitle>Example 1: The Early Riser</CardTitle></CardHeader>
+          <CardHeader><CardTitle>Example 1: The Early Riser (Adult)</CardTitle></CardHeader>
           <CardContent>
-            <p><strong>Scenario:</strong> A user needs to wake up at <strong>6:30 AM</strong> for work and wants to know the best time to go to bed.</p>
-            <p><strong>Inputs:</strong> Goal = "I need to wake up at", Time = 06:30.</p>
-            <p><strong>Calculation & Results:</strong> The calculator works backward from 6:30 AM, subtracting 90-minute cycles and the 15-minute sleep latency.
+            <p><strong>Scenario:</strong> An adult needs to wake up at <strong>6:30 AM</strong> for work and wants to know the best time to go to bed.</p>
+            <p><strong>Inputs:</strong> Age Group = "Adults (26–64 years)", Goal = "I need to wake up at", Time = 06:30.</p>
+            <p><strong>Calculation & Results:</strong> The calculator works backward from 6:30 AM, targeting 5-6 sleep cycles (7.5-9 hours).
             </p>
             <ul className="pl-6 list-disc">
                 <li>For 6 cycles (9 hours of sleep): Go to bed at <strong>9:15 PM</strong>.</li>
                 <li>For 5 cycles (7.5 hours of sleep): Go to bed at <strong>10:45 PM</strong>.</li>
-                <li>For 4 cycles (6 hours of sleep): Go to bed at <strong>12:15 AM</strong>.</li>
             </ul>
           </CardContent>
         </Card>
         <Card className="my-4">
-          <CardHeader><CardTitle>Example 2: The Night Owl</CardTitle></CardHeader>
+          <CardHeader><CardTitle>Example 2: The Teenager's Schedule</CardTitle></CardHeader>
           <CardContent>
-            <p><strong>Scenario:</strong> Someone plans to go to bed around <strong>11:30 PM</strong> and wants to know when they should set their alarm.</p>
-            <p><strong>Inputs:</strong> Goal = "I want to wake up at" (based on bedtime), Time = 23:30.</p>
-            <p><strong>Calculation & Results:</strong> The calculator adds 15 minutes for sleep latency, then adds 90-minute cycles.
+            <p><strong>Scenario:</strong> A teenager plans to go to bed around <strong>11:00 PM</strong> and wants to know when to set their alarm to feel refreshed for school.</p>
+            <p><strong>Inputs:</strong> Age Group = "Teenagers (14–17 years)", Goal = "I want to go to bed at", Time = 23:00.</p>
+            <p><strong>Calculation & Results:</strong> The calculator adds 15 minutes for sleep latency, then targets 5-6 cycles (8-10 hours).
             </p>
              <ul className="pl-6 list-disc">
-                <li>For 5 cycles (7.5 hours of sleep): Wake up at <strong>7:15 AM</strong>.</li>
-                <li>For 6 cycles (9 hours of sleep): Wake up at <strong>8:45 AM</strong>.</li>
+                <li>For 6 cycles (9 hours of sleep): Wake up at <strong>8:15 AM</strong>.</li>
+                <li>For 5 cycles (7.5 hours of sleep): Wake up at <strong>6:45 AM</strong>.</li>
             </ul>
           </CardContent>
         </Card>
@@ -136,7 +138,7 @@ export default function SleepCycleCalculatorPage() {
           <CardHeader><CardTitle>Example 3: The Parent Planning a Full Night's Rest</CardTitle></CardHeader>
           <CardContent>
              <p><strong>Scenario:</strong> A parent of a toddler knows their child will likely sleep through the night. They want to get 8 hours of recommended sleep and need to wake up at <strong>7:00 AM</strong>.</p>
-            <p><strong>Inputs:</strong> Goal = "I need to wake up at", Time = 07:00.</p>
+            <p><strong>Inputs:</strong> Age Group = "Adults (26–64 years)", Goal = "I need to wake up at", Time = 07:00.</p>
             <p><strong>Calculation & Results:</strong> The tool suggests aiming for 5 sleep cycles (7.5 hours) or 6 cycles (9 hours). To get close to 8 hours, the user chooses 5 cycles.</p>
              <ul className="pl-6 list-disc">
                 <li>Recommended Bedtime for 5 cycles: <strong>11:15 PM</strong>. (This gives them 7.5 hours of sleep, which is within the 7-9 hour recommendation for adults).</li>
@@ -213,7 +215,7 @@ export default function SleepCycleCalculatorPage() {
           <AccordionItem value="item-5">
             <AccordionTrigger>Can I use this for my baby or toddler?</AccordionTrigger>
             <AccordionContent>
-              Children's sleep cycles are shorter (around 45-60 minutes). While this calculator is designed for adults and teenagers, the principle of waking at the end of a cycle still applies. For scheduling a child's sleep, our <Link href="/baby-sleep-schedule-calculator">Baby Sleep Schedule Calculator</Link> is a more appropriate tool.
+              Yes, this calculator is now designed for all age groups. Children's sleep cycles are shorter (around 45-60 minutes), but this tool approximates by recommending a higher number of 90-minute cycles to meet their total sleep needs. For detailed scheduling, our <Link href="/baby-sleep-schedule-calculator">Baby Sleep Schedule Calculator</Link> is a more appropriate tool.
             </AccordionContent>
           </AccordionItem>
         </Accordion>

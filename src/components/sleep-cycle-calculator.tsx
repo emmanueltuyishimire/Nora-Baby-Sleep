@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { addMinutes, format, subMinutes } from 'date-fns';
-import { ArrowRight, Bed, Clock, Recycle } from 'lucide-react';
+import { Recycle, User } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -19,11 +19,38 @@ import {
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
-import { Separator } from './ui/separator';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+
+const ageGroups = [
+  'Newborns (0–3 months)',
+  'Infants (4–11 months)',
+  'Toddlers (1–2 years)',
+  'Preschoolers (3–5 years)',
+  'School-age children (6–13 years)',
+  'Teenagers (14–17 years)',
+  'Young adults (18–25 years)',
+  'Adults (26–64 years)',
+  'Older adults (65+ years)',
+] as const;
+
+// Recommended cycles to match sleep hour guidelines (1.5h per cycle)
+const recommendedCycles = {
+  'Newborns (0–3 months)': { from: 9, to: 11 }, // 13.5h - 16.5h
+  'Infants (4–11 months)': { from: 8, to: 10 }, // 12h - 15h
+  'Toddlers (1–2 years)': { from: 7, to: 9 }, // 10.5h - 13.5h
+  'Preschoolers (3–5 years)': { from: 7, to: 8 }, // 10.5h - 12h
+  'School-age children (6–13 years)': { from: 6, to: 7 }, // 9h - 10.5h
+  'Teenagers (14–17 years)': { from: 5, to: 6 }, // 7.5h - 9h
+  'Young adults (18–25 years)': { from: 5, to: 6 }, // 7.5h - 9h
+  'Adults (26–64 years)': { from: 5, to: 6 }, // 7.5h - 9h
+  'Older adults (65+ years)': { from: 5, to: 5 }, // 7.5h
+};
+
 
 type CalculationMode = 'bedtime' | 'wakeup';
 
 const formSchema = z.object({
+  ageGroup: z.enum(ageGroups),
   mode: z.enum(['bedtime', 'wakeup']),
   time: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, "Invalid time format"),
 });
@@ -43,6 +70,7 @@ export function SleepCycleCalculator() {
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      ageGroup: 'Adults (26–64 years)',
       mode: 'wakeup',
       time: '23:00',
     },
@@ -56,12 +84,14 @@ export function SleepCycleCalculator() {
     const sleepLatency = 15; // Average time to fall asleep
     const cycleLength = 90;
 
+    const ageCycles = recommendedCycles[data.ageGroup];
     let newResults: Result[] = [];
 
     if (data.mode === 'wakeup') {
       // Calculate wake-up times from a set bedtime
       const sleepTime = addMinutes(selectedTime, sleepLatency);
-      for (let i = 6; i >= 4; i--) {
+      for (let i = ageCycles.to; i >= ageCycles.from; i--) {
+        if(i === 0) continue;
         const wakeTime = addMinutes(sleepTime, cycleLength * i);
         newResults.push({
           label: `Wake up at`,
@@ -71,7 +101,8 @@ export function SleepCycleCalculator() {
       }
     } else {
       // Calculate bedtimes from a set wake-up time
-      for (let i = 6; i >= 4; i--) {
+      for (let i = ageCycles.to; i >= ageCycles.from; i--) {
+        if(i === 0) continue;
         let bedtime = subMinutes(selectedTime, cycleLength * i);
         bedtime = subMinutes(bedtime, sleepLatency);
         newResults.push({
@@ -94,18 +125,42 @@ export function SleepCycleCalculator() {
           <Card>
             <CardHeader>
               <CardTitle>Plan Your Sleep</CardTitle>
-              <CardDescription>Calculate your ideal bedtime or wake-up time.</CardDescription>
+              <CardDescription>Calculate your ideal bedtime or wake-up time based on your age.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
+              <FormField
+                  control={form.control}
+                  name="ageGroup"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Age Group</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <User className="w-4 h-4 mr-2" />
+                            <SelectValue placeholder="Select an age group" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {ageGroups.map(group => (
+                            <SelectItem key={group} value={group}>{group}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </FormItem>
+                  )}
+                />
               <FormField
                 control={form.control}
                 name="mode"
                 render={({ field }) => (
                   <FormItem className="space-y-3">
+                    <FormLabel>Calculation Goal</FormLabel>
                     <RadioGroup
                       onValueChange={(value) => {
                         field.onChange(value);
                         setMode(value as CalculationMode);
+                        setResults([]);
                         if(value === 'wakeup') {
                             form.setValue('time', '23:00');
                         } else {
@@ -115,17 +170,17 @@ export function SleepCycleCalculator() {
                       defaultValue={field.value}
                       className="grid grid-cols-1 md:grid-cols-2 gap-4"
                     >
-                      <FormItem className="flex items-center space-x-3 space-y-0">
+                      <FormItem className="flex items-center p-4 border rounded-md space-x-3 space-y-0 has-[:checked]:border-primary">
                         <FormControl>
                           <RadioGroupItem value="wakeup" id="wakeup" />
                         </FormControl>
-                        <FormLabel htmlFor="wakeup" className="font-normal">I want to go to bed at...</FormLabel>
+                        <FormLabel htmlFor="wakeup" className="font-normal">Find wake-up time from bedtime</FormLabel>
                       </FormItem>
-                      <FormItem className="flex items-center space-x-3 space-y-0">
+                      <FormItem className="flex items-center p-4 border rounded-md space-x-3 space-y-0 has-[:checked]:border-primary">
                         <FormControl>
                           <RadioGroupItem value="bedtime" id="bedtime" />
                         </FormControl>
-                        <FormLabel htmlFor="bedtime" className="font-normal">I need to wake up at...</FormLabel>
+                        <FormLabel htmlFor="bedtime" className="font-normal">Find bedtime from wake-up time</FormLabel>
                       </FormItem>
                     </RadioGroup>
                   </FormItem>
@@ -139,7 +194,7 @@ export function SleepCycleCalculator() {
                   render={({ field }) => (
                     <FormItem className="flex-1">
                       <FormLabel>
-                        {watchedMode === 'wakeup' ? 'Bedtime' : 'Wake-up Time'}
+                        {watchedMode === 'wakeup' ? 'I plan to go to bed at...' : 'I need to wake up at...'}
                       </FormLabel>
                       <FormControl>
                         <Input type="time" {...field} />
@@ -183,11 +238,10 @@ export function SleepCycleCalculator() {
                         <p className="text-2xl font-bold text-primary">{result.time}</p>
                     </div>
                     <div className="text-right">
-                        <p className="text-sm text-muted-foreground">Sleep Cycles</p>
-                        <p className="font-bold">{result.cycles}</p>
+                        <p className="text-sm text-muted-foreground">{result.cycles} Sleep Cycles</p>
+                        <p className="font-bold">~ {result.cycles * 1.5} hours of sleep</p>
                     </div>
                 </div>
-                {index < results.length - 1 && <Separator className="my-4"/>}
               </div>
             ))}
              <p className="pt-4 text-xs text-center text-muted-foreground">
@@ -200,4 +254,5 @@ export function SleepCycleCalculator() {
     </div>
   );
 }
+
     
