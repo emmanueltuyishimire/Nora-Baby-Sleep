@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { ThemeProvider } from '@/components/theme-provider';
+import JsonLd from '@/components/json-ld';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://norababysleep.store'),
@@ -14,6 +15,30 @@ export const metadata: Metadata = {
     canonical: '/',
   },
 };
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Nora Baby Sleep",
+  "url": "https://norababysleep.store",
+  "logo": "https://norababysleep.store/logo.png",
+  "sameAs": []
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Nora Baby Sleep",
+  "url": "https://norababysleep.store",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://norababysleep.store?s={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
 
 export default function RootLayout({
   children,
@@ -26,6 +51,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <JsonLd data={organizationSchema} />
+        <JsonLd data={websiteSchema} />
       </head>
       <body className={cn('font-body antialiased min-h-screen bg-background text-foreground')}>
         <ThemeProvider
