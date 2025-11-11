@@ -17,6 +17,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { SleepEfficiencyCalculator } from "@/components/sleep-efficiency-calculator";
 
 export const metadata: Metadata = {
   title: "Sleep Efficiency Calculator — Measure Your True Rest",
@@ -39,9 +40,7 @@ export default function SleepEfficiencyCalculatorPage() {
       </div>
 
       <div className="container max-w-5xl mt-12">
-        <div className="p-8 text-center border rounded-lg border-dashed">
-          <p className="text-muted-foreground">Calculator coming soon...</p>
-        </div>
+        <SleepEfficiencyCalculator />
       </div>
 
        <div className="container max-w-3xl mt-16 text-left prose prose-lg">
@@ -269,5 +268,3 @@ export default function SleepEfficiencyCalculatorPage() {
     </div>
   );
 }
-
-    
