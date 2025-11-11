@@ -2,6 +2,7 @@ import { Menu, Moon } from 'lucide-react';
 import Link from 'next/link';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
+import { ThemeToggle } from './theme-toggle';
 
 const navLinks = [
   { href: '/', label: 'Calculators' },
@@ -17,36 +18,40 @@ export function Header() {
           <span className="hidden text-xl font-bold sm:inline-block font-headline">Nora Baby Sleep</span>
         </Link>
         
-        <nav className="items-center hidden gap-6 text-sm font-medium md:flex">
-          {navLinks.map(link => (
-            <Link key={link.href} href={link.href} className="transition-colors text-muted-foreground hover:text-foreground">
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="flex items-center gap-4">
+          <nav className="items-center hidden gap-6 text-sm font-medium md:flex">
+            {navLinks.map(link => (
+              <Link key={link.href} href={link.href} className="transition-colors text-muted-foreground hover:text-foreground">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
-        <div className="md:hidden">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="outline" size="icon">
-                <Menu className="w-5 h-5" />
-                <span className="sr-only">Open menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left">
-              <div className="flex flex-col gap-6 mt-8">
-                 <Link href="/" className="flex items-center gap-2 mb-4">
-                    <Moon className="w-6 h-6 text-primary" />
-                    <span className="text-xl font-bold font-headline">Nora Baby Sleep</span>
-                </Link>
-                {navLinks.map(link => (
-                    <Link key={link.href} href={link.href} className="text-lg font-medium transition-colors text-muted-foreground hover:text-foreground">
-                    {link.label}
-                    </Link>
-                ))}
-              </div>
-            </SheetContent>
-          </Sheet>
+          <ThemeToggle />
+
+          <div className="md:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="icon">
+                  <Menu className="w-5 h-5" />
+                  <span className="sr-only">Open menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left">
+                <div className="flex flex-col gap-6 mt-8">
+                  <Link href="/" className="flex items-center gap-2 mb-4">
+                      <Moon className="w-6 h-6 text-primary" />
+                      <span className="text-xl font-bold font-headline">Nora Baby Sleep</span>
+                  </Link>
+                  {navLinks.map(link => (
+                      <Link key={link.href} href={link.href} className="text-lg font-medium transition-colors text-muted-foreground hover:text-foreground">
+                      {link.label}
+                      </Link>
+                  ))}
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
     </header>
