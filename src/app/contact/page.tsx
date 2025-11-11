@@ -27,8 +27,8 @@ export default function ContactPage() {
             <p className="text-lg">
               For all inquiries, please email us at:
             </p>
-            <a href="mailto:support@norababysleep.com" className="text-xl font-bold text-primary hover:underline">
-              support@norababysleep.com
+            <a href="mailto:norababysleep@gmail.com" className="text-xl font-bold text-primary hover:underline">
+              norababysleep@gmail.com
             </a>
             <p className="mt-4 text-muted-foreground">
               We do our best to respond to all messages within 2-3 business days.

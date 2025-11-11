@@ -67,7 +67,7 @@ export default function PrivacyPolicyPage() {
 
         <h2 className="font-headline">6. Contact Us</h2>
         <p>
-            If you have any questions about this Privacy Policy, please contact us at <a href="mailto:support@norababysleep.com">support@norababysleep.com</a>.
+            If you have any questions about this Privacy Policy, please contact us at <a href="mailto:norababysleep@gmail.com">norababysleep@gmail.com</a>.
         </p>
       </div>
     </div>
