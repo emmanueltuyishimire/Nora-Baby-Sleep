@@ -52,7 +52,7 @@ const prompt = ai.definePrompt({
   2.  Connect the user's specific habits (caffeine, screen time, etc.) to the latency score.
   3.  Provide 2-3 actionable, positive suggestions.
   4.  Keep the tone expert, empathetic, and encouraging. Do not be judgmental.
-  5.  Format the output as clean markdown. Use paragraphs and bullet points if needed.
+  5.  Format the output as clean markdown. Use paragraphs and bullet points if needed. For bolding text, use <strong>html tags</strong> instead of markdown.
   `,
 });
 
