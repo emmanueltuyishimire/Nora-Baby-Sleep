@@ -23,7 +23,7 @@ export default function TermsAndConditionsPage() {
         </p>
         
         <p>
-            Welcome to Nora Baby Sleep (the "Service"), operated by norababysleep.store ("we", "us", or "our"). These Terms and Conditions ("Terms") govern your use of our website located at norababysleep.com and the tools and information provided therein. Please read these Terms carefully before using our Service.
+            Welcome to Nora Baby Sleep (the "Service"), operated by norababysleep.store ("we", "us", or "our"). These Terms and Conditions ("Terms") govern your use of our website located at norababysleep.store and the tools and information provided therein. Please read these Terms carefully before using our Service.
         </p>
 
         <h2 className="font-headline">1. Acceptance of Terms</h2>
