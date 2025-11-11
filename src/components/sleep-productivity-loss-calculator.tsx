@@ -137,17 +137,19 @@ export function SleepProductivityLossCalculator() {
       </Form>
 
       {(isPending || analysis) && (
-        <Card className="animate-in fade-in-0 duration-500">
-          <CardHeader>
+        <Card className="animate-in fade-in-0 duration-500 border-primary/50 shadow-lg">
+          <CardHeader className="bg-primary/5 rounded-t-lg">
             <div className="flex items-center gap-3">
-              <BrainCircuit className="w-6 h-6 text-primary" />
+              <div className="p-2 rounded-full bg-primary/10">
+                <BrainCircuit className="w-6 h-6 text-primary" />
+              </div>
               <div>
                 <CardTitle>AI-Powered Productivity Analysis</CardTitle>
                 <CardDescription>Based on your inputs, here's how sleep may be affecting your work.</CardDescription>
               </div>
             </div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-6">
             {isPending && !analysis ? (
               <div className="space-y-4">
                 <Skeleton className="h-5 w-1/3" />
