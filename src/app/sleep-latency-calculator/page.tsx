@@ -1,3 +1,5 @@
+'use client';
+
 import { Timer } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from 'next';
@@ -18,10 +20,13 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SleepLatencyCalculator } from "@/components/sleep-latency-calculator";
 
-export const metadata: Metadata = {
-  title: "Sleep Latency Calculator — How Long to Fall Asleep?",
-  description: "Measure your sleep onset latency—the time it takes to fall asleep. Understand this key metric for sleep quality for both adults and children to improve sleep hygiene.",
-};
+// Metadata is not a standard export for client components,
+// but we keep it for reference or potential future use with Next.js features.
+// For dynamic metadata in client components, you'd typically use a different approach.
+// export const metadata: Metadata = {
+//   title: "Sleep Latency Calculator — How Long to Fall Asleep?",
+//   description: "Measure your sleep onset latency—the time it takes to fall asleep. Understand this key metric for sleep quality for both adults and children to improve sleep hygiene.",
+// };
 
 
 export default function SleepLatencyCalculatorPage() {
@@ -58,8 +63,10 @@ export default function SleepLatencyCalculatorPage() {
           <strong>Input Requirements:</strong>
         </p>
         <ul className="pl-6 list-disc">
+          <li><strong>Age Group:</strong> Select your age to help the AI provide more tailored advice.</li>
           <li><strong>Time You Went to Bed:</strong> The time you got into bed with the intention of falling asleep.</li>
           <li><strong>Time You Fell Asleep:</strong> Your best estimate of the time you transitioned into sleep.</li>
+          <li><strong>Environmental & Habit Factors:</strong> Details about caffeine intake, screen use, room lighting, and stress levels.</li>
         </ul>
         <p className="mt-4">
           <strong>Internal Logic & Formula:</strong>
@@ -73,24 +80,27 @@ export default function SleepLatencyCalculatorPage() {
           </code>
         </pre>
         <p>
-          For example, if you go to bed at 10:00 PM and fall asleep at 10:25 PM, your sleep latency is 25 minutes. The tool correctly handles overnight scenarios; for instance, if you go to bed at 11:45 PM and fall asleep at 12:10 AM the next day, it calculates a latency of 25 minutes. A healthy sleep latency for an adult is typically between 10 and 20 minutes.
+          For example, if you go to bed at 10:00 PM and fall asleep at 10:25 PM, your sleep latency is 25 minutes. The tool correctly handles overnight scenarios; for instance, if you go to bed at 11:45 PM and fall asleep at 12:10 AM the next day, it calculates a latency of 25 minutes. A healthy sleep latency for an adult is typically between 10 and 20 minutes. The AI then uses this latency, along with your habits, to provide a personalized analysis.
         </p>
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Features of the Sleep Latency Tool</h3>
         <ul className="pl-6 list-disc">
-          <li><strong>Precise Calculation:</strong> Measures the duration in minutes between going to bed and falling asleep.</li>
+          <li><strong>Precise Latency Calculation:</strong> Measures the duration in minutes between going to bed and falling asleep.</li>
+          <li><strong>AI-Powered Habit Analysis:</strong> Provides personalized feedback on how factors like caffeine, screen time, and stress may be affecting your sleep latency.</li>
+          <li><strong>Age-Specific Context:</strong> Tailors advice based on the user's selected age group.</li>
           <li><strong>Instant Interpretation:</strong> Provides immediate feedback on whether your sleep latency is healthy, low, or high.</li>
-          <li><strong>Handles Overnight Spans:</strong> Accurately calculates latency even if you fall asleep after midnight.</li>
           <li><strong>Actionable Health Metric:</strong> A key data point for improving your <Link href="/sleep-efficiency-calculator">sleep efficiency</Link> and overall sleep hygiene.</li>
-          <li><strong>User-Friendly Interface:</strong> Simple time inputs make it easy to use daily on any device.</li>
+          <li><strong>User-Friendly Interface:</strong> Simple inputs make it easy to use daily on any device.</li>
         </ul>
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Step-by-Step Instructions</h3>
         <ol className="pl-6 list-decimal">
+          <li><strong>Select Your Age Group:</strong> Choose the age range that best describes you.</li>
           <li><strong>Enter Your Bedtime:</strong> Use the time selector to input the time you got into bed to go to sleep.</li>
           <li><strong>Enter Your Sleep Time:</strong> Input your best estimate of the time you actually fell asleep.</li>
-          <li><strong>Calculate:</strong> Click the "Calculate Sleep Latency" button.</li>
-          <li><strong>View Your Results:</strong> The calculator will display your sleep latency in minutes, along with an interpretation of your result.</li>
+          <li><strong>Describe Your Habits:</strong> Select the options that best describe your caffeine intake, screen use, room lighting, and stress level.</li>
+          <li><strong>Calculate:</strong> Click the "Calculate & Analyze Sleep Latency" button.</li>
+          <li><strong>View Your Results:</strong> The calculator will display your sleep latency in minutes, an interpretation, and a detailed AI-powered analysis of your habits.</li>
         </ol>
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Worked Examples</h3>
@@ -98,24 +108,24 @@ export default function SleepLatencyCalculatorPage() {
           <CardHeader><CardTitle>Example 1: Healthy Sleep Latency</CardTitle></CardHeader>
           <CardContent>
             <p><strong>Scenario:</strong> An adult with a regular sleep schedule goes to bed at 10:30 PM.</p>
-            <p><strong>Inputs:</strong> Bedtime = 22:30, Asleep Time = 22:48.</p>
-            <p><strong>Calculation & Results:</strong> The difference is 18 minutes. The calculator reports a latency of <strong>18 minutes</strong>, which is in the healthy range.</p>
+            <p><strong>Inputs:</strong> Bedtime = 22:30, Asleep Time = 22:48. Habits: No caffeine, no screen time, dark room, low stress.</p>
+            <p><strong>Calculation & Results:</strong> The latency is <strong>18 minutes</strong> (Healthy). The AI analysis would likely confirm that their excellent pre-sleep habits contribute to this ideal latency.</p>
           </CardContent>
         </Card>
         <Card className="my-4">
           <CardHeader><CardTitle>Example 2: High Sleep Latency (Potential Insomnia)</CardTitle></CardHeader>
           <CardContent>
             <p><strong>Scenario:</strong> Someone is feeling stressed and lies awake in bed for a long time.</p>
-            <p><strong>Inputs:</strong> Bedtime = 23:00, Asleep Time = 00:15 (the next day).</p>
-            <p><strong>Calculation & Results:</strong> The calculator correctly spans midnight and computes a latency of <strong>75 minutes</strong>. This high value suggests difficulty falling asleep and may indicate a need to improve sleep hygiene, perhaps by using the <Link href="/blue-light-exposure-calculator">Blue Light Exposure Calculator</Link> to reduce evening screen time.</p>
+            <p><strong>Inputs:</strong> Bedtime = 23:00, Asleep Time = 00:15. Habits: Used phone in bed, high stress.</p>
+            <p><strong>Calculation & Results:</strong> The latency is <strong>75 minutes</strong> (High). The AI would analyze this and likely connect the high latency to the reported screen time and high stress, suggesting a wind-down routine and using the <Link href="/blue-light-exposure-calculator">Blue Light Exposure Calculator</Link> to understand the impact of screens.</p>
           </CardContent>
         </Card>
          <Card className="my-4">
           <CardHeader><CardTitle>Example 3: Low Sleep Latency (Potential Sleep Debt)</CardTitle></CardHeader>
           <CardContent>
              <p><strong>Scenario:</strong> A teenager who has been staying up late for exams feels exhausted and falls asleep almost instantly.</p>
-            <p><strong>Inputs:</strong> Bedtime = 22:00, Asleep Time = 22:03.</p>
-            <p><strong>Calculation & Results:</strong> The latency is just <strong>3 minutes</strong>. This very short duration can be a sign of significant sleep deprivation. The user might benefit from using the <Link href="/sleep-debt-calculator">Sleep Debt Calculator</Link> to quantify how much sleep they've missed.</p>
+            <p><strong>Inputs:</strong> Bedtime = 22:00, Asleep Time = 22:03. Habits: Drank caffeine in the afternoon.</p>
+            <p><strong>Calculation & Results:</strong> The latency is just <strong>3 minutes</strong> (Very Low). The AI analysis would suggest this is a strong sign of sleep deprivation and recommend using the <Link href="/sleep-debt-calculator">Sleep Debt Calculator</Link> to quantify the sleep deficit. It might also note that even with caffeine, the exhaustion was overwhelming.</p>
           </CardContent>
         </Card>
 
