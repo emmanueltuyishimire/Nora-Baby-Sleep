@@ -18,17 +18,19 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 
-const timezones = Array.from({ length: 25 }, (_, i) => i - 12).map(String);
+const timezones = Array.from({ length: 25 }, (_, i) => i - 12).map(tz => `UTC${tz >= 0 ? '+' : ''}${tz}`);
 
 const formSchema = z.object({
-  travelDirection: z.enum(['east', 'west']),
-  timezonesCrossed: z.coerce.number().min(1, "Must cross at least 1 timezone.").max(12, "Max 12 timezones."),
+  departureTimezone: z.string(),
+  arrivalTimezone: z.string(),
   departureDate: z.string().refine((val) => !isNaN(Date.parse(val)), { message: "Invalid date" }),
   departureTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, "Invalid time"),
   chronotype: z.enum(['lark', 'hummingbird', 'owl']),
+}).refine(data => data.departureTimezone !== data.arrivalTimezone, {
+    message: "Departure and arrival timezones cannot be the same.",
+    path: ["arrivalTimezone"],
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -47,8 +49,8 @@ export function JetLagRecoveryCalculator() {
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      travelDirection: 'east',
-      timezonesCrossed: 6,
+      departureTimezone: 'UTC-5', // e.g., New York (EST)
+      arrivalTimezone: 'UTC+1', // e.g., Paris
       departureDate: today,
       departureTime: '22:00',
       chronotype: 'hummingbird',
@@ -56,11 +58,21 @@ export function JetLagRecoveryCalculator() {
   });
 
   const onSubmit = (data: FormData) => {
-    const { travelDirection, timezonesCrossed, chronotype, departureDate } = data;
+    const { departureTimezone, arrivalTimezone, chronotype, departureDate } = data;
     
-    let baseDays = timezonesCrossed;
+    const departureOffset = parseInt(departureTimezone.replace('UTC', ''));
+    const arrivalOffset = parseInt(arrivalTimezone.replace('UTC', ''));
+
+    let timezonesCrossed = arrivalOffset - departureOffset;
+    if (timezonesCrossed > 12) timezonesCrossed -= 24;
+    if (timezonesCrossed < -12) timezonesCrossed += 24;
+
+    const travelDirection = timezonesCrossed > 0 ? 'east' : 'west';
+    const absTimezonesCrossed = Math.abs(timezonesCrossed);
+
+    let baseDays = absTimezonesCrossed;
     if (travelDirection === 'west') {
-      baseDays = Math.ceil(timezonesCrossed / 1.5);
+      baseDays = Math.ceil(absTimezonesCrossed / 1.5);
     }
 
     if (chronotype === 'lark' && travelDirection === 'east') baseDays -=1;
@@ -82,20 +94,20 @@ export function JetLagRecoveryCalculator() {
         };
         
         if (travelDirection === 'east') {
-            dayAdvice.advice.push({ icon: <Sun className="text-amber-500" />, text: "Seek bright morning light upon waking. Avoid afternoon light." });
-             dayAdvice.advice.push({ icon: <Moon />, text: `Shift your bedtime 1 hour earlier than last night.` });
-            if (i < 2) dayAdvice.advice.push({ icon: <Coffee />, text: "Use caffeine in the morning only. Avoid it after noon." });
+            dayAdvice.advice.push({ icon: <Sun className="text-amber-500" />, text: "Seek bright morning light upon waking. This helps advance your body clock. Avoid sunglasses for the first few hours of the day." });
+             dayAdvice.advice.push({ icon: <Moon />, text: `Try to go to bed 1 hour earlier than you did last night. Keep the room as dark as possible.` });
+            if (i < 2) dayAdvice.advice.push({ icon: <Coffee />, text: "Use caffeine in the morning only to boost alertness. Avoid it after 12 PM." });
         } else { // West
-            dayAdvice.advice.push({ icon: <Sun className="text-amber-500" />, text: "Avoid morning light for the first few hours. Seek bright light in the afternoon/early evening." });
-             dayAdvice.advice.push({ icon: <Moon />, text: `Shift your bedtime 1-1.5 hours later than last night.` });
-            if (i < 2) dayAdvice.advice.push({ icon: <Coffee />, text: "If needed, use a small amount of caffeine in the late afternoon to stay awake until your new bedtime." });
+            dayAdvice.advice.push({ icon: <Sun className="text-amber-500" />, text: "Avoid bright light for the first few hours after waking (wear sunglasses if outside). Seek bright light in the late afternoon and early evening to delay your body clock." });
+             dayAdvice.advice.push({ icon: <Moon />, text: `Try to stay awake until a reasonable local bedtime (e.g., 10 PM), pushing it 1-1.5 hours later each night.` });
+            if (i < 2) dayAdvice.advice.push({ icon: <Coffee />, text: "If needed, use a small amount of caffeine around 3-4 PM to help you push through to your new, later bedtime." });
         }
         
         if(i === 0) {
-            dayAdvice.advice.push({ icon: <Lightbulb />, text: "On arrival day, try to stay awake until a reasonable local bedtime (e.g., 9 PM)." });
+            dayAdvice.advice.push({ icon: <Lightbulb />, text: "On arrival day, immediately adopt the local meal schedule. Eat a light meal at the next local mealtime." });
         }
         if (i === Math.floor(recoveryDays / 2)) {
-             dayAdvice.advice.push({ icon: <Lightbulb />, text: "You're halfway there! Your body is starting to adjust. Stick with the plan." });
+             dayAdvice.advice.push({ icon: <Lightbulb />, text: "You're halfway there! Your body is starting to adjust. Consistency is key now." });
         }
         
         plan.push(dayAdvice);
@@ -115,40 +127,29 @@ export function JetLagRecoveryCalculator() {
             </CardHeader>
             <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField
+                     <FormField
                         control={form.control}
-                        name="travelDirection"
-                        render={({ field }) => (
-                        <FormItem className="space-y-3">
-                            <FormLabel>Travel Direction</FormLabel>
-                            <FormControl>
-                            <RadioGroup
-                                onValueChange={field.onChange}
-                                defaultValue={field.value}
-                                className="flex gap-4"
-                            >
-                                <FormItem className="flex items-center space-x-2 space-y-0">
-                                <FormControl><RadioGroupItem value="east" /></FormControl>
-                                <FormLabel className="font-normal">Eastward (e.g., USA to Europe)</FormLabel>
-                                </FormItem>
-                                <FormItem className="flex items-center space-x-2 space-y-0">
-                                <FormControl><RadioGroupItem value="west" /></FormControl>
-                                <FormLabel className="font-normal">Westward (e.g., Europe to USA)</FormLabel>
-                                </FormItem>
-                            </RadioGroup>
-                            </FormControl>
-                        </FormItem>
-                        )}
-                    />
-                    <FormField
-                        control={form.control}
-                        name="timezonesCrossed"
+                        name="departureTimezone"
                         render={({ field }) => (
                             <FormItem>
-                            <FormLabel>Timezones Crossed</FormLabel>
-                            <Select onValueChange={(v) => field.onChange(parseInt(v))} defaultValue={String(field.value)}>
+                            <FormLabel>Departure Timezone</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
                                 <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
-                                <SelectContent>{Array.from({ length: 12 }, (_, i) => i + 1).map(tz => <SelectItem key={tz} value={String(tz)}>{tz} timezones</SelectItem>)}</SelectContent>
+                                <SelectContent>{timezones.map(tz => <SelectItem key={tz} value={tz}>{tz}</SelectItem>)}</SelectContent>
+                            </Select>
+                             <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                     <FormField
+                        control={form.control}
+                        name="arrivalTimezone"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Arrival Timezone</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
+                                <SelectContent>{timezones.map(tz => <SelectItem key={tz} value={tz}>{tz}</SelectItem>)}</SelectContent>
                             </Select>
                              <FormMessage />
                             </FormItem>
@@ -246,3 +247,5 @@ export function JetLagRecoveryCalculator() {
     </div>
   );
 }
+
+    
