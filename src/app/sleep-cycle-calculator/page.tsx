@@ -241,6 +241,36 @@ export default function SleepCycleCalculatorPage() {
               Yes, this calculator is now designed for all age groups. Children's sleep cycles are shorter (around 45-60 minutes), but this tool approximates by recommending a higher number of 90-minute cycles to meet their total sleep needs. For detailed scheduling, our <Link href="/baby-sleep-schedule-calculator">Baby Sleep Schedule Calculator</Link> is a more appropriate tool.
             </AccordionContent>
           </AccordionItem>
+           <AccordionItem value="item-6">
+            <AccordionTrigger>How is this different from the Ideal Bedtime Calculator?</AccordionTrigger>
+            <AccordionContent>
+                They are two sides of the same coin. The <Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link> starts with your (often inflexible) wake-up time to find your ideal bedtime. This Sleep Cycle Calculator can do that, but it can also start with your bedtime to find an ideal wake-up time, offering more flexibility in planning.
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="item-7">
+            <AccordionTrigger>Why does the calculator suggest multiple times?</AccordionTrigger>
+            <AccordionContent>
+                It provides options based on completing a different number of sleep cycles (e.g., 5 vs. 6 cycles). This gives you flexibility. A shorter night with 5 full cycles (7.5 hours) is often more restorative than a longer, interrupted night of 8 hours.
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="item-8">
+            <AccordionTrigger>What is sleep inertia?</AccordionTrigger>
+            <AccordionContent>
+                Sleep inertia is the groggy, disoriented feeling you get when you're woken up abruptly from deep, slow-wave sleep. This calculator helps you avoid it by aligning your alarm with the end of a sleep cycle, when you're in a much lighter stage of sleep.
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="item-9">
+            <AccordionTrigger>Does this tool account for sleep disorders like sleep apnea?</AccordionTrigger>
+            <AccordionContent>
+                No. This is a sleep optimization tool, not a medical device. If you have a sleep disorder like sleep apnea, your sleep cycles and quality will be disrupted in ways this calculator cannot account for. Please consult a healthcare professional for diagnosis and treatment.
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="item-10">
+            <AccordionTrigger>Should I use this every single day?</AccordionTrigger>
+            <AccordionContent>
+                The greatest benefit comes from consistency. Using it to establish a regular sleep-wake schedule helps stabilize your body's internal clock, or <Link href="/circadian-rhythm-calculator">circadian rhythm</Link>, which improves sleep quality over time.
+            </AccordionContent>
+          </AccordionItem>
         </Accordion>
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Related Tools & Articles</h3>
