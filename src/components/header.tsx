@@ -6,7 +6,6 @@ import { ThemeToggle } from './theme-toggle';
 
 const navLinks = [
   { href: '/calculators', label: 'Calculators' },
-  { href: '#', label: 'Guides' },
 ];
 
 export function Header() {

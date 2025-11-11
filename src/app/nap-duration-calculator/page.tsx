@@ -333,7 +333,7 @@ export default function NapDurationCalculatorPage() {
             </AccordionItem>
           </Accordion>
 
-          <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Related Tools & Articles</h3>
+          <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Related Tools</h3>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <Card>
                   <CardHeader><CardTitle>Related Tools</CardTitle></CardHeader>
@@ -343,16 +343,6 @@ export default function NapDurationCalculatorPage() {
                           <li><Link href="/sleep-cycle-calculator">Sleep Cycle Calculator</Link></li>
                           <li><Link href="/sleep-recovery-calculator">Sleep Recovery Calculator</Link></li>
                           <li><Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link></li>
-                      </ul>
-                  </CardContent>
-              </Card>
-              <Card>
-                  <CardHeader><CardTitle>Recommended Articles</CardTitle></CardHeader>
-                  <CardContent>
-                      <ul className="pl-6 list-disc">
-                          <li>The Science of the Perfect Nap</li>
-                          <li>How to Use Naps to Boost Your Productivity</li>
-                          <li>Understanding Sleep Inertia: Why You Feel Groggy After Napping</li>
                       </ul>
                   </CardContent>
               </Card>

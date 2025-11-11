@@ -178,7 +178,7 @@ export default function SleepDeprivationImpactCalculatorPage() {
           </AccordionItem>
         </Accordion>
 
-        <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Related Tools & Articles</h3>
+        <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Related Tools</h3>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Card>
                 <CardHeader><CardTitle>Related Tools</CardTitle></CardHeader>
@@ -188,16 +188,6 @@ export default function SleepDeprivationImpactCalculatorPage() {
                         <li><Link href="/sleep-recovery-calculator">Sleep Recovery Calculator</Link></li>
                         <li><Link href="/sleep-efficiency-calculator">Sleep Efficiency Calculator</Link></li>
                         <li><Link href="/nap-duration-calculator">Nap Duration Calculator</Link></li>
-                    </ul>
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader><CardTitle>Recommended Articles</CardTitle></CardHeader>
-                <CardContent>
-                    <ul className="pl-6 list-disc">
-                        <li>The Alarming Effects of Sleep Deprivation on Your Brain</li>
-                        <li>How Sleep Loss Impacts Your Emotional Health</li>
-                        <li>A Guide to Repaying Your Sleep Debt</li>
                     </ul>
                 </CardContent>
             </Card>

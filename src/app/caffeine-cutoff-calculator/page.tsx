@@ -317,7 +317,7 @@ export default function CaffeineCutoffCalculatorPage() {
             </AccordionItem>
           </Accordion>
 
-          <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Related Tools & Articles</h3>
+          <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Related Tools</h3>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <Card>
                   <CardHeader><CardTitle>Related Tools</CardTitle></CardHeader>
@@ -327,16 +327,6 @@ export default function CaffeineCutoffCalculatorPage() {
                           <li><Link href="/sleep-debt-calculator">Sleep Debt Calculator</Link></li>
                           <li><Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link></li>
                           <li><Link href="/screen-time-sleep-impact-calculator">Screen Time & Sleep Impact Calculator</Link></li>
-                      </ul>
-                  </CardContent>
-              </Card>
-              <Card>
-                  <CardHeader><CardTitle>Recommended Articles</CardTitle></CardHeader>
-                  <CardContent>
-                      <ul className="pl-6 list-disc">
-                          <li>The Science of Caffeine and Sleep</li>
-                          <li>How Your Genetics Affect Your Response to Coffee</li>
-                          <li>Energy-Boosting Alternatives to Afternoon Caffeine</li>
                       </ul>
                   </CardContent>
               </Card>

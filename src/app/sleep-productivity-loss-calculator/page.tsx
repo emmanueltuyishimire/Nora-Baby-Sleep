@@ -272,7 +272,7 @@ export default function SleepProductivityLossCalculatorPage() {
             </AccordionItem>
           </Accordion>
 
-          <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Related Tools & Articles</h3>
+          <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Related Tools</h3>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <Card>
                   <CardHeader><CardTitle>Related Tools</CardTitle></CardHeader>
@@ -282,16 +282,6 @@ export default function SleepProductivityLossCalculatorPage() {
                           <li><Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link></li>
                           <li><Link href="/circadian-rhythm-calculator">Circadian Rhythm Calculator</Link></li>
                           <li><Link href="/nap-duration-calculator">Nap Duration Calculator</Link></li>
-                      </ul>
-                  </CardContent>
-              </Card>
-              <Card>
-                  <CardHeader><CardTitle>Recommended Articles</CardTitle></CardHeader>
-                  <CardContent>
-                      <ul className="pl-6 list-disc">
-                          <li>The High Cost of Hustle Culture: Sleep and Your Career</li>
-                          <li>How to Use Sleep as a Productivity Superpower</li>
-                          <li>Beating Social Jetlag: A Guide for Professionals</li>
                       </ul>
                   </CardContent>
               </Card>
