@@ -21,6 +21,9 @@ import { CircadianRhythmCalculator } from "@/components/circadian-rhythm-calcula
 export const metadata: Metadata = {
   title: "Circadian Rhythm Calculator — Discover Your Chronotype",
   description: "Are you a morning lark or a night owl? Take our quiz to discover your chronotype and learn how to align your schedule with your body's natural clock for better sleep and more energy.",
+  alternates: {
+    canonical: '/circadian-rhythm-calculator',
+  },
 };
 
 

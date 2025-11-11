@@ -21,6 +21,9 @@ import { SleepRecoveryCalculator } from "@/components/sleep-recovery-calculator"
 export const metadata: Metadata = {
   title: "Sleep Recovery Calculator — How to Repay Your Sleep Debt",
   description: "Calculate how long it will take to recover from sleep deprivation. Get a personalized plan with extra sleep per night to repay your sleep debt and restore your energy.",
+  alternates: {
+    canonical: '/sleep-recovery-calculator',
+  },
 };
 
 
@@ -97,7 +100,7 @@ export default function SleepRecoveryCalculatorPage() {
           <li><strong>Mobile-First Design:</strong> Plan your sleep recovery anytime, anywhere, directly from your phone.</li>
         </ul>
 
-        <h3 className="mt-8 mb-4 text-2xl font-headline">Step-by-Step Instructions</h3>
+        <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Step-by-Step Instructions</h3>
         <ol className="pl-6 list-decimal">
           <li><strong>Determine Your Sleep Debt:</strong> First, you need to know how much sleep you need to repay. Use our <Link href="/sleep-debt-calculator">Sleep Debt Calculator</Link> for an accurate measurement, or estimate your total sleep loss over the past week (e.g., if you missed 2 hours of sleep for 5 nights, your debt is 10 hours).</li>
           <li><strong>Enter Your Total Sleep Debt:</strong> Input this number into the "Total Sleep Debt" field.</li>

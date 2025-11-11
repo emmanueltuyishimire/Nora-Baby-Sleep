@@ -21,6 +21,9 @@ import { BabySleepScheduleCalculator } from "@/components/baby-sleep-schedule-ca
 export const metadata: Metadata = {
   title: "Baby Sleep Schedule Calculator — Build a Predictable Daily Routine",
   description: "Create a complete, age-appropriate daily schedule for your baby, including naps, feedings, and bedtime. End the guesswork and build a predictable routine for a happier baby.",
+  alternates: {
+    canonical: '/baby-sleep-schedule-calculator',
+  },
 };
 
 

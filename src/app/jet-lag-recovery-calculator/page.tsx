@@ -21,6 +21,9 @@ import { JetLagRecoveryCalculator } from "@/components/jet-lag-recovery-calculat
 export const metadata: Metadata = {
   title: "Jet Lag Recovery Calculator — Adjust to a New Time Zone Faster",
   description: "Create a personalized plan to beat jet lag. Our calculator provides a science-backed schedule for light exposure, sleep, and caffeine to help you adjust to a new time zone quickly.",
+  alternates: {
+    canonical: '/jet-lag-recovery-calculator',
+  },
 };
 
 

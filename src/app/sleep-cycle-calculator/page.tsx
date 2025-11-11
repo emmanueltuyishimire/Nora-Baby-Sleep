@@ -21,6 +21,9 @@ import { SleepCycleCalculator } from "@/components/sleep-cycle-calculator";
 export const metadata: Metadata = {
   title: "Sleep Cycle Calculator — Pinpoint Your Ideal Wake-Up Time",
   description: "Calculate the best time to wake up or go to bed based on natural 90-minute sleep cycles. Avoid grogginess by aligning your alarm with your body's rhythm.",
+  alternates: {
+    canonical: '/sleep-cycle-calculator',
+  },
 };
 
 

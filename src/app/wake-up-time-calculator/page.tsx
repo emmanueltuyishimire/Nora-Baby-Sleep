@@ -21,6 +21,9 @@ import { WakeUpTimeCalculator } from "@/components/wake-up-time-calculator";
 export const metadata: Metadata = {
   title: "Wake-Up Time Calculator — Find Your Perfect Wake-Up Time",
   description: "Calculate the best time to wake up to feel refreshed and energized. Our tool uses sleep cycles to help you avoid grogginess and start your day right.",
+  alternates: {
+    canonical: '/wake-up-time-calculator',
+  },
 };
 
 

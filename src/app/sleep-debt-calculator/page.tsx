@@ -21,6 +21,9 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Sleep Debt Calculator — Track Your Sleep Deficit",
   description: "Calculate your accumulated sleep debt with our evidence-based calculator. Log your sleep, get AI-powered advice, and learn how to repay your sleep deficit for better health.",
+  alternates: {
+    canonical: '/sleep-debt-calculator',
+  },
 };
 
 

@@ -5,6 +5,9 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 export const metadata: Metadata = {
   title: 'Contact Us — Nora Baby Sleep',
   description: 'Get in touch with the Nora Baby Sleep team. We welcome your feedback, questions, suggestions, and partnership inquiries.',
+  alternates: {
+    canonical: '/contact',
+  },
 };
 
 const contactReasons = [

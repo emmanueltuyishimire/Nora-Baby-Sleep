@@ -21,6 +21,9 @@ import { ToddlerSleepCalculator } from "@/components/toddler-sleep-calculator";
 export const metadata: Metadata = {
   title: "Toddler Sleep Calculator — Master Naps, Bedtime & Transitions",
   description: "Calculate your toddler's total sleep needs, create the perfect schedule, and navigate nap transitions with ease. End bedtime battles and ensure your toddler gets the restorative sleep they need.",
+  alternates: {
+    canonical: '/toddler-sleep-calculator',
+  },
 };
 
 

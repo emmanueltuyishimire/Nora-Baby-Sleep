@@ -21,6 +21,9 @@ import { ScreenTimeImpactCalculator } from "@/components/screen-time-impact-calc
 export const metadata: Metadata = {
   title: "Screen Time & Sleep Impact Calculator — Blue Light Effects",
   description: "Get a personalized, AI-driven analysis of how your screen time habits are impacting your sleep quality, melatonin production, and overall health.",
+  alternates: {
+    canonical: '/screen-time-sleep-impact-calculator',
+  },
 };
 
 

@@ -5,6 +5,9 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Privacy Policy — Nora Baby Sleep',
   description: 'Read the privacy policy for Nora Baby Sleep to understand how we collect, use, and protect your information.',
+  alternates: {
+    canonical: '/privacy-policy',
+  },
 };
 
 export default function PrivacyPolicyPage() {

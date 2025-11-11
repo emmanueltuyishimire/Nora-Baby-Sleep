@@ -21,6 +21,9 @@ import { NewbornSleepTracker } from "@/components/newborn-sleep-tracker";
 export const metadata: Metadata = {
   title: "Newborn Sleep Tracker — Log & Calculate Total Daily Sleep",
   description: "Easily log your newborn's fragmented sleep periods to calculate their total daily sleep. Understand your baby's patterns and ensure they get the rest they need for healthy development.",
+  alternates: {
+    canonical: '/newborn-sleep-tracker',
+  },
 };
 
 

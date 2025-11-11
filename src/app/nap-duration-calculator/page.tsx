@@ -21,6 +21,9 @@ import { NapDurationCalculator } from "@/components/nap-duration-calculator";
 export const metadata: Metadata = {
   title: "Nap Duration Calculator — Optimize Your Naps for Peak Performance",
   description: "Find the perfect nap length to boost your energy and focus. Our calculator suggests the best times to wake up from a power nap or a full sleep cycle nap, helping you avoid grogginess.",
+  alternates: {
+    canonical: '/nap-duration-calculator',
+  },
 };
 
 

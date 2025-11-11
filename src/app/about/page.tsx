@@ -3,6 +3,9 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'About Us — Nora Baby Sleep',
   description: 'Discover the mission and science-backed philosophy behind Nora Baby Sleep, your trusted partner in restoring rest for the entire family.',
+  alternates: {
+    canonical: '/about',
+  },
 };
 
 export default function AboutPage() {

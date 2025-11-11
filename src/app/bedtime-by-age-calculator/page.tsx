@@ -21,6 +21,9 @@ import { BedtimeByAgeCalculator } from "@/components/bedtime-by-age-calculator";
 export const metadata: Metadata = {
   title: "Bedtime by Age Calculator — Recommended Bedtimes from Newborn to Teen",
   description: "Find the ideal, science-backed bedtime for your child based on their age. Our guide covers newborns, toddlers, and teens to help you establish a healthy sleep routine.",
+  alternates: {
+    canonical: '/bedtime-by-age-calculator',
+  },
 };
 
 

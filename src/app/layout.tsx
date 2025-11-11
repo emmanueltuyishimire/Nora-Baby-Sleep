@@ -7,8 +7,12 @@ import { Footer } from '@/components/footer';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://norababysleep.store'),
   title: 'Nora Baby Sleep — AI-Powered Sleep Calculators & Guides',
   description: 'Explore a complete suite of evidence-based sleep calculators and AI-driven educational guides. From sleep debt to baby nap schedules, get the tools you need to improve your rest.',
+  alternates: {
+    canonical: '/',
+  },
 };
 
 export default function RootLayout({

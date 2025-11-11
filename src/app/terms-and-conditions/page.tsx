@@ -5,6 +5,9 @@ import { FileText } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Terms and Conditions — Nora Baby Sleep',
   description: 'Read the Terms and Conditions for using the Nora Baby Sleep website and tools.',
+  alternates: {
+    canonical: '/terms-and-conditions',
+  },
 };
 
 export default function TermsAndConditionsPage() {

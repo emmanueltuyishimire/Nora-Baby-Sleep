@@ -4,6 +4,9 @@ import { AlertTriangle } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Disclaimer — Nora Baby Sleep',
   description: 'Important disclaimer regarding the use of information and tools provided by Nora Baby Sleep.',
+  alternates: {
+    canonical: '/disclaimer',
+  },
 };
 
 export default function DisclaimerPage() {

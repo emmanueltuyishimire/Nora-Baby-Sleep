@@ -22,7 +22,10 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "Sleep Latency Calculator — How Long to Fall Asleep?",
-    description: "Measure your sleep onset latency—the time it takes to fall asleep. Assess your sleep quality, identify issues, and optimize your bedtime routine for more efficient rest."
+    description: "Measure your sleep onset latency—the time it takes to fall asleep. Assess your sleep quality, identify issues, and optimize your bedtime routine for more efficient rest.",
+    alternates: {
+        canonical: '/sleep-latency-calculator',
+    },
 };
 
 export default function SleepLatencyCalculatorPage() {
@@ -113,7 +116,7 @@ export default function SleepLatencyCalculatorPage() {
           <CardContent>
             <p><strong>Scenario:</strong> Someone is feeling stressed and lies awake in bed for a long time.</p>
             <p><strong>Inputs:</strong> Bedtime = 23:00, Asleep Time = 00:15. Habits: Used phone in bed, high stress.</p>
-            <p><strong>Calculation & Results:</strong> The latency is <strong>75 minutes</strong> (High). The AI would analyze this and likely connect the high latency to the reported screen time and high stress, suggesting a wind-down routine and using the <Link href="/screen-time-sleep-impact-calculator">Screen Time Sleep Impact Calculator</Link> to understand the impact of screens.</p>
+            <p><strong>Calculation & Results:</strong> The latency is <strong>75 minutes</strong> (High). The AI would analyze this and likely connect the high latency to the reported screen time and high stress, suggesting a wind-down routine and using the <Link href="/screen-time-sleep-impact-calculator">Screen Time & Sleep Impact Calculator</Link> to understand the impact of screens.</p>
           </CardContent>
         </Card>
          <Card className="my-4">
@@ -187,7 +190,7 @@ export default function SleepLatencyCalculatorPage() {
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Pro Tips & Expert Insights</h3>
         <p>
-          To get the most from this calculator, use it as a diagnostic tool. If your latency is consistently high, consider your "sleep hygiene." Are you using screens too close to bedtime? Our <Link href="/screen-time-sleep-impact-calculator">Screen Time Sleep Impact Calculator</Link> can shed light on this. Is your room dark, quiet, and cool? Is your bedtime consistent? If your latency is very low (&lt;5 minutes), it's a strong signal you are sleep-deprived. In this case, your priority should be increasing your total sleep opportunity, which you can plan using our <Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link>. For a holistic view, combine your latency data with your <Link href="/sleep-efficiency-calculator">Sleep Efficiency</Link> score. A high latency will always lead to a lower efficiency.
+          To get the most from this calculator, use it as a diagnostic tool. If your latency is consistently high, consider your "sleep hygiene." Are you using screens too close to bedtime? Our <Link href="/screen-time-sleep-impact-calculator">Screen Time & Sleep Impact Calculator</Link> can shed light on this. Is your room dark, quiet, and cool? Is your bedtime consistent? If your latency is very low (&lt;5 minutes), it's a strong signal you are sleep-deprived. In this case, your priority should be increasing your total sleep opportunity, which you can plan using our <Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link>. For a holistic view, combine your latency data with your <Link href="/sleep-efficiency-calculator">Sleep Efficiency</Link> score. A high latency will always lead to a lower efficiency.
         </p>
 
         <Accordion type="single" collapsible className="w-full mt-8">

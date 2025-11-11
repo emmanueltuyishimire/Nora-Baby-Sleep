@@ -21,6 +21,9 @@ import { BabyNapCalculator } from "@/components/baby-nap-calculator";
 export const metadata: Metadata = {
   title: "Baby Nap Calculator — Simplify Your Baby’s Nap Schedule",
   description: "Calculate the ideal nap times and durations for your baby based on age and wake windows. End nap-time battles and ensure your baby gets the restorative daytime sleep they need.",
+  alternates: {
+    canonical: '/baby-nap-calculator',
+  },
 };
 
 
@@ -258,7 +261,7 @@ export default function BabyNapCalculatorPage() {
           <AccordionItem value="item-3">
             <AccordionTrigger>How do I handle nap transitions?</AccordionTrigger>
             <AccordionContent>
-              Nap transitions (like from 3 to 2 naps) are gradual. For a few weeks, you might have a mix of 2-nap and 3-nap days. Be flexible. On days with shorter naps, you may need the extra one. On days with longer naps, you can stretch the wake windows and manage with fewer naps. The calculator can help you model both scenarios.
+              Nap transitions (like from 3 to 2 naps) are gradual. For a few weeks, you might have a mix of 2-nap and 3-nap days. Be flexible. On days with shorter naps, you may need the extra one. On days with long naps, you can stretch the wake windows and manage with fewer naps. The calculator can help you model both scenarios.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-4">

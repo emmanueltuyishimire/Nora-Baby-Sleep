@@ -21,6 +21,9 @@ import { CaffeineCutoffCalculator } from "@/components/caffeine-cutoff-calculato
 export const metadata: Metadata = {
   title: "Caffeine Cutoff Calculator — When to Stop for Better Sleep",
   description: "Calculate the latest time you can drink coffee or tea without it disrupting your sleep. Our science-backed tool helps you find your personal caffeine cutoff time.",
+  alternates: {
+    canonical: '/caffeine-cutoff-calculator',
+  },
 };
 
 
@@ -271,7 +274,7 @@ export default function CaffeineCutoffCalculatorPage() {
             </AccordionContent>
           </AccordionItem>
            <AccordionItem value="item-10">
-            <AccordionTrigger>How is this different from the Blue Light Exposure Calculator?</AccordionTrigger>
+            <AccordionTrigger>How is this different from the Screen Time &amp; Sleep Impact Calculator?</AccordionTrigger>
             <AccordionContent>
               This calculator deals with a chemical stimulant (caffeine). The <Link href="/screen-time-sleep-impact-calculator">Screen Time & Sleep Impact Calculator</Link> deals with an environmental stimulant (light), which affects your body's production of melatonin, the sleep hormone. Both are critical components of good sleep hygiene.
             </AccordionContent>

@@ -21,6 +21,9 @@ import { SleepDeprivationImpactCalculator } from "@/components/sleep-deprivation
 export const metadata: Metadata = {
   title: "Sleep Deprivation Impact Calculator — The Cost of Lost Sleep",
   description: "Quantify the cognitive, emotional, and physical impact of your sleep debt. Get a personalized AI analysis of how sleep deprivation affects your focus, mood, and health.",
+  alternates: {
+    canonical: '/sleep-deprivation-impact-calculator',
+  },
 };
 
 

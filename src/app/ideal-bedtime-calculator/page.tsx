@@ -21,6 +21,9 @@ import { IdealBedtimeCalculator } from "@/components/ideal-bedtime-calculator";
 export const metadata: Metadata = {
   title: "Ideal Bedtime Calculator — Find the Perfect Bedtime for Any Age",
   description: "Calculate the ideal bedtime for you or your child based on age and desired wake-up time. Optimize sleep schedules for better health, mood, and performance.",
+  alternates: {
+    canonical: '/ideal-bedtime-calculator',
+  },
 };
 
 
