@@ -19,8 +19,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SleepEfficiencyCalculator } from "@/components/sleep-efficiency-calculator";
 
 export const metadata: Metadata = {
-  title: "Sleep Efficiency Calculator — Measure Your True Rest",
-  description: "Calculate your sleep efficiency to understand the quality of your rest. Learn the difference between time in bed and actual time asleep to improve your sleep hygiene.",
+  title: "Sleep Efficiency Calculator — Measure Your Sleep Quality",
+  description: "Calculate your sleep efficiency percentage to understand your true sleep quality. Learn the difference between time in bed and actual time asleep to improve your rest.",
 };
 
 export default function SleepEfficiencyCalculatorPage() {
@@ -139,7 +139,7 @@ export default function SleepEfficiencyCalculatorPage() {
           The Sleep Efficiency Calculator is a versatile tool with powerful applications for various aspects of life. For parents, it provides a crucial metric for both their own well-being and their child's. A chronically low efficiency score in a parent can be a sign of burnout, highlighting the need for support or a change in the sleep schedule. For a baby, tracking sleep efficiency can help you identify if they are struggling to link sleep cycles, which might be addressed by adjusting their routine with insights from the <Link href="/baby-sleep-schedule-calculator">Baby Sleep Schedule Calculator</Link>. A consistently low efficiency (e.g., below 80%) is a strong indicator that it might be time to consult a pediatrician or sleep consultant.
         </p>
         <p className="mt-4">
-          Beyond parenting, adults can use this tool to optimize their health and performance. If you feel tired despite spending 8 hours in bed, your efficiency score can reveal the truth. A low score might encourage you to improve your "sleep hygiene" by avoiding caffeine late in the day (check our <Link href="/caffeine-cutoff-calculator">Caffeine Cutoff Calculator</Link>) or reducing screen time before bed (see the <Link href="/blue-light-exposure-calculator">Blue Light Exposure Calculator</Link>). By tracking your efficiency over time, you can measure the impact of lifestyle changes and build a routine that maximizes the restorative power of your sleep.
+          Beyond parenting, adults can use this tool to optimize their health and performance. If you feel tired despite spending 8 hours in bed, your efficiency score can reveal the truth. A low score might encourage you to improve your "sleep hygiene" by avoiding caffeine late in the day (check our <Link href="/caffeine-cutoff-calculator">Caffeine Cutoff Calculator</Link>) or reducing screen time before bed (see the <Link href="/screen-time-sleep-impact-calculator">Screen Time Sleep Impact Calculator</Link>). By tracking your efficiency over time, you can measure the impact of lifestyle changes and build a routine that maximizes the restorative power of your sleep.
         </p>
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Quick Hacks & Tips</h3>

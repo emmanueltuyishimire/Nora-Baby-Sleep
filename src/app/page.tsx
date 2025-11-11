@@ -24,7 +24,7 @@ const sleepDurationTools = [
   },
   {
     title: "Sleep Latency Calculator",
-    description: "Estimates how long it takes to fall asleep.",
+    description: "Estimates how long it takes you to fall asleep.",
     href: "/sleep-latency-calculator",
     icon: <Timer className="w-8 h-8 text-primary" />,
   },
@@ -138,7 +138,7 @@ export default function Home() {
           <Bed className="w-10 h-10 text-primary" />
         </div>
         <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl font-headline">
-          Evidence-Based Tools for Better Sleep
+          AI-Powered Sleep Calculators & Guides
         </h1>
         <p className="max-w-3xl text-lg text-muted-foreground">
           Explore a complete suite of free, science-backed sleep calculators and AI-driven guides. Take control of your rest, from understanding your sleep debt to optimizing your family's schedule.

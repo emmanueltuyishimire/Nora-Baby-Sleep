@@ -7,8 +7,8 @@ import { Footer } from '@/components/footer';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'Nora Baby Sleep — Calculators & Guides for Better Sleep',
-  description: 'Explore a complete suite of evidence-based sleep calculators and educational guides. From sleep debt to baby nap schedules, get the tools you need to improve your rest.',
+  title: 'Nora Baby Sleep — AI-Powered Sleep Calculators & Guides',
+  description: 'Explore a complete suite of evidence-based sleep calculators and AI-driven educational guides. From sleep debt to baby nap schedules, get the tools you need to improve your rest.',
 };
 
 export default function RootLayout({

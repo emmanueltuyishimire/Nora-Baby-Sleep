@@ -18,6 +18,12 @@ import {
 } from "@/components/ui/table";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SleepLatencyCalculator } from "@/components/sleep-latency-calculator";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Sleep Latency Calculator — How Long to Fall Asleep?",
+    description: "Measure your sleep onset latency—the time it takes to fall asleep. Assess your sleep quality, identify issues, and optimize your bedtime routine for more efficient rest."
+};
 
 export default function SleepLatencyCalculatorPage() {
   return (
@@ -107,7 +113,7 @@ export default function SleepLatencyCalculatorPage() {
           <CardContent>
             <p><strong>Scenario:</strong> Someone is feeling stressed and lies awake in bed for a long time.</p>
             <p><strong>Inputs:</strong> Bedtime = 23:00, Asleep Time = 00:15. Habits: Used phone in bed, high stress.</p>
-            <p><strong>Calculation & Results:</strong> The latency is <strong>75 minutes</strong> (High). The AI would analyze this and likely connect the high latency to the reported screen time and high stress, suggesting a wind-down routine and using the <Link href="/blue-light-exposure-calculator">Blue Light Exposure Calculator</Link> to understand the impact of screens.</p>
+            <p><strong>Calculation & Results:</strong> The latency is <strong>75 minutes</strong> (High). The AI would analyze this and likely connect the high latency to the reported screen time and high stress, suggesting a wind-down routine and using the <Link href="/screen-time-sleep-impact-calculator">Screen Time Sleep Impact Calculator</Link> to understand the impact of screens.</p>
           </CardContent>
         </Card>
          <Card className="my-4">

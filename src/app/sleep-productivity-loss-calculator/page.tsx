@@ -19,7 +19,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SleepProductivityLossCalculator } from "@/components/sleep-productivity-loss-calculator";
 
 export const metadata: Metadata = {
-  title: "Sleep & Productivity Calculator — Quantify the Cost of Poor Sleep",
+  title: "Sleep & Productivity Calculator — Quantify the Cost of Lost Sleep",
   description: "Get a personalized, AI-driven analysis of how your sleep habits are impacting your focus, creativity, and productivity at work. Understand and reverse the effects of sleep debt.",
 };
 

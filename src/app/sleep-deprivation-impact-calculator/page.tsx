@@ -19,7 +19,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SleepDeprivationImpactCalculator } from "@/components/sleep-deprivation-impact-calculator";
 
 export const metadata: Metadata = {
-  title: "Sleep Deprivation Impact Calculator — Assess the Cost of Lost Sleep",
+  title: "Sleep Deprivation Impact Calculator — The Cost of Lost Sleep",
   description: "Quantify the cognitive, emotional, and physical impact of your sleep debt. Get a personalized AI analysis of how sleep deprivation affects your focus, mood, and health.",
 };
 
@@ -139,7 +139,7 @@ export default function SleepDeprivationImpactCalculatorPage() {
           This calculator's primary use case is validation and motivation. For many, the consequences of sleep loss are nebulous. This tool makes them concrete. When a user sees their personal feeling of "being clumsy" explained as "impaired motor control and slower reaction times due to sleep deprivation," it provides a powerful moment of clarity. This validation can be the catalyst for prioritizing sleep. It's an invaluable tool for students during exam periods, helping them understand that an all-nighter often impairs memory recall more than it helps.
         </p>
         <p className="mt-4">
-         Another key use case is in relationships and workplaces. A user struggling with mood swings can use their personalized report to explain to a partner, "According to this analysis, my irritability is a direct neurological response to my sleep debt; it's not about you." This can foster empathy and collaborative problem-solving. Similarly, it can help people advocate for healthier work-life boundaries by providing a science-backed explanation for why chronic sleep loss leads to reduced productivity, a metric you can estimate with our <Link href="/sleep-productivity-loss-calculator">Sleep Productivity Loss Calculator</Link>.
+         Another key use case is in relationships and workplaces. A user struggling with mood swings can use their personalized report to explain to a partner, "According to this analysis, my irritability is a direct neurological response to my sleep debt; it's not about you." This can foster empathy and collaborative problem-solving. Similarly, it can help people advocate for healthier work-life boundaries by providing a science-backed explanation for why chronic sleep loss leads to reduced productivity, a metric you can estimate with our <Link href="/sleep-productivity-loss-calculator">Sleep & Productivity Calculator</Link>.
         </p>
 
         <Accordion type="single" collapsible className="w-full mt-8">

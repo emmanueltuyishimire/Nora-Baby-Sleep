@@ -19,7 +19,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScreenTimeImpactCalculator } from "@/components/screen-time-impact-calculator";
 
 export const metadata: Metadata = {
-  title: "Screen Time Sleep Impact Calculator — See How Blue Light Affects Your Sleep",
+  title: "Screen Time & Sleep Impact Calculator — Blue Light Effects",
   description: "Get a personalized, AI-driven analysis of how your screen time habits are impacting your sleep quality, melatonin production, and overall health.",
 };
 
@@ -105,7 +105,7 @@ export default function ScreenTimeImpactCalculatorPage() {
           <li><strong>Seamless Integration:</strong> Recommends other relevant tools, like the <Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link>, to build a holistic sleep improvement plan.</li>
         </ul>
 
-        <h3 className="mt-8 mb-4 text-2xl font-headline">Step-by-Step Instructions</h3>
+        <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Step-by-Step Instructions</h3>
         <ol className="pl-6 list-decimal">
           <li><strong>Navigate to the Calculator:</strong> Find the interactive calculator section on this page.</li>
           <li><strong>Enter Your Screen Time Habits:</strong> Use the dropdown menus to select your total daily screen time, your usage in the last hour before bed, your primary device, and your typical activity.</li>
@@ -165,9 +165,9 @@ export default function ScreenTimeImpactCalculatorPage() {
             </AccordionContent>
           </AccordionItem>
            <AccordionItem value="item-5">
-            <AccordionTrigger>How is this different from the Blue Light Exposure Calculator?</AccordionTrigger>
+            <AccordionTrigger>How does screen time relate to caffeine?</AccordionTrigger>
             <AccordionContent>
-             This tool provides a qualitative, AI-driven analysis of your habits. The <Link href="/blue-light-exposure-calculator">Blue Light Exposure Calculator</Link> aims to provide a more quantitative estimate of the disruption, giving a score or time-based impact. They work together to give you a full picture.
+             Both blue light and caffeine are powerful stimulants that can delay your natural sleep signals. Combining late-night screen time with an evening coffee is a recipe for insomnia. Use our <Link href="/caffeine-cutoff-calculator">Caffeine Cutoff Calculator</Link> to manage your intake.
             </AccordionContent>
           </AccordionItem>
         </Accordion>
