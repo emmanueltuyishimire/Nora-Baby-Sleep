@@ -1,31 +1,9 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import calculatorLinks from '@/lib/calculator-links';
 import JsonLd from '@/components/json-ld';
-import { Calculator, Percent, Recycle, Clock, Timer, Bed, Baby, CalendarDays, ToyBrick, ClipboardList, Hourglass, TrendingUp, BatteryCharging, BrainCircuit, Sunrise, Plane, Coffee, Smartphone } from 'lucide-react';
+import { Calculator } from 'lucide-react';
 import React from 'react';
-
-const iconMap: { [key: string]: React.ReactNode } = {
-    Calculator: <Calculator className="w-8 h-8 text-primary" />,
-    Percent: <Percent className="w-8 h-8 text-primary" />,
-    Recycle: <Recycle className="w-8 h-8 text-primary" />,
-    Clock: <Clock className="w-8 h-8 text-primary" />,
-    Timer: <Timer className="w-8 h-8 text-primary" />,
-    Bed: <Bed className="w-8 h-8 text-primary" />,
-    Baby: <Baby className="w-8 h-8 text-primary" />,
-    CalendarDays: <CalendarDays className="w-8 h-8 text-primary" />,
-    ToyBrick: <ToyBrick className="w-8 h-8 text-primary" />,
-    ClipboardList: <ClipboardList className="w-8 h-8 text-primary" />,
-    Hourglass: <Hourglass className="w-8 h-8 text-primary" />,
-    TrendingUp: <TrendingUp className="w-8 h-8 text-primary" />,
-    BatteryCharging: <BatteryCharging className="w-8 h-8 text-primary" />,
-    BrainCircuit: <BrainCircuit className="w-8 h-8 text-primary" />,
-    Sunrise: <Sunrise className="w-8 h-8 text-primary" />,
-    Plane: <Plane className="w-8 h-8 text-primary" />,
-    Coffee: <Coffee className="w-8 h-8 text-primary" />,
-    Smartphone: <Smartphone className="w-8 h-8 text-primary" />,
-};
 
 export const metadata: Metadata = {
   title: 'All Sleep Calculators — Nora Baby Sleep',
@@ -77,25 +55,19 @@ export default function CalculatorsPage() {
             </p>
         </div>
 
-        <div className="container max-w-6xl mt-16 space-y-16">
+        <div className="container max-w-3xl mt-16 prose prose-lg">
             {toolCategories.map(category => (
-                <div key={category.title}>
-                    <h2 className="mb-8 text-3xl font-bold text-center font-headline">{category.title}</h2>
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div key={category.title} className="mb-12 last:mb-0">
+                    <h2 className="text-2xl font-bold text-center font-headline">{category.title}</h2>
+                    <ul className="grid grid-cols-1 gap-x-8 gap-y-2 text-center list-none p-0 md:grid-cols-2">
                         {category.tools.map((tool) => (
-                        <Link key={tool.title} href={tool.href} className="flex">
-                            <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
-                            <CardHeader className="items-center text-center">
-                                <div className="p-3 mb-4 rounded-full bg-accent">
-                                {iconMap[tool.icon]}
-                                </div>
-                                <CardTitle>{tool.title}</CardTitle>
-                                <CardDescription>{tool.description}</CardDescription>
-                            </CardHeader>
-                            </Card>
-                        </Link>
+                           <li key={tool.title} className="p-0">
+                             <Link href={tool.href} className="text-lg transition-colors hover:text-primary">
+                               {tool.title}
+                             </Link>
+                           </li>
                         ))}
-                    </div>
+                    </ul>
                 </div>
             ))}
         </div>
