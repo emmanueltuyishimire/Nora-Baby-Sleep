@@ -2,6 +2,7 @@
 
 import { Timer } from "lucide-react";
 import Link from "next/link";
+import { Metadata } from 'next';
 import {
   Accordion,
   AccordionContent,
@@ -19,10 +20,16 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SleepLatencyCalculator } from "@/components/sleep-latency-calculator";
 
+// This metadata would be used in a server component layout if this page were not a client component.
+// For client components, metadata should be handled in parent layouts or via the new Metadata API hooks if applicable.
+// export const metadata: Metadata = {
+//   title: "Sleep Latency Calculator — How Long to Fall Asleep?",
+//   description: "Measure your sleep onset latency—the exact time it takes you to transition from wakefulness to sleep. Optimize your bedtime routine for more efficient and restorative rest.",
+// };
 
 export default function SleepLatencyCalculatorPage() {
   return (
-    <div className="flex flex-col items-center w-full px-4 py-8 md:py_12">
+    <div className="flex flex-col items-center w-full px-4 py-8 md:py-12">
       <div className="container flex flex-col items-center gap-8 text-center">
         <div className="p-3 rounded-full bg-accent">
           <Timer className="w-8 h-8 text-primary" />
@@ -100,7 +107,7 @@ export default function SleepLatencyCalculatorPage() {
           <CardContent>
             <p><strong>Scenario:</strong> An adult with a regular sleep schedule goes to bed at 10:30 PM.</p>
             <p><strong>Inputs:</strong> Bedtime = 22:30, Asleep Time = 22:48. Habits: No caffeine, no screen time, dark room, low stress.</p>
-            <p><strong>Calculation & Results:</strong> The latency is &lt;strong&gt;18 minutes&lt;/strong&gt; (Healthy). The AI analysis would likely confirm that their excellent pre-sleep habits contribute to this ideal latency.</p>
+            <p><strong>Calculation & Results:</strong> The latency is <strong>18 minutes</strong> (Healthy). The AI analysis would likely confirm that their excellent pre-sleep habits contribute to this ideal latency.</p>
           </CardContent>
         </Card>
         <Card className="my-4">
@@ -108,7 +115,7 @@ export default function SleepLatencyCalculatorPage() {
           <CardContent>
             <p><strong>Scenario:</strong> Someone is feeling stressed and lies awake in bed for a long time.</p>
             <p><strong>Inputs:</strong> Bedtime = 23:00, Asleep Time = 00:15. Habits: Used phone in bed, high stress.</p>
-            <p><strong>Calculation & Results:</strong> The latency is &lt;strong&gt;75 minutes&lt;/strong&gt; (High). The AI would analyze this and likely connect the high latency to the reported screen time and high stress, suggesting a wind-down routine and using the <Link href="/blue-light-exposure-calculator">Blue Light Exposure Calculator</Link> to understand the impact of screens.</p>
+            <p><strong>Calculation & Results:</strong> The latency is <strong>75 minutes</strong> (High). The AI would analyze this and likely connect the high latency to the reported screen time and high stress, suggesting a wind-down routine and using the <Link href="/blue-light-exposure-calculator">Blue Light Exposure Calculator</Link> to understand the impact of screens.</p>
           </CardContent>
         </Card>
          <Card className="my-4">
@@ -116,7 +123,7 @@ export default function SleepLatencyCalculatorPage() {
           <CardContent>
              <p><strong>Scenario:</strong> A teenager who has been staying up late for exams feels exhausted and falls asleep almost instantly.</p>
             <p><strong>Inputs:</strong> Bedtime = 22:00, Asleep Time = 22:03. Habits: Drank caffeine in the afternoon.</p>
-            <p><strong>Calculation & Results:</strong> The latency is just &lt;strong&gt;3 minutes&lt;/strong&gt; (Very Low). The AI analysis would suggest this is a strong sign of sleep deprivation and recommend using the <Link href="/sleep-debt-calculator">Sleep Debt Calculator</Link> to quantify the sleep deficit. It might also note that even with caffeine, the exhaustion was overwhelming.</p>
+            <p><strong>Calculation & Results:</strong> The latency is just <strong>3 minutes</strong> (Very Low). The AI analysis would suggest this is a strong sign of sleep deprivation and recommend using the <Link href="/sleep-debt-calculator">Sleep Debt Calculator</Link> to quantify the sleep deficit. It might also note that even with caffeine, the exhaustion was overwhelming.</p>
           </CardContent>
         </Card>
 
@@ -127,6 +134,10 @@ export default function SleepLatencyCalculatorPage() {
         <p className="mt-4">
          For adults, a consistently long sleep latency is a red flag for insomnia. By tracking this metric, you can test the effectiveness of interventions like reducing caffeine intake (use the <Link href="/caffeine-cutoff-calculator">Caffeine Cutoff Calculator</Link>) or establishing a relaxing pre-sleep routine. Conversely, falling asleep too quickly isn't always a good sign; it often indicates you're not getting enough sleep overall. Pairing this tool with the <Link href="/sleep-cycle-calculator">Sleep Cycle Calculator</Link> can help you create a schedule that gives you both sufficient quantity and quality of sleep.
         </p>
+
+        <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Quick Hacks & Tips</h3>
+        <p>If you're struggling with falling asleep, here are some quick tips. <strong>Problem:</strong> You lie in bed for over 30 minutes with your mind racing. <strong>Hack:</strong> Get out of bed. Go to a different room and do something calming, like reading a book under dim light, for 15-20 minutes until you feel sleepy again. This prevents your brain from associating your bed with wakeful anxiety. <strong>Problem:</strong> Your child fights bedtime for an hour every night. <strong>Hack:</strong> Implement a "bedtime fading" technique. Start bedtime 30 minutes later than usual for a few nights until they fall asleep quickly, then gradually move it earlier by 10-15 minutes every few days. This aligns their bedtime with their natural sleep window. You can use the <Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link> to find your target.</p>
+        
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Common Mistakes & How to Avoid Them</h3>
         <Table>
