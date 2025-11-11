@@ -1,4 +1,4 @@
-import { Calculator, Percent, Recycle, Clock, Timer, Bed, Baby, CalendarDays, ToyBrick, ClipboardList, Hourglass, TrendingUp, BatteryCharging, BrainCircuit, Sunrise, Plane, Coffee, Smartphone, TrendingDown, Eye, HelpCircle } from "lucide-react";
+import { Calculator, Percent, Recycle, Clock, Timer, Bed, Baby, CalendarDays, ToyBrick, ClipboardList, Hourglass, TrendingUp, BatteryCharging, BrainCircuit, Sunrise, Plane, Coffee, Smartphone, Eye, HelpCircle } from "lucide-react";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
@@ -131,20 +131,20 @@ const lifestyleTools = [
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center w-full px-4 py-8 md:py-12">
-      <div className="container flex flex-col items-center gap-8 text-center">
+    <div className="flex flex-col items-center w-full px-4 py-12 md:py-16">
+      <div className="container flex flex-col items-center gap-6 text-center">
         <div className="p-3 rounded-full bg-accent">
           <Bed className="w-10 h-10 text-primary" />
         </div>
-        <h1 className="text-4xl font-bold tracking-tighter md:text-5xl lg:text-6xl font-headline">
-          Free Sleep Calculators & Trackers
+        <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl font-headline">
+          Evidence-Based Tools for Better Sleep
         </h1>
         <p className="max-w-3xl text-lg text-muted-foreground">
-          Explore 20+ free tools to optimize your sleep, naps, and recovery. Understand your sleep debt, efficiency, and cycles to improve your overall wellness.
+          Explore a complete suite of free, science-backed sleep calculators and AI-driven guides. Take control of your rest, from understanding your sleep debt to optimizing your family's schedule.
         </p>
       </div>
 
-      <div className="container max-w-5xl mt-16">
+      <div className="container max-w-6xl mt-16">
         <h2 className="mb-8 text-3xl font-bold text-center font-headline">Sleep Duration & Quality</h2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {sleepDurationTools.map((tool) => (
@@ -163,7 +163,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="container max-w-5xl mt-16">
+      <div className="container max-w-6xl mt-16">
         <h2 className="mb-8 text-3xl font-bold text-center font-headline">Baby &amp; Child Sleep</h2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {babySleepTools.map((tool) => (
@@ -182,7 +182,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="container max-w-5xl mt-16">
+      <div className="container max-w-6xl mt-16">
         <h2 className="mb-8 text-3xl font-bold text-center font-headline">Recovery, Performance & Health</h2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {recoveryTools.map((tool) => (
@@ -201,7 +201,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="container max-w-5xl mt-16">
+      <div className="container max-w-6xl mt-16">
         <h2 className="mb-8 text-3xl font-bold text-center font-headline">Lifestyle & Habit Integration</h2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {lifestyleTools.map((tool) => (
