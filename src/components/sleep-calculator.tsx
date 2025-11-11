@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useState, useTransition, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { Clock, HelpCircle, LoaderCircle } from 'lucide-react';
+import { Clock, HelpCircle, LoaderCircle, User } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -16,6 +16,13 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -30,8 +37,33 @@ import { SleepTips } from './sleep-tips';
 
 const daysOfWeek = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
+const ageGroups = [
+  'Newborns (0–3 months)',
+  'Infants (4–11 months)',
+  'Toddlers (1–2 years)',
+  'Preschoolers (3–5 years)',
+  'School-age children (6–13 years)',
+  'Teenagers (14–17 years)',
+  'Young adults (18–25 years)',
+  'Adults (26–64 years)',
+  'Older adults (65+ years)',
+] as const;
+
+const recommendedSleep = {
+  'Newborns (0–3 months)': { min: 14, max: 17, default: 15.5 },
+  'Infants (4–11 months)': { min: 12, max: 16, default: 14 },
+  'Toddlers (1–2 years)': { min: 11, max: 14, default: 12.5 },
+  'Preschoolers (3–5 years)': { min: 10, max: 13, default: 11.5 },
+  'School-age children (6–13 years)': { min: 9, max: 11, default: 10 },
+  'Teenagers (14–17 years)': { min: 8, max: 10, default: 9 },
+  'Young adults (18–25 years)': { min: 7, max: 9, default: 8 },
+  'Adults (26–64 years)': { min: 7, max: 9, default: 8 },
+  'Older adults (65+ years)': { min: 7, max: 8, default: 7.5 },
+};
+
 const sleepFormSchema = z.object({
-  targetSleep: z.number().min(4).max(12),
+  ageGroup: z.enum(ageGroups),
+  targetSleep: z.number().min(4).max(18),
   schedule: z.array(z.object({
     sleepTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, "Invalid time format"),
     wakeTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, "Invalid time format"),
@@ -52,11 +84,21 @@ export function SleepCalculator() {
   const form = useForm<SleepFormData>({
     resolver: zodResolver(sleepFormSchema),
     defaultValues: {
+      ageGroup: 'Adults (26–64 years)',
       targetSleep: 8,
       schedule: daysOfWeek.map(() => ({ sleepTime: '23:00', wakeTime: '07:00' })),
       sleepHabits: '',
     },
   });
+
+  const ageGroupValue = form.watch('ageGroup');
+
+  useEffect(() => {
+    if (ageGroupValue) {
+      const newTarget = recommendedSleep[ageGroupValue].default;
+      form.setValue('targetSleep', newTarget);
+    }
+  }, [ageGroupValue, form]);
 
   const calculateSleepDuration = (sleepTime: string, wakeTime: string) => {
     const [sleepH, sleepM] = sleepTime.split(':').map(Number);
@@ -121,6 +163,8 @@ export function SleepCalculator() {
   };
   
   const targetSleepValue = form.watch('targetSleep');
+  const selectedAgeGroup = form.watch('ageGroup');
+  const currentRecommendation = recommendedSleep[selectedAgeGroup];
 
   return (
     <TooltipProvider>
@@ -130,9 +174,36 @@ export function SleepCalculator() {
             <Card>
               <CardHeader>
                 <CardTitle>Your Weekly Sleep</CardTitle>
-                <CardDescription>Enter your target sleep and daily schedule to calculate your sleep debt.</CardDescription>
+                <CardDescription>Enter your age group and daily schedule to calculate your sleep debt.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
+                 <FormField
+                  control={form.control}
+                  name="ageGroup"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Age Group</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <User className="w-4 h-4 mr-2" />
+                            <SelectValue placeholder="Select an age group" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {ageGroups.map(group => (
+                            <SelectItem key={group} value={group}>{group}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormDescription>
+                        Recommended sleep: {currentRecommendation.min}–{currentRecommendation.max} hours.
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                
                 <FormField
                   control={form.control}
                   name="targetSleep"
@@ -144,8 +215,8 @@ export function SleepCalculator() {
                       </div>
                       <FormControl>
                         <Slider
-                          min={4}
-                          max={12}
+                          min={currentRecommendation.min}
+                          max={currentRecommendation.max}
                           step={0.5}
                           onValueChange={(value) => field.onChange(value[0])}
                           value={[field.value]}

@@ -45,14 +45,15 @@ export default function SleepDebtCalculatorPage() {
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">How the Calculator Works</h3>
         <p>
-          Our Sleep Debt Calculator uses a straightforward, evidence-based formula to determine your sleep deficit over a one-week period. It compares the amount of sleep you actually get against your recommended sleep target. Here’s a breakdown of its logic and the data it needs:
+          Our Sleep Debt Calculator uses a straightforward, evidence-based formula to determine your sleep deficit over a one-week period. It compares the amount of sleep you actually get against your recommended sleep target, which is personalized based on your selected age group according to guidelines from the American Academy of Sleep Medicine.
         </p>
         <p>
           <strong>Input Requirements:</strong>
         </p>
         <ul className="pl-6 list-disc">
-          <li><strong>Daily Sleep Target:</strong> This is the number of hours of sleep you aim to get each night. For adults, this is typically 7-9 hours. For children and babies, the requirement is higher. The calculator defaults to 8 hours but allows you to adjust it from 4 to 12 hours to match your personal or your child's needs.</li>
-          <li><strong>Daily Schedule (Bed Time & Wake Time):</strong> For each day of the week (Monday through Sunday), you'll input the time you went to bed and the time you woke up. The tool handles overnight calculations automatically (e.g., sleeping from 11 PM to 7 AM). It assumes a standard 24-hour clock format.</li>
+          <li><strong>Age Group:</strong> Select the appropriate age category, from "Newborn" to "Older Adult," to load clinically recommended sleep targets.</li>
+          <li><strong>Daily Sleep Target:</strong> This is the number of hours of sleep you aim to get each night. The calculator automatically sets a default based on your age group, but you can adjust it to match personal needs.</li>
+          <li><strong>Daily Schedule (Bed Time & Wake Time):</strong> For each day of the week, input the time you went to bed and the time you woke up. The tool handles overnight calculations automatically.</li>
         </ul>
         <p className="mt-4">
           <strong>Internal Logic & Formula:</strong>
@@ -95,17 +96,18 @@ export default function SleepDebtCalculatorPage() {
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Features of the Sleep Debt Tool</h3>
         <ul className="pl-6 list-disc">
-          <li><strong>Personalized Sleep Target:</strong> Adjust your target from 4 to 12 hours, making it suitable for adults, teens, and children.</li>
+          <li><strong>Age-Based Recommendations:</strong> Automatically sets your sleep target based on AASM guidelines for newborns, infants, adults, and more.</li>
+          <li><strong>Personalized Sleep Target:</strong> Adjust your target within the recommended range to fit individual needs.</li>
           <li><strong>Weekly Data Visualization:</strong> A bar chart instantly shows you your daily sleep hours against your target, making it easy to spot patterns.</li>
           <li><strong>AI-Powered Sleep Tips:</strong> Enter your sleep habits to receive personalized, actionable advice from our AI to help you reduce your sleep debt.</li>
           <li><strong>Sleep Surplus/Deficit:</strong> The final calculation clearly states whether you have a sleep debt or a surplus for the week.</li>
           <li><strong>Mobile-Friendly Design:</strong> Track your sleep on any device, anywhere.</li>
-          <li><strong>Quick & Simple Interface:</strong> Get your results in under a minute with our intuitive time pickers and sliders.</li>
         </ul>
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Step-by-Step Instructions</h3>
         <ol className="pl-6 list-decimal">
-          <li><strong>Set Your Goal:</strong> Use the "Daily Sleep Target" slider to set the number of hours you or your child should ideally sleep per night.</li>
+          <li><strong>Select Your Age Group:</strong> Choose the appropriate age range from the dropdown menu to set the recommended sleep target.</li>
+          <li><strong>Adjust Your Goal:</strong> Use the "Daily Sleep Target" slider to fine-tune the number of hours you or your child should ideally sleep per night.</li>
           <li><strong>Enter Your Schedule:</strong> For each day from Monday to Sunday, enter your typical "Bed Time" and "Wake Time" using the time input fields.</li>
           <li><strong>Describe Your Habits (Optional):</strong> For AI-powered advice, briefly describe your sleep environment and pre-sleep routine in the "Describe Your Sleep Habits" text box.</li>
           <li><strong>Calculate:</strong> Click the "Calculate Sleep Debt" button.</li>
@@ -116,39 +118,40 @@ export default function SleepDebtCalculatorPage() {
         <Card className="my-4">
           <CardHeader><CardTitle>Example 1: The Busy Parent</CardTitle></CardHeader>
           <CardContent>
-            <p><strong>Scenario:</strong> A new parent aims for 8 hours of sleep but often gets less due to a baby's feeding schedule.</p>
-            <p><strong>Inputs:</strong> Target = 8 hours. Weekday sleep: 23:30 to 05:30 (6 hrs). Weekend sleep: 23:00 to 07:00 (8 hrs).</p>
+            <p><strong>Scenario:</strong> A new parent (Infant age group) aims for the recommended 14 hours for their baby but often gets less due to feeding schedules.</p>
+            <p><strong>Inputs:</strong> Age Group = 'Infants (4–11 months)', Target = 14 hours. Actual sleep is fragmented.</p>
+            <p>After summing up fragmented sleep periods: Weekday sleep: 12 hrs. Weekend sleep: 13 hrs.</p>
             <p><strong>Calculation:</strong></p>
             <ul className="pl-6 list-disc">
-                <li>Total Actual Sleep: (5 days × 6 hrs) + (2 days × 8 hrs) = 30 + 16 = 46 hours.</li>
-                <li>Total Target Sleep: 8 hours × 7 days = 56 hours.</li>
-                <li><strong>Sleep Debt: 56 − 46 = 10 hours.</strong></li>
+                <li>Total Actual Sleep: (5 days × 12 hrs) + (2 days × 13 hrs) = 60 + 26 = 86 hours.</li>
+                <li>Total Target Sleep: 14 hours × 7 days = 98 hours.</li>
+                <li><strong>Sleep Debt: 98 − 86 = 12 hours for the baby.</strong></li>
             </ul>
           </CardContent>
         </Card>
         <Card className="my-4">
           <CardHeader><CardTitle>Example 2: The Student During Exams</CardTitle></CardHeader>
           <CardContent>
-            <p><strong>Scenario:</strong> A college student with a 7-hour sleep target pulls late nights studying but sleeps in on the weekend.</p>
-            <p><strong>Inputs:</strong> Target = 7 hours. Mon-Thurs sleep: 02:00 to 07:00 (5 hrs). Fri-Sat sleep: 01:00 to 11:00 (10 hrs). Sun sleep: 23:00 to 07:00 (8 hrs).</p>
+            <p><strong>Scenario:</strong> A college student with a 8-hour sleep target pulls late nights studying but sleeps in on the weekend.</p>
+            <p><strong>Inputs:</strong> Age Group = 'Teenagers (14–17 years)', Target = 8 hours. Mon-Thurs sleep: 02:00 to 07:00 (5 hrs). Fri-Sat sleep: 01:00 to 11:00 (10 hrs). Sun sleep: 23:00 to 07:00 (8 hrs).</p>
             <p><strong>Calculation:</strong></p>
             <ul className="pl-6 list-disc">
                 <li>Total Actual Sleep: (4 × 5) + (2 × 10) + 8 = 20 + 20 + 8 = 48 hours.</li>
-                <li>Total Target Sleep: 7 hours × 7 days = 49 hours.</li>
-                <li><strong>Sleep Debt: 49 − 48 = 1 hour.</strong></li>
+                <li>Total Target Sleep: 8 hours × 7 days = 56 hours.</li>
+                <li><strong>Sleep Debt: 56 − 48 = 8 hours.</strong></li>
             </ul>
           </CardContent>
         </Card>
          <Card className="my-4">
-          <CardHeader><CardTitle>Example 3: The Wellness-Focused Individual</CardTitle></CardHeader>
+          <CardHeader><CardTitle>Example 3: The Wellness-Focused Adult</CardTitle></CardHeader>
           <CardContent>
-            <p><strong>Scenario:</strong> Someone prioritizes sleep, aiming for 9 hours nightly, and mostly achieves it.</p>
-            <p><strong>Inputs:</strong> Target = 9 hours. Weekday sleep: 22:00 to 07:00 (9 hrs). Weekend sleep: 22:00 to 08:00 (10 hrs).</p>
+            <p><strong>Scenario:</strong> Someone prioritizes sleep, aiming for 8 hours nightly, and mostly achieves it.</p>
+            <p><strong>Inputs:</strong> Age Group = 'Adults (26–64 years)', Target = 8 hours. Weekday sleep: 22:00 to 06:00 (8 hrs). Weekend sleep: 22:00 to 07:00 (9 hrs).</p>
             <p><strong>Calculation:</strong></p>
             <ul className="pl-6 list-disc">
-                <li>Total Actual Sleep: (5 × 9) + (2 × 10) = 45 + 20 = 65 hours.</li>
-                <li>Total Target Sleep: 9 hours × 7 days = 63 hours.</li>
-                <li><strong>Sleep Debt: 63 − 65 = -2 hours (a 2-hour surplus).</strong></li>
+                <li>Total Actual Sleep: (5 × 8) + (2 × 9) = 40 + 18 = 58 hours.</li>
+                <li>Total Target Sleep: 8 hours × 7 days = 56 hours.</li>
+                <li><strong>Sleep Debt: 56 − 58 = -2 hours (a 2-hour surplus).</strong></li>
             </ul>
           </CardContent>
         </Card>
@@ -177,7 +180,7 @@ export default function SleepDebtCalculatorPage() {
             <TableRow>
               <TableCell>Using Unrealistic Targets</TableCell>
               <TableCell>Setting a sleep target of 9 hours when your lifestyle only permits 7.</TableCell>
-              <TableCell>Start with an achievable target. It's better to consistently hit a 7.5-hour target than to always fail at a 9-hour one.</TableCell>
+              <TableCell>Start with the recommended target for your age group. It's better to consistently hit a realistic target than to always fail at an unrealistic one.</TableCell>
             </TableRow>
              <TableRow>
               <TableCell>Ignoring Weekend Sleep</TableCell>
@@ -196,13 +199,13 @@ export default function SleepDebtCalculatorPage() {
           <AccordionItem value="item-1">
             <AccordionTrigger>How accurate is the Sleep Debt Calculator?</AccordionTrigger>
             <AccordionContent>
-              The calculator is highly accurate for its purpose, which is to estimate the difference between your target sleep and actual sleep over a week. It uses standard time calculations. For a deeper analysis of sleep quality, consider the <Link href="/sleep-efficiency-calculator">Sleep Efficiency Calculator</Link>.
+              The calculator is highly accurate for its purpose, which is to estimate the difference between your target sleep and actual sleep over a week. By incorporating age-based guidelines, it provides a clinically relevant baseline. For a deeper analysis of sleep quality, consider the <Link href="/sleep-efficiency-calculator">Sleep Efficiency Calculator</Link>.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-2">
             <AccordionTrigger>Can I use this for my baby?</AccordionTrigger>
             <AccordionContent>
-              Yes! Simply adjust the "Daily Sleep Target" to the recommended amount for your baby's age (e.g., 14-17 hours for a newborn). For more specific tools, see our <Link href="/baby-sleep-schedule-calculator">Baby Sleep Schedule Calculator</Link>.
+              Yes! Simply select the "Newborn" or "Infant" age group to adjust the "Daily Sleep Target" to the recommended amount for your baby's age (e.g., 14-17 hours for a newborn). For more specific tools, see our <Link href="/baby-sleep-schedule-calculator">Baby Sleep Schedule Calculator</Link>.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-3">
@@ -226,7 +229,7 @@ export default function SleepDebtCalculatorPage() {
            <AccordionItem value="item-6">
             <AccordionTrigger>Does the calculator account for naps?</AccordionTrigger>
             <AccordionContent>
-             This calculator focuses on primary sleep periods. To understand the restorative power of naps, use our specialized <Link href="/nap-duration-calculator">Nap Duration Calculator</Link>. You could manually add nap time to your main sleep to reflect it here.
+             This calculator focuses on primary sleep periods. For babies and toddlers, you should sum up all sleep periods in a 24-hour cycle and input the total. To understand the restorative power of individual naps, use our specialized <Link href="/nap-duration-calculator">Nap Duration Calculator</Link>.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-7">
