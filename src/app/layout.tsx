@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { Header } from '@/components/header';
+import { Footer } from '@/components/footer';
 
 export const metadata: Metadata = {
   title: 'SleepWise - Sleep Calculators & Trackers',
@@ -27,11 +28,7 @@ export default function RootLayout({
           <main className="flex-grow">
             {children}
           </main>
-          <footer className="w-full py-6 mt-auto border-t">
-            <div className="container text-center text-muted-foreground">
-              <p>&copy; {new Date().getFullYear()} SleepWise. All rights reserved.</p>
-            </div>
-          </footer>
+          <Footer />
         </div>
         <Toaster />
       </body>
