@@ -28,7 +28,7 @@ export async function analyzeProductivityImpact(
       const prompt = ai.definePrompt({
         name: 'productivityImpactPrompt',
         input: {schema: ProductivityImpactInputSchema},
-        output: {schema: ProductivityimpactOutputSchema},
+        output: {schema: ProductivityImpactOutputSchema},
         prompt: `You are an occupational psychologist and sleep science expert. A user has provided data about their sleep habits and self-reported productivity issues. Your task is to provide a detailed, science-backed analysis of how their sleep is likely impacting their work performance.
 
 User Data:
