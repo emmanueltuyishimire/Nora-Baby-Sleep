@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function SleepDebtCalculatorPage() {
   return (
-    <div className="flex flex-col items-center w-full px-4 py-8 md:py-12">
+    <div className="flex flex-col items-center w-full px-4 py-8 md:py_12">
       <div className="container flex flex-col items-center gap-8 text-center">
         <div className="p-3 rounded-full bg-accent">
           <Calculator className="w-8 h-8 text-primary" />
@@ -92,9 +92,9 @@ export default function SleepDebtCalculatorPage() {
         <p>
           Finally, it subtracts your total actual sleep from your total target sleep to determine your weekly sleep debt.
         </p>
-        <pre className="p-4 my-4 font-bold rounded-md bg-muted text-primary">
+        <pre className="p-4 my-4 rounded-md bg-muted text-primary">
           <code className="font-code">
-            Weekly_Sleep_Debt = Total_Target_Sleep − Total_Actual_Sleep
+            &lt;strong&gt;Weekly_Sleep_Debt = Total_Target_Sleep − Total_Actual_Sleep&lt;/strong&gt;
           </code>
         </pre>
         <p>

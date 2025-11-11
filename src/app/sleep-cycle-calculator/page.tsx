@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function SleepCycleCalculatorPage() {
   return (
-    <div className="flex flex-col items-center w-full px-4 py-8 md:py-12">
+    <div className="flex flex-col items-center w-full px-4 py-8 md:py_12">
       <div className="container flex flex-col items-center gap-8 text-center">
         <div className="p-3 rounded-full bg-accent">
           <Recycle className="w-8 h-8 text-primary" />
@@ -66,7 +66,7 @@ export default function SleepCycleCalculatorPage() {
           <strong>Internal Logic & Formula:</strong>
         </p>
         <p>
-         The calculator assumes that the average person takes about <strong>15 minutes</strong> to fall asleep and that each sleep cycle lasts approximately <strong>90 minutes</strong>. The tool then calculates several optimal times by adding or subtracting multiples of these 90-minute cycles, personalized for the selected age group.
+         The calculator assumes that the average person takes about &lt;strong&gt;15 minutes&lt;/strong&gt; to fall asleep and that each sleep cycle lasts approximately &lt;strong&gt;90 minutes&lt;/strong&gt;. The tool then calculates several optimal times by adding or subtracting multiples of these 90-minute cycles, personalized for the selected age group.
         </p>
         <p>When calculating wake-up times:</p>
         <pre className="p-4 my-4 rounded-md bg-muted">
@@ -110,37 +110,37 @@ export default function SleepCycleCalculatorPage() {
         <Card className="my-4">
           <CardHeader><CardTitle>Example 1: The Early Riser (Adult)</CardTitle></CardHeader>
           <CardContent>
-            <p><strong>Scenario:</strong> An adult needs to wake up at <strong>6:30 AM</strong> for work and wants to know the best time to go to bed.</p>
+            <p><strong>Scenario:</strong> An adult needs to wake up at &lt;strong&gt;6:30 AM&lt;/strong&gt; for work and wants to know the best time to go to bed.</p>
             <p><strong>Inputs:</strong> Age Group = "Adults (26–64 years)", Goal = "I need to wake up at", Time = 06:30.</p>
             <p><strong>Calculation & Results:</strong> The calculator works backward from 6:30 AM, targeting 5-6 sleep cycles (7.5-9 hours).
             </p>
             <ul className="pl-6 list-disc">
-                <li>For 6 cycles (9 hours of sleep): Go to bed at <strong>9:15 PM</strong>.</li>
-                <li>For 5 cycles (7.5 hours of sleep): Go to bed at <strong>10:45 PM</strong>.</li>
+                <li>For 6 cycles (9 hours of sleep): Go to bed at &lt;strong&gt;9:15 PM&lt;/strong&gt;.</li>
+                <li>For 5 cycles (7.5 hours of sleep): Go to bed at &lt;strong&gt;10:45 PM&lt;/strong&gt;.</li>
             </ul>
           </CardContent>
         </Card>
         <Card className="my-4">
           <CardHeader><CardTitle>Example 2: The Teenager's Schedule</CardTitle></CardHeader>
           <CardContent>
-            <p><strong>Scenario:</strong> A teenager plans to go to bed around <strong>11:00 PM</strong> and wants to know when to set their alarm to feel refreshed for school.</p>
+            <p><strong>Scenario:</strong> A teenager plans to go to bed around &lt;strong&gt;11:00 PM&lt;/strong&gt; and wants to know when to set their alarm to feel refreshed for school.</p>
             <p><strong>Inputs:</strong> Age Group = "Teenagers (14–17 years)", Goal = "I want to go to bed at", Time = 23:00.</p>
             <p><strong>Calculation & Results:</strong> The calculator adds 15 minutes for sleep latency, then targets 5-6 cycles (8-10 hours).
             </p>
              <ul className="pl-6 list-disc">
-                <li>For 6 cycles (9 hours of sleep): Wake up at <strong>8:15 AM</strong>.</li>
-                <li>For 5 cycles (7.5 hours of sleep): Wake up at <strong>6:45 AM</strong>.</li>
+                <li>For 6 cycles (9 hours of sleep): Wake up at &lt;strong&gt;8:15 AM&lt;/strong&gt;.</li>
+                <li>For 5 cycles (7.5 hours of sleep): Wake up at &lt;strong&gt;6:45 AM&lt;/strong&gt;.</li>
             </ul>
           </CardContent>
         </Card>
          <Card className="my-4">
           <CardHeader><CardTitle>Example 3: The Parent Planning a Full Night's Rest</CardTitle></CardHeader>
           <CardContent>
-             <p><strong>Scenario:</strong> A parent of a toddler knows their child will likely sleep through the night. They want to get 8 hours of recommended sleep and need to wake up at <strong>7:00 AM</strong>.</p>
+             <p><strong>Scenario:</strong> A parent of a toddler knows their child will likely sleep through the night. They want to get 8 hours of recommended sleep and need to wake up at &lt;strong&gt;7:00 AM&lt;/strong&gt;.</p>
             <p><strong>Inputs:</strong> Age Group = "Adults (26–64 years)", Goal = "I need to wake up at", Time = 07:00.</p>
             <p><strong>Calculation & Results:</strong> The tool suggests aiming for 5 sleep cycles (7.5 hours) or 6 cycles (9 hours). To get close to 8 hours, the user chooses 5 cycles.</p>
              <ul className="pl-6 list-disc">
-                <li>Recommended Bedtime for 5 cycles: <strong>11:15 PM</strong>. (This gives them 7.5 hours of sleep, which is within the 7-9 hour recommendation for adults).</li>
+                <li>Recommended Bedtime for 5 cycles: &lt;strong&gt;11:15 PM&lt;/strong&gt;. (This gives them 7.5 hours of sleep, which is within the 7-9 hour recommendation for adults).</li>
             </ul>
           </CardContent>
         </Card>
