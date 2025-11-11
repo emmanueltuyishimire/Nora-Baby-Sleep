@@ -5,6 +5,7 @@ const URL = 'https://norababysleep.store';
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     '',
+    '/calculators',
     '/about',
     '/contact',
     '/disclaimer',
@@ -35,6 +36,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${URL}${page}`,
     lastModified: new Date(),
     changeFrequency: 'monthly',
-    priority: page === '' ? 1.0 : 0.8,
+    priority: page === '' ? 1.0 : (page === '/calculators' ? 0.9 : 0.8),
   }));
 }
