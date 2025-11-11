@@ -58,13 +58,13 @@ export default function BedtimeByAgeCalculatorPage() {
           <strong>Input Requirements:</strong>
         </p>
         <ul className="pl-6 list-disc">
-          <li><strong>Your Child's Age:</strong> By simply finding your child's age in the table, you can access the relevant recommendations. The calculator is designed for you to visually find the data without needing to enter any information, making it quick and easy to use.</li>
+          <li><strong>Your Child's Age:</strong> By simply selecting your child's age from the dropdown, you can access the relevant recommendations and tailored advice, making it quick and easy to use.</li>
         </ul>
         <p className="mt-4">
           <strong>Internal Logic & Formula:</strong>
         </p>
         <p>
-         The "calculator" is, in fact, a data-driven reference chart. Its logic is based on a well-researched database of pediatric sleep needs. The core principle is that a child's bedtime is not arbitrary; it's biologically determined by their internal clock (circadian rhythm) and their "sleep pressure," which builds during their wake windows.
+         The calculator is a data-driven reference tool. Its logic is based on a well-researched database of pediatric sleep needs. The core principle is that a child's bedtime is not arbitrary; it's biologically determined by their internal clock (circadian rhythm) and their "sleep pressure," which builds during their wake windows.
         </p>
         <p>The recommendations in the table are derived from two key data points:</p>
         <ol className="pl-6 list-decimal">
@@ -86,7 +86,7 @@ export default function BedtimeByAgeCalculatorPage() {
         <ul className="pl-6 list-disc">
           <li><strong>Evidence-Based Recommendations:</strong> All bedtime windows are based on guidelines from leading pediatric and sleep health organizations.</li>
           <li><strong>Comprehensive Age Range:</strong> Provides guidance for every stage, from newborns (0 months) to teenagers (18 years).</li>
-          <li><strong>Clear & Simple Table:</strong> No inputs required. Instantly find your child's age group and see the recommended bedtime window.</li>
+          <li><strong>Interactive Age Selection:</strong> Simply select an age group to get instant, tailored bedtime windows and expert advice.</li>
           <li><strong>Holistic Sleep View:</strong> Includes total daily sleep needs (naps + night) to give you a complete picture of your child's requirements.</li>
           <li><strong>Actionable Starting Point:</strong> Empowers parents with a solid, scientifically-backed starting point for building a healthy sleep schedule.</li>
           <li><strong>Mobile-First Design:</strong> Quickly reference bedtime guidelines from your phone anytime, anywhere.</li>
@@ -94,10 +94,10 @@ export default function BedtimeByAgeCalculatorPage() {
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Step-by-Step Usage Instructions</h3>
         <ol className="pl-6 list-decimal">
-          <li><strong>Locate the Calculator:</strong> Scroll up to the "Recommended Bedtimes by Age" table on this page.</li>
-          <li><strong>Find Your Child's Age Group:</strong> Scan the "Age Group" column to find the row that matches your child's current age.</li>
-          <li><strong>Read the Recommendation:</strong> Look across the row to find the "Total Daily Sleep Needed" and the "Typical Bedtime Window."</li>
-          <li><strong>Implement the Bedtime:</strong> Use the suggested bedtime window to create a consistent bedtime routine for your child. For a more precise time, use the <Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link>.</li>
+          <li><strong>Navigate to the Calculator:</strong> Scroll up to the interactive "Recommended Bedtime by Age" calculator on this page.</li>
+          <li><strong>Select Your Child's Age Group:</strong> Choose the appropriate age range from the dropdown menu.</li>
+          <li><strong>Read the Recommendation:</strong> The calculator will instantly display the recommended "Total Daily Sleep," "Bedtime Window," and age-specific "Expert Advice."</li>
+          <li><strong>Implement the Bedtime:</strong> Use the suggested bedtime window to create a consistent bedtime routine. For a more precise time based on wake-up, use the <Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link>.</li>
         </ol>
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Worked Examples</h3>
@@ -105,8 +105,8 @@ export default function BedtimeByAgeCalculatorPage() {
           <CardHeader><CardTitle>Example 1: The 8-Month-Old Baby</CardTitle></CardHeader>
           <CardContent>
             <p><strong>Scenario:</strong> A parent of an 8-month-old is unsure when their baby should be going to bed. The baby's naps are somewhat inconsistent, but they usually wake for the day around 6:30 AM.</p>
-            <p><strong>Usage:</strong> The parent finds the "7-12 months" row in the table.</p>
-            <p><strong>Results:</strong> The table shows a recommended total sleep of 12-15 hours and a typical bedtime window of <strong>6:00 PM - 7:30 PM</strong>.</p>
+            <p><strong>Usage:</strong> The parent selects "7-12 months" from the calculator's dropdown.</p>
+            <p><strong>Results:</strong> The tool instantly shows a recommended total sleep of 12-15 hours, a typical bedtime window of <strong>6:00 PM - 7:30 PM</strong>, and advice explaining that an early bedtime is crucial at this age to prevent overtiredness.</p>
             <p className="mt-2"><strong>Action:</strong> The parent decides to aim for a consistent 7:00 PM bedtime, giving them a clear target. They use the <Link href="/baby-nap-calculator">Baby Nap Calculator</Link> to ensure the last nap of the day ends early enough to protect this new bedtime.</p>
           </CardContent>
         </Card>
@@ -114,8 +114,8 @@ export default function BedtimeByAgeCalculatorPage() {
           <CardHeader><CardTitle>Example 2: The 4-Year-Old Preschooler</CardTitle></CardHeader>
           <CardContent>
             <p><strong>Scenario:</strong> A 4-year-old has recently dropped their nap and is now extremely cranky and difficult by dinnertime. Their current bedtime is 8:30 PM.</p>
-            <p><strong>Usage:</strong> The parent consults the calculator and finds the "3-5 years" row.</p>
-            <p><strong>Results:</strong> The table recommends 10-13 hours of sleep and a bedtime window of <strong>7:00 PM - 8:30 PM</strong>.</p>
+            <p><strong>Usage:</strong> The parent selects "3-5 years" in the calculator.</p>
+            <p><strong>Results:</strong> The calculator recommends 10-13 hours of sleep and a bedtime window of <strong>7:00 PM - 8:30 PM</strong>. The expert advice highlights the need for a much earlier bedtime on days without a nap.</p>
              <p className="mt-2"><strong>Action:</strong> The parent realizes that without a nap, the 8:30 PM bedtime is far too late. They decide to shift bedtime significantly earlier to 7:15 PM on no-nap days to compensate for the lost daytime sleep and prevent overtiredness.</p>
           </CardContent>
         </Card>
@@ -123,8 +123,8 @@ export default function BedtimeByAgeCalculatorPage() {
           <CardHeader><CardTitle>Example 3: The High School Teenager</CardTitle></CardHeader>
           <CardContent>
              <p><strong>Scenario:</strong> A 15-year-old complains of being tired all the time but insists on staying up until midnight on school nights.</p>
-            <p><strong>Usage:</strong> The parent shows their teen the "13-18 years" row on the chart.</p>
-            <p><strong>Results:</strong> The chart shows a need for 8-10 hours of sleep and suggests a bedtime window of <strong>8:30 PM - 10:00 PM</strong>.</p>
+            <p><strong>Usage:</strong> The parent and teen together select "13-18 years" in the calculator.</p>
+            <p><strong>Results:</strong> The tool shows a need for 8-10 hours of sleep and suggests a bedtime window of <strong>9:00 PM - 10:30 PM</strong>. The advice explains the natural shift in teen circadian rhythms but emphasizes the need for sufficient sleep for school and health.</p>
             <p className="mt-2"><strong>Action:</strong> This objective data provides a powerful, non-confrontational way to start a conversation. They use the <Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link> together to work backward from the teen's 6:30 AM wake-up time, which shows that a bedtime of 9:45 PM is needed to get just 8 hours of sleep. This visual proof helps the teen understand why they are so tired.</p>
           </CardContent>
         </Card>
