@@ -30,14 +30,7 @@ const breadcrumbSchema = {
 };
 
 export default function CalculatorsPage() {
-    const { sleepDurationTools, babySleepTools, recoveryTools, lifestyleTools } = calculatorLinks;
-
-    const toolCategories = [
-        { title: 'Sleep Duration & Quality', tools: sleepDurationTools },
-        { title: 'Baby & Child Sleep', tools: babySleepTools },
-        { title: 'Recovery, Performance & Health', tools: recoveryTools },
-        { title: 'Lifestyle & Habit Integration', tools: lifestyleTools },
-    ];
+    const { allTools } = calculatorLinks;
 
   return (
     <>
@@ -55,21 +48,18 @@ export default function CalculatorsPage() {
             </p>
         </div>
 
-        <div className="container max-w-3xl mt-16 prose prose-lg">
-            {toolCategories.map(category => (
-                <div key={category.title} className="mb-12 last:mb-0">
-                    <h2 className="text-2xl font-bold text-center font-headline">{category.title}</h2>
-                    <ul className="grid grid-cols-1 gap-x-8 gap-y-2 text-center list-none p-0 md:grid-cols-2">
-                        {category.tools.map((tool) => (
-                           <li key={tool.title} className="p-0">
-                             <Link href={tool.href} className="text-lg transition-colors hover:text-primary">
-                               {tool.title}
-                             </Link>
-                           </li>
-                        ))}
-                    </ul>
-                </div>
-            ))}
+        <div className="container max-w-2xl mt-16">
+            <div className="p-8 border rounded-lg bg-card">
+                 <ul className="space-y-4">
+                    {allTools.map((tool) => (
+                       <li key={tool.title} className="p-0 border-b">
+                         <Link href={tool.href} className="block py-3 text-lg transition-colors text-foreground hover:text-primary">
+                           {tool.title}
+                         </Link>
+                       </li>
+                    ))}
+                </ul>
+            </div>
         </div>
       </div>
     </>
