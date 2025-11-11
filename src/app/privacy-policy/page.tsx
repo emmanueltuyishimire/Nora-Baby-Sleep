@@ -40,7 +40,7 @@ export default function PrivacyPolicyPage() {
             <strong>b) Personally Identifiable Information (PII):</strong> We only collect PII when you voluntarily provide it to us. The only instance where we collect PII is when you contact us via our email address. This may include your name, email address, and any other information you choose to provide in your message.
         </p>
         <p>
-            <strong>c) Usage Data & Cookies:</strong> Like most websites, we may collect anonymous usage data through cookies and similar tracking technologies to understand how our Service is used, to monitor its performance, and to improve user experience. This may include information such as your browser type, pages visited, and time spent on pages. This data is aggregated and cannot be used to identify you personally. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
+            <strong>c) Usage Data & Cookies:</strong> Like most websites, we may use services like Google Analytics to collect anonymous usage data through cookies and similar tracking technologies to understand how our Service is used, to monitor its performance, and to improve user experience. This may include information such as your browser type, pages visited, and time spent on pages. This data is aggregated and cannot be used to identify you personally. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
         </p>
 
         <h2 className="font-headline">2. Use of Your Information</h2>
@@ -51,7 +51,7 @@ export default function PrivacyPolicyPage() {
             <li><strong>To Provide and Maintain our Service:</strong> To operate our calculators, generate analyses, and provide the core functionality of the website.</li>
             <li><strong>To Provide AI-Powered Analyses:</strong> To process the data you input into our AI-powered tools and generate personalized, anonymous feedback.</li>
             <li><strong>To Communicate with You:</strong> To respond to your questions, feedback, or inquiries sent to our contact email address.</li>
-            <li><strong>To Improve Our Service:</strong> To understand usage patterns, analyze the performance of our tools, and make improvements to the user experience.</li>
+            <li><strong>To Improve Our Service:</strong> To understand usage patterns with tools like Google Analytics, analyze the performance of our tools, and make improvements to the user experience.</li>
         </ul>
 
         <h2 className="font-headline">3. AI Data Processing</h2>
@@ -69,27 +69,30 @@ export default function PrivacyPolicyPage() {
             We do not sell, trade, rent, or otherwise share your personal information with third parties for marketing purposes. We may disclose information under the following limited circumstances:
         </p>
          <ul className="list-disc">
-            <li><strong>Service Providers:</strong> We may share non-personal, aggregated usage data with trusted third-party service providers who assist us in operating our website, such as hosting providers and analytics services, under strict confidentiality agreements.</li>
+            <li><strong>Service Providers:</strong> We may share non-personal, aggregated usage data with trusted third-party service providers who assist us in operating our website, such as hosting providers and analytics services (e.g., Google Analytics), under strict confidentiality agreements.</li>
             <li><strong>Legal Requirements:</strong> We may disclose your information if required to do so by law or in response to valid requests by public authorities (e.g., a court or a government agency).</li>
         </ul>
 
-
-        <h2 className="font-headline">5. Data Security</h2>
-        <p>
-            We take the security of your data seriously and implement reasonable administrative and technical measures to protect it. However, please be aware that no method of transmission over the Internet or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your information, we cannot guarantee its absolute security.
-        </p>
-        
-        <h2 className="font-headline">6. Third-Party Links & Advertising</h2>
+        <h2 className="font-headline">5. Advertising, Third-Party Links & Affiliate Disclosure</h2>
         <p>
             Our Service may contain links to other websites that are not operated by us. If you click on a third-party link, you will be directed to that third party's site. We strongly advise you to review the Privacy Policy of every site you visit. We have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
         </p>
         <p>
-            We may use third-party advertising companies, such as Google AdSense, to serve ads when you visit our Service. These companies may use information about your visits to this and other websites in order to provide advertisements about goods and services of interest to you.
+            <strong>a) Advertising:</strong> We may use third-party advertising companies, such as Google AdSense, to serve ads when you visit our Service. These companies may use information (not including your name, address, email address, or telephone number) about your visits to this and other websites in order to provide advertisements about goods and services of interest to you.
+        </p>
+        <p>
+            <strong>b) Affiliate Disclosure:</strong> This site may contain affiliate links, which means we may receive a small commission if you make a purchase through a link on our site. This comes at no additional cost to you and helps support the costs of running this free service. We only recommend products and services that we believe will add value to our readers.
+        </p>
+
+
+        <h2 className="font-headline">6. Data Security</h2>
+        <p>
+            We take the security of your data seriously and implement reasonable administrative and technical measures to protect it. However, please be aware that no method of transmission over the Internet or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your information, we cannot guarantee its absolute security.
         </p>
 
         <h2 className="font-headline">7. Children's Privacy</h2>
         <p>
-            Our Service provides tools that can be used by parents for their children, including newborns and infants. We do not knowingly collect any personally identifiable information from children under the age of 13. The information entered into our calculators (e.g., age group, sleep times) is anonymous. If you are a parent or guardian and you are aware that your child has provided us with PII without your consent, please <Link href="/contact">contact us</Link>.
+            Our Service provides tools that can be used by parents for their children, including newborns and infants. We do not knowingly collect any personally identifiable information from children. The information entered into our calculators (e.g., age group, sleep times) is anonymous. If you are a parent or guardian and you are aware that your child has provided us with PII without your consent, please <Link href="/contact">contact us</Link>.
         </p>
 
         <h2 className="font-headline">8. Changes to This Privacy Policy</h2>
