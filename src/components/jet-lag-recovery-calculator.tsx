@@ -1,11 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useTransition, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { format, addDays, parse } from 'date-fns';
-import { Plane, Sun, Moon, Lightbulb, Coffee, ArrowRight } from 'lucide-react';
+import { Plane, Sun, Moon, Lightbulb, Coffee, ArrowRight, LoaderCircle, Sparkles } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -19,6 +19,8 @@ import {
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { Skeleton } from './ui/skeleton';
+import { useToast } from '@/hooks/use-toast';
 
 const timezones = Array.from({ length: 25 }, (_, i) => i - 12).map(tz => `UTC${tz >= 0 ? '+' : ''}${tz}`);
 
@@ -43,6 +45,11 @@ interface AdjustmentStep {
 export function JetLagRecoveryCalculator() {
   const [adjustmentPlan, setAdjustmentPlan] = useState<AdjustmentStep[]>([]);
   const [totalDays, setTotalDays] = useState(0);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
   
   const today = format(new Date(), 'yyyy-MM-dd');
 
@@ -51,13 +58,20 @@ export function JetLagRecoveryCalculator() {
     defaultValues: {
       departureTimezone: 'UTC-5', // e.g., New York (EST)
       arrivalTimezone: 'UTC+1', // e.g., Paris
-      departureDate: today,
+      departureDate: '',
       departureTime: '22:00',
       chronotype: 'hummingbird',
     },
   });
 
+  useEffect(() => {
+    if (isClient) {
+      form.setValue('departureDate', today);
+    }
+  }, [isClient, form, today]);
+
   const onSubmit = (data: FormData) => {
+    setAdjustmentPlan([]);
     const { departureTimezone, arrivalTimezone, chronotype, departureDate } = data;
     
     const departureOffset = parseInt(departureTimezone.replace('UTC', ''));
@@ -116,6 +130,25 @@ export function JetLagRecoveryCalculator() {
     setAdjustmentPlan(plan);
   };
   
+  if (!isClient) {
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Plan Your Jet Lag Recovery</CardTitle>
+                <CardDescription>Enter your travel details to generate a personalized adjustment plan.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <div className="flex justify-center">
+                    <Skeleton className="h-11 w-48" />
+                </div>
+            </CardContent>
+        </Card>
+    )
+  }
+
   return (
     <div className="space-y-8">
       <Form {...form}>
@@ -247,5 +280,3 @@ export function JetLagRecoveryCalculator() {
     </div>
   );
 }
-
-    
