@@ -13,9 +13,9 @@ const navLinks = [
 export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b backdrop-blur-sm bg-background/80">
-      <div className="container flex items-center justify-between h-20">
+      <div className="container flex items-center justify-between h-24">
         <Link href="/" className="flex items-center gap-2 mr-6">
-          <Image src="/logo.png" alt="Nora Baby Sleep Logo" width={56} height={56} className="w-14 h-14" />
+          <Image src="/logo.png" alt="Nora Baby Sleep Logo" width={80} height={80} className="w-20 h-20" />
           <span className="hidden text-xl font-bold sm:inline-block font-headline">Nora Baby Sleep</span>
         </Link>
         
