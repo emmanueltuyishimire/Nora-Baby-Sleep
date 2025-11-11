@@ -31,7 +31,7 @@ export default function DisclaimerPage() {
 
         <h2 className="font-headline">No Warranties</h2>
         <p>
-            The tools and information on norababysleep.com are provided "as is" without any representations or warranties, express or implied. Nora Baby Sleep makes no representations or warranties in relation to the health and medical information on this website. We do not warrant that the information on this website will be constantly available, or available at all; or that the information on this website is complete, true, accurate, up-to-date, or non-misleading.
+            The tools and information on norababysleep.store are provided "as is" without any representations or warranties, express or implied. Nora Baby Sleep makes no representations or warranties in relation to the health and medical information on this website. We do not warrant that the information on this website will be constantly available, or available at all; or that the information on this website is complete, true, accurate, up-to-date, or non-misleading.
         </p>
         
         <h2 className="font-headline">Limitation of Liability</h2>
