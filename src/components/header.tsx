@@ -1,4 +1,5 @@
-import { Menu, Moon } from 'lucide-react';
+
+import { Menu } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -14,7 +15,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b backdrop-blur-sm bg-background/80">
       <div className="container flex items-center justify-between h-16">
         <Link href="/" className="flex items-center gap-2 mr-6">
-          <Image src="/logo.png" alt="Nora Baby Sleep Logo" width={24} height={24} className="w-6 h-6" />
+          <Image src="/logo.png" alt="Nora Baby Sleep Logo" width={32} height={32} className="w-8 h-8" />
           <span className="hidden text-xl font-bold sm:inline-block font-headline">Nora Baby Sleep</span>
         </Link>
         
@@ -40,7 +41,7 @@ export function Header() {
               <SheetContent side="left">
                 <div className="flex flex-col gap-6 mt-8">
                   <Link href="/" className="flex items-center gap-2 mb-4">
-                      <Image src="/logo.png" alt="Nora Baby Sleep Logo" width={24} height={24} className="w-6 h-6" />
+                      <Image src="/logo.png" alt="Nora Baby Sleep Logo" width={32} height={32} className="w-8 h-8" />
                       <span className="text-xl font-bold font-headline">Nora Baby Sleep</span>
                   </Link>
                   {navLinks.map(link => (
