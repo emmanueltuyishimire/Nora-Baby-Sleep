@@ -34,6 +34,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/blue-light-exposure-calculator',
+        destination: '/screen-time-sleep-impact-calculator',
+        permanent: true,
+      },
+      {
+        source: '/sleep-chronotype-quiz-calculator',
+        destination: '/circadian-rhythm-calculator',
+        permanent: true,
+      },
+    ]
+  },
 };
 
 export default nextConfig;

@@ -241,7 +241,7 @@ export default function IdealBedtimeCalculatorPage() {
           <AccordionItem value="item-7">
             <AccordionTrigger>How does screen time affect my bedtime?</AccordionTrigger>
             <AccordionContent>
-              The blue light from screens can suppress melatonin, the hormone that makes you feel sleepy, making it harder to fall asleep at your ideal bedtime. Use our <Link href="/blue-light-exposure-calculator">Blue Light Exposure Calculator</Link> to understand the impact.
+              The blue light from screens can suppress melatonin, the hormone that makes you feel sleepy, making it harder to fall asleep at your ideal bedtime. Use our <Link href="/screen-time-sleep-impact-calculator">Screen Time & Sleep Impact Calculator</Link> to understand the impact.
             </AccordionContent>
           </AccordionItem>
            <AccordionItem value="item-8">

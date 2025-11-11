@@ -284,7 +284,7 @@ export default function ToddlerSleepCalculatorPage() {
            <AccordionItem value="item-9">
             <AccordionTrigger>How does screen time affect toddler sleep?</AccordionTrigger>
             <AccordionContent>
-              The blue light from screens can suppress the production of melatonin, the hormone that makes us feel sleepy. It's best to avoid all screens for at least 1-2 hours before bedtime. Our <Link href="/blue-light-exposure-calculator">Blue Light Exposure Calculator</Link> can provide more insight.
+              The blue light from screens can suppress the production of melatonin, the hormone that makes us feel sleepy. It's best to avoid all screens for at least 1-2 hours before bedtime. Our <Link href="/screen-time-sleep-impact-calculator">Screen Time & Sleep Impact Calculator</Link> can provide more insight.
             </AccordionContent>
           </AccordionItem>
            <AccordionItem value="item-10">

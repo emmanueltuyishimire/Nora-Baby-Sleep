@@ -52,7 +52,7 @@ export default function CaffeineCutoffCalculatorPage() {
 
         <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">How the Calculator Works</h3>
         <p>
-          The Caffeine Cutoff Calculator determines your latest safe time for caffeine consumption by working backward from your desired bedtime, based on the principle of caffeine's half-life. Caffeine's half-life is the amount of time it takes for your body to eliminate 50% of the caffeine you consumed. While the effects might feel like they've worn off, the substance is still active in your system long after you finish your cup.
+          The CaffeineCutoff Calculator determines your latest safe time for caffeine consumption by working backward from your desired bedtime, based on the principle of caffeine's half-life. Caffeine's half-life is the amount of time it takes for your body to eliminate 50% of the caffeine you consumed. While the effects might feel like they've worn off, the substance is still active in your system long after you finish your cup.
         </p>
         <p>
           <strong>Input Requirements:</strong>
@@ -273,7 +273,7 @@ export default function CaffeineCutoffCalculatorPage() {
            <AccordionItem value="item-10">
             <AccordionTrigger>How is this different from the Blue Light Exposure Calculator?</AccordionTrigger>
             <AccordionContent>
-              This calculator deals with a chemical stimulant (caffeine). The <Link href="/blue-light-exposure-calculator">Blue Light Exposure Calculator</Link> deals with an environmental stimulant (light), which affects your body's production of melatonin, the sleep hormone. Both are critical components of good sleep hygiene.
+              This calculator deals with a chemical stimulant (caffeine). The <Link href="/screen-time-sleep-impact-calculator">Screen Time & Sleep Impact Calculator</Link> deals with an environmental stimulant (light), which affects your body's production of melatonin, the sleep hormone. Both are critical components of good sleep hygiene.
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -287,7 +287,7 @@ export default function CaffeineCutoffCalculatorPage() {
                         <li><Link href="/sleep-latency-calculator">Sleep Latency Calculator</Link></li>
                         <li><Link href="/sleep-debt-calculator">Sleep Debt Calculator</Link></li>
                         <li><Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link></li>
-                        <li><Link href="/blue-light-exposure-calculator">Blue Light Exposure Calculator</Link></li>
+                        <li><Link href="/screen-time-sleep-impact-calculator">Screen Time & Sleep Impact Calculator</Link></li>
                     </ul>
                 </CardContent>
             </Card>
