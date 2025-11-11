@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
         </div>
         
         <p className="text-lg text-center text-muted-foreground">
-            Last Updated: [Date]
+            Last Updated: 12/11/2025
         </p>
 
         <p>
