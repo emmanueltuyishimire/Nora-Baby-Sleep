@@ -1,6 +1,7 @@
 import { Calculator, Percent, Recycle, Clock, Timer, Bed, Baby, CalendarDays, ToyBrick, ClipboardList, Hourglass, TrendingUp, BatteryCharging, BrainCircuit, Sunrise, Plane, Coffee, Smartphone, Eye, HelpCircle } from "lucide-react";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { SleepCalculator } from "@/components/sleep-calculator";
 
 const sleepDurationTools = [
   {
@@ -144,8 +145,16 @@ export default function Home() {
         </p>
       </div>
 
+      <div className="container max-w-5xl mt-16">
+        <SleepCalculator />
+      </div>
+
       <div className="container max-w-6xl mt-16">
-        <h2 className="mb-8 text-3xl font-bold text-center font-headline">Sleep Duration & Quality</h2>
+        <h2 className="mb-8 text-3xl font-bold text-center font-headline">Explore More Sleep Tools</h2>
+      </div>
+
+      <div className="container max-w-6xl mt-8">
+        <h3 className="mb-8 text-2xl font-bold text-center text-muted-foreground">Sleep Duration & Quality</h3>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {sleepDurationTools.map((tool) => (
             <Link key={tool.title} href={tool.href} className="flex">
@@ -164,7 +173,7 @@ export default function Home() {
       </div>
 
       <div className="container max-w-6xl mt-16">
-        <h2 className="mb-8 text-3xl font-bold text-center font-headline">Baby &amp; Child Sleep</h2>
+        <h3 className="mb-8 text-2xl font-bold text-center text-muted-foreground">Baby &amp; Child Sleep</h3>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {babySleepTools.map((tool) => (
             <Link key={tool.title} href={tool.href} className="flex">
@@ -183,7 +192,7 @@ export default function Home() {
       </div>
 
       <div className="container max-w-6xl mt-16">
-        <h2 className="mb-8 text-3xl font-bold text-center font-headline">Recovery, Performance & Health</h2>
+        <h3 className="mb-8 text-2xl font-bold text-center text-muted-foreground">Recovery, Performance & Health</h3>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {recoveryTools.map((tool) => (
             <Link key={tool.title} href={tool.href} className="flex">
@@ -202,7 +211,7 @@ export default function Home() {
       </div>
 
       <div className="container max-w-6xl mt-16">
-        <h2 className="mb-8 text-3xl font-bold text-center font-headline">Lifestyle & Habit Integration</h2>
+        <h3 className="mb-8 text-2xl font-bold text-center text-muted-foreground">Lifestyle & Habit Integration</h3>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {lifestyleTools.map((tool) => (
             <Link key={tool.title} href={tool.href} className="flex">
