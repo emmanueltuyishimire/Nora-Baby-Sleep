@@ -9,6 +9,9 @@ import { type LatencyAnalysisInput } from '@/ai/schemas/latency-analysis';
 import { analyzeSleepDeprivationImpact } from '@/ai/flows/sleep-deprivation-impact';
 import { type SleepDeprivationImpactInput } from '@/ai/schemas/sleep-deprivation-impact';
 
+import { analyzeScreenTimeImpact } from '@/ai/flows/screen-time-impact';
+import { type ScreenTimeImpactInput } from '@/ai/schemas/screen-time-impact';
+
 export async function getSleepTips(input: PersonalizedSleepTipsInput) {
   try {
     const result = await generatePersonalizedSleepTips(input);
@@ -35,6 +38,16 @@ export async function getDeprivationImpact(input: SleepDeprivationImpactInput) {
     return { success: true, data: result };
   } catch (error) {
     console.error('Error analyzing sleep deprivation impact:', error);
+    return { success: false, error: 'Failed to generate analysis. Please try again later.' };
+  }
+}
+
+export async function analyzeScreenTime(input: ScreenTimeImpactInput) {
+  try {
+    const result = await analyzeScreenTimeImpact(input);
+    return { success: true, data: result };
+  } catch (error) {
+    console.error('Error analyzing screen time impact:', error);
     return { success: false, error: 'Failed to generate analysis. Please try again later.' };
   }
 }
