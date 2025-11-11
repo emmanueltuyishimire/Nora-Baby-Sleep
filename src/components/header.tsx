@@ -1,14 +1,53 @@
-import { Moon } from 'lucide-react';
+import { Menu, Moon } from 'lucide-react';
 import Link from 'next/link';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Button } from '@/components/ui/button';
+
+const navLinks = [
+  { href: '/', label: 'Calculators' },
+  { href: '#', label: 'Guides' },
+];
 
 export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b backdrop-blur-sm bg-background/80">
-      <div className="container flex items-center h-16">
-        <Link href="/" className="flex items-center gap-2">
+      <div className="container flex items-center justify-between h-16">
+        <Link href="/" className="flex items-center gap-2 mr-6">
           <Moon className="w-6 h-6 text-primary" />
-          <span className="text-xl font-bold font-headline">Nora Baby Sleep</span>
+          <span className="hidden text-xl font-bold sm:inline-block font-headline">Nora Baby Sleep</span>
         </Link>
+        
+        <nav className="items-center hidden gap-6 text-sm font-medium md:flex">
+          {navLinks.map(link => (
+            <Link key={link.href} href={link.href} className="transition-colors text-muted-foreground hover:text-foreground">
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="md:hidden">
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="outline" size="icon">
+                <Menu className="w-5 h-5" />
+                <span className="sr-only">Open menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left">
+              <div className="flex flex-col gap-6 mt-8">
+                 <Link href="/" className="flex items-center gap-2 mb-4">
+                    <Moon className="w-6 h-6 text-primary" />
+                    <span className="text-xl font-bold font-headline">Nora Baby Sleep</span>
+                </Link>
+                {navLinks.map(link => (
+                    <Link key={link.href} href={link.href} className="text-lg font-medium transition-colors text-muted-foreground hover:text-foreground">
+                    {link.label}
+                    </Link>
+                ))}
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );
