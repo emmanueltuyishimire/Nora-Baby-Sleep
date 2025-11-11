@@ -28,7 +28,7 @@ const napSchema = z.object({
 
 const formSchema = z.object({
   age: z.coerce.number().min(12, "Age must be 12 months or older.").max(48, "For children over 48 months, sleep needs vary widely."),
-  napOption: z.enum(['two_naps', 'one_nap', 'no_naps']),
+  napOption: z.enum(['two_naps', 'one_nap', 'no_naps', 'custom']),
   wakeUpTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, "Invalid time format"),
   naps: z.array(napSchema),
 }).refine(data => {
@@ -96,7 +96,7 @@ export function ToddlerSleepCalculator() {
 
   const napOption = form.watch('napOption');
 
-  const handleNapOptionChange = (value: 'two_naps' | 'one_nap' | 'no_naps') => {
+  const handleNapOptionChange = (value: 'two_naps' | 'one_nap' | 'no_naps' | 'custom') => {
     form.setValue('napOption', value);
     remove(); // Clear existing naps
     if (value === 'one_nap') {
@@ -206,9 +206,9 @@ export function ToddlerSleepCalculator() {
                         <FormLabel>How many naps does your toddler take?</FormLabel>
                         <FormControl>
                         <RadioGroup
-                            onValueChange={(value: "two_naps" | "one_nap" | "no_naps") => handleNapOptionChange(value)}
+                            onValueChange={(value: "two_naps" | "one_nap" | "no_naps" | 'custom') => handleNapOptionChange(value)}
                             value={field.value}
-                            className="flex flex-col md:flex-row gap-4"
+                            className="grid grid-cols-2 lg:grid-cols-4 gap-4"
                         >
                             <FormItem className="flex items-center p-4 border rounded-md space-x-3 space-y-0 has-[:checked]:border-primary flex-1">
                                 <FormControl><RadioGroupItem value="two_naps" /></FormControl>
@@ -222,13 +222,17 @@ export function ToddlerSleepCalculator() {
                                 <FormControl><RadioGroupItem value="no_naps" /></FormControl>
                                 <FormLabel className="font-normal">No Naps</FormLabel>
                             </FormItem>
+                             <FormItem className="flex items-center p-4 border rounded-md space-x-3 space-y-0 has-[:checked]:border-primary flex-1">
+                                <FormControl><RadioGroupItem value="custom" /></FormControl>
+                                <FormLabel className="font-normal">Custom</FormLabel>
+                            </FormItem>
                         </RadioGroup>
                         </FormControl>
                     </FormItem>
                     )}
                 />
 
-                {napOption !== 'no_naps' && (
+                {(napOption !== 'no_naps') && (
                     <div>
                         <Separator className="my-4" />
                         <FormLabel>Nap Times</FormLabel>
@@ -263,6 +267,12 @@ export function ToddlerSleepCalculator() {
                          <FormMessage>
                             {form.formState.errors.naps?.root?.message}
                         </FormMessage>
+                         {napOption === 'custom' && (
+                            <Button type="button" variant="outline" size="sm" onClick={() => append({ startTime: '12:00', endTime: '13:00' })}>
+                                <Plus className="w-4 h-4 mr-2" />
+                                Add a Nap
+                            </Button>
+                        )}
                         </div>
                     </div>
                 )}
