@@ -20,7 +20,7 @@ export function Footer() {
             <Link href="/privacy-policy" className="transition-colors hover:text-primary">Privacy Policy</Link>
             <Link href="/disclaimer" className="transition-colors hover:text-primary">Disclaimer</Link>
         </div>
-        <p className="text-sm text-muted-foreground">&copy; {year} norababysleep.store. All rights reserved.</p>
+        <p className="text-sm text-muted-foreground">&copy; {year} Nora Baby Sleep. All rights reserved.</p>
       </div>
     </footer>
   );

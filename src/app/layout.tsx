@@ -6,7 +6,7 @@ import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 
 export const metadata: Metadata = {
-  title: 'Nora Sleep Tools — Calculators & Guides for Better Sleep',
+  title: 'Nora Baby Sleep — Calculators & Guides for Better Sleep',
   description: 'Explore a complete suite of evidence-based sleep calculators and educational guides. From sleep debt to baby nap schedules, get the tools you need to improve your rest.',
 };
 

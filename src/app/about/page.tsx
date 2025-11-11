@@ -2,18 +2,18 @@ import { Metadata } from 'next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export const metadata: Metadata = {
-  title: 'About Us — Nora Sleep Tools',
-  description: 'Learn about the mission and vision behind Nora Sleep Tools, your partner in achieving better sleep for the whole family.',
+  title: 'About Us — Nora Baby Sleep',
+  description: 'Learn about the mission and vision behind Nora Baby Sleep, your partner in achieving better sleep for the whole family.',
 };
 
 export default function AboutPage() {
   return (
     <div className="flex flex-col items-center w-full px-4 py-8 md:py-12">
       <div className="container max-w-3xl prose prose-lg">
-        <h1 className="text-center font-headline">About Nora Sleep Tools</h1>
+        <h1 className="text-center font-headline">About Nora Baby Sleep</h1>
         
         <p className="text-lg text-center text-muted-foreground">
-          Welcome to Nora Sleep Tools, your dedicated partner in the journey toward better, more restorative sleep for every member of your family.
+          Welcome to Nora Baby Sleep, your dedicated partner in the journey toward better, more restorative sleep for every member of your family.
         </p>
 
         <p>
@@ -21,7 +21,7 @@ export default function AboutPage() {
         </p>
 
         <p>
-          Nora Sleep Tools was born from a desire to demystify the science of sleep and make it accessible to everyone. We saw a need for evidence-based, practical, and empathetic tools that could empower individuals and families to take control of their sleep health. Instead of offering one-size-fits-all advice, we've developed a comprehensive suite of calculators and AI-driven guides that provide personalized insights into your unique sleep patterns.
+          Nora Baby Sleep was born from a desire to demystify the science of sleep and make it accessible to everyone. We saw a need for evidence-based, practical, and empathetic tools that could empower individuals and families to take control of their sleep health. Instead of offering one-size-fits-all advice, we've developed a comprehensive suite of calculators and AI-driven guides that provide personalized insights into your unique sleep patterns.
         </p>
 
         <h2 className="font-headline">Our Philosophy</h2>
@@ -38,7 +38,7 @@ export default function AboutPage() {
         </ul>
 
         <p>
-          Thank you for trusting Nora Sleep Tools. We are committed to helping you and your loved ones build a foundation of healthy sleep that will last a lifetime.
+          Thank you for trusting Nora Baby Sleep. We are committed to helping you and your loved ones build a foundation of healthy sleep that will last a lifetime.
         </p>
 
       </div>

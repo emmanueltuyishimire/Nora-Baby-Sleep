@@ -2,8 +2,8 @@ import { Metadata } from 'next';
 import { FileText } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Terms and Conditions — Nora Sleep Tools',
-  description: 'Read the terms and conditions for using Nora Sleep Tools.',
+  title: 'Terms and Conditions — Nora Baby Sleep',
+  description: 'Read the terms and conditions for using Nora Baby Sleep.',
 };
 
 export default function TermsAndConditionsPage() {
@@ -22,7 +22,7 @@ export default function TermsAndConditionsPage() {
         </p>
         
         <p>
-            Please read these Terms and Conditions ("Terms") carefully before using the norababysleep.store website (the "Service") operated by Nora Sleep Tools ("us", "we", or "our").
+            Please read these Terms and Conditions ("Terms") carefully before using the norababysleep.com website (the "Service") operated by Nora Baby Sleep ("us", "we", or "our").
         </p>
 
         <p className='p-4 text-center border rounded-lg bg-muted'>
@@ -41,12 +41,12 @@ export default function TermsAndConditionsPage() {
 
         <h2 className="font-headline">3. Intellectual Property</h2>
         <p>
-            The Service and its original content, features, and functionality are and will remain the exclusive property of Nora Sleep Tools and its licensors.
+            The Service and its original content, features, and functionality are and will remain the exclusive property of Nora Baby Sleep and its licensors.
         </p>
         
         <h2 className="font-headline">4. Limitation of Liability</h2>
         <p>
-            In no event shall Nora Sleep Tools, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the Service.
+            In no event shall Nora Baby Sleep, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the Service.
         </p>
 
         <h2 className="font-headline">5. Governing Law</h2>

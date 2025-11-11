@@ -2,8 +2,8 @@ import { Metadata } from 'next';
 import { Shield } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Nora Sleep Tools',
-  description: 'Read the privacy policy for Nora Sleep Tools to understand how we handle your data.',
+  title: 'Privacy Policy — Nora Baby Sleep',
+  description: 'Read the privacy policy for Nora Baby Sleep to understand how we handle your data.',
 };
 
 export default function PrivacyPolicyPage() {
@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
         </p>
 
         <p>
-            Welcome to Nora Sleep Tools ("we," "our," or "us"). We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and tools.
+            Welcome to Nora Baby Sleep ("we," "our," or "us"). We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and tools.
         </p>
         
         <p className='p-4 text-center border rounded-lg bg-muted'>
@@ -67,7 +67,7 @@ export default function PrivacyPolicyPage() {
 
         <h2 className="font-headline">6. Contact Us</h2>
         <p>
-            If you have any questions about this Privacy Policy, please contact us at <a href="mailto:support@norababysleep.store">support@norababysleep.store</a>.
+            If you have any questions about this Privacy Policy, please contact us at <a href="mailto:support@norababysleep.com">support@norababysleep.com</a>.
         </p>
       </div>
     </div>

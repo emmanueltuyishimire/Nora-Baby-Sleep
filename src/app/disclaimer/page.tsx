@@ -2,8 +2,8 @@ import { Metadata } from 'next';
 import { AlertTriangle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Disclaimer — Nora Sleep Tools',
-  description: 'Important disclaimer regarding the use of information and tools provided by Nora Sleep Tools.',
+  title: 'Disclaimer — Nora Baby Sleep',
+  description: 'Important disclaimer regarding the use of information and tools provided by Nora Baby Sleep.',
 };
 
 export default function DisclaimerPage() {
@@ -18,7 +18,7 @@ export default function DisclaimerPage() {
         </div>
         
         <p className="text-lg text-center text-muted-foreground">
-            The information provided by Nora Sleep Tools is for educational and informational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment.
+            The information provided by Nora Baby Sleep is for educational and informational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment.
         </p>
 
         <h2 className="font-headline">No Medical Advice</h2>
@@ -31,7 +31,7 @@ export default function DisclaimerPage() {
 
         <h2 className="font-headline">No Warranties</h2>
         <p>
-            The tools and information on norababysleep.store are provided "as is" without any representations or warranties, express or implied. Nora Sleep Tools makes no representations or warranties in relation to the health and medical information on this website. We do not warrant that the information on this website will be constantly available, or available at all; or that the information on this website is complete, true, accurate, up-to-date, or non-misleading.
+            The tools and information on norababysleep.com are provided "as is" without any representations or warranties, express or implied. Nora Baby Sleep makes no representations or warranties in relation to the health and medical information on this website. We do not warrant that the information on this website will be constantly available, or available at all; or that the information on this website is complete, true, accurate, up-to-date, or non-misleading.
         </p>
         
         <h2 className="font-headline">Limitation of Liability</h2>
