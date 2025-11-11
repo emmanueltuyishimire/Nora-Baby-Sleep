@@ -25,7 +25,7 @@ export default function Home() {
       </main>
       <footer className="w-full py-6 mt-auto border-t">
         <div className="container text-center text-muted-foreground">
-          <p>Built with SleepWise.</p>
+          <p>Sleep Debt Calculator.</p>
         </div>
       </footer>
     </div>

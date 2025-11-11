@@ -6,7 +6,7 @@ export function Header() {
       <div className="container flex items-center h-16">
         <div className="flex items-center gap-2">
           <Moon className="w-6 h-6 text-primary" />
-          <span className="text-xl font-bold font-headline">SleepWise</span>
+          <span className="text-xl font-bold font-headline">Sleep Debt Calculator</span>
         </div>
       </div>
     </header>

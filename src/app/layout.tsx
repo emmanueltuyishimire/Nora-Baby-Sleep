@@ -4,8 +4,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'SleepWise - Sleep Debt Calculator',
-  description: 'Calculate your sleep debt and get personalized tips to improve your sleep quality with SleepWise.',
+  title: 'Sleep Debt Calculator',
+  description: 'Calculate your sleep debt and get personalized tips to improve your sleep quality with Sleep Debt Calculator.',
 };
 
 export default function RootLayout({
