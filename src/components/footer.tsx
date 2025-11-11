@@ -14,11 +14,11 @@ export function Footer() {
     <footer className="w-full py-8 mt-auto border-t">
       <div className="container text-center">
         <div className="flex flex-col items-center justify-center gap-4 mb-6 md:flex-row text-muted-foreground">
-            <Link href="/about" className="transition-colors hover:text-primary">About Us</Link>
-            <Link href="/contact" className="transition-colors hover:text-primary">Contact</Link>
-            <Link href="/terms-and-conditions" className="transition-colors hover:text-primary">Terms & Conditions</Link>
-            <Link href="/privacy-policy" className="transition-colors hover:text-primary">Privacy Policy</Link>
-            <Link href="/disclaimer" className="transition-colors hover:text-primary">Disclaimer</Link>
+            <Link href="/about" className="transition-colors hover:text-primary" rel="nofollow">About Us</Link>
+            <Link href="/contact" className="transition-colors hover:text-primary" rel="nofollow">Contact</Link>
+            <Link href="/terms-and-conditions" className="transition-colors hover:text-primary" rel="nofollow">Terms & Conditions</Link>
+            <Link href="/privacy-policy" className="transition-colors hover:text-primary" rel="nofollow">Privacy Policy</Link>
+            <Link href="/disclaimer" className="transition-colors hover:text-primary" rel="nofollow">Disclaimer</Link>
         </div>
         <p className="text-sm text-muted-foreground">&copy; {year} Nora Baby Sleep. All rights reserved.</p>
       </div>
