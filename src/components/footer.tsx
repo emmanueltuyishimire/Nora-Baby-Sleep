@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 export function Footer() {
-  const [year, setYear] = useState(new Date().getFullYear());
+  const [year, setYear] = useState<number | null>(null);
 
   useEffect(() => {
     setYear(new Date().getFullYear());
@@ -20,7 +20,7 @@ export function Footer() {
             <Link href="/privacy-policy" className="transition-colors hover:text-primary" rel="nofollow">Privacy Policy</Link>
             <Link href="/disclaimer" className="transition-colors hover:text-primary" rel="nofollow">Disclaimer</Link>
         </div>
-        <p className="text-sm text-muted-foreground">&copy; {year} Nora Baby Sleep. All rights reserved.</p>
+        <p className="text-sm text-muted-foreground">&copy; {year || new Date().getFullYear()} Nora Baby Sleep. All rights reserved.</p>
       </div>
     </footer>
   );
