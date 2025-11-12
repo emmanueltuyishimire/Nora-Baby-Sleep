@@ -1,7 +1,6 @@
 import { Bed } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from 'next';
-import dynamic from "next/dynamic";
 import {
   Accordion,
   AccordionContent,
@@ -18,29 +17,7 @@ import {
 } from "@/components/ui/table";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import JsonLd from "@/components/json-ld";
-import { Skeleton } from "@/components/ui/skeleton";
-
-const IdealBedtimeCalculator = dynamic(
-  () => import('@/components/ideal-bedtime-calculator').then(mod => mod.IdealBedtimeCalculator),
-  { 
-    ssr: false,
-    loading: () => (
-      <Card>
-        <CardHeader>
-          <CardTitle>Find Your Ideal Bedtime</CardTitle>
-          <CardDescription>Enter your age and desired wake-up time to get started.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <Skeleton className="h-10 w-full" />
-          <Skeleton className="h-10 w-full" />
-           <div className="flex justify-center">
-              <Skeleton className="h-11 w-56" />
-          </div>
-        </CardContent>
-      </Card>
-    )
-  }
-);
+import { IdealBedtimeCalculator } from "@/components/ideal-bedtime-calculator";
 
 
 export const metadata: Metadata = {
@@ -116,7 +93,7 @@ export default function IdealBedtimeCalculatorPage() {
 
           <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">How the Calculator Works</h3>
           <p>
-            The Ideal Bedtime Calculator provides a scientifically-grounded recommendation by reverse-engineering your sleep schedule. It synthesizes three critical pieces of information: your desired wake-up time, age-appropriate sleep needs, and the structure of human sleep cycles. This ensures the suggested bedtime isn't arbitrary but is optimized to help you wake up feeling refreshed.
+            The IdealBedtimeCalculator provides a scientifically-grounded recommendation by reverse-engineering your sleep schedule. It synthesizes three critical pieces of information: your desired wake-up time, age-appropriate sleep needs, and the structure of human sleep cycles. This ensures the suggested bedtime isn't arbitrary but is optimized to help you wake up feeling refreshed.
           </p>
           <p>
             <strong>Input Requirements:</strong>

@@ -1,11 +1,6 @@
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
-  experimental: {
-    // This allows all cross-origin requests in development.
-    // In a production environment, you would want to be more specific.
-    allowedDevOrigins: ['*'],
-  },
   typescript: {
     ignoreBuildErrors: true,
   },
