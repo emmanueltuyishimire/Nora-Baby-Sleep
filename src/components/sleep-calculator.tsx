@@ -211,15 +211,16 @@ export function SleepCalculator() {
                     <FormItem>
                       <div className="flex items-center justify-between">
                          <FormLabel>Daily Sleep Target</FormLabel>
-                         <span className="text-lg font-bold text-primary">{field.value} hours</span>
+                         <span className="text-lg font-bold text-primary">{targetSleepValue} hours</span>
                       </div>
                       <FormControl>
                         <Slider
+                          aria-label="Daily Sleep Target"
                           min={currentRecommendation.min}
                           max={currentRecommendation.max}
                           step={0.5}
-                          onValueChange={(value) => field.onChange(value[0])}
                           defaultValue={[field.value]}
+                          onValueChange={(value) => field.onChange(value[0])}
                         />
                       </FormControl>
                       <FormMessage />
