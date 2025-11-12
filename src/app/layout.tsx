@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
@@ -22,8 +23,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://norababysleep.store'),
-  title: 'Nora Baby Sleep — AI-Powered Sleep Calculators & Guides',
-  description: 'Explore a complete suite of evidence-based sleep calculators and AI-driven educational guides. From sleep debt to baby nap schedules, get the tools you need to improve your rest.',
+  title: 'Nora Baby Sleep — Evidence-Based Sleep Calculators & Guides',
+  description: 'Explore a complete suite of evidence-based sleep calculators and insightful guides. From sleep debt to baby nap schedules, get the tools you need to improve your rest.',
   alternates: {
     canonical: '/',
   },
@@ -64,6 +65,17 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Google tag (gtag.js) */}
+        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-1R5LLLK9Y1"></Script>
+        <Script id="google-analytics">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-1R5LLLK9Y1');
+          `}
+        </Script>
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
       </head>
