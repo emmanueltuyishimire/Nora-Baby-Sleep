@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -34,11 +34,6 @@ interface Result {
 
 export function NapDurationCalculator() {
   const [results, setResults] = useState<Result[]>([]);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -46,13 +41,6 @@ export function NapDurationCalculator() {
       startTime: '14:00',
     },
   });
-
-  // Update default values once current time is available and component has mounted
-  useEffect(() => {
-    if (isClient) {
-      form.reset({ startTime: format(new Date(), 'HH:mm') });
-    }
-  }, [isClient, form]);
 
   const onSubmit = (data: FormData) => {
     const [hours, minutes] = data.startTime.split(':').map(Number);

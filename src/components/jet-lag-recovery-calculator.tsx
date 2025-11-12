@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition, useEffect } from 'react';
+import { useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -45,28 +45,17 @@ interface AdjustmentStep {
 export function JetLagRecoveryCalculator() {
   const [adjustmentPlan, setAdjustmentPlan] = useState<AdjustmentStep[]>([]);
   const [totalDays, setTotalDays] = useState(0);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
   
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       departureTimezone: 'UTC-5', // e.g., New York (EST)
       arrivalTimezone: 'UTC+1', // e.g., Paris
-      departureDate: '',
+      departureDate: format(new Date(), 'yyyy-MM-dd'),
       departureTime: '22:00',
       chronotype: 'hummingbird',
     },
   });
-
-  useEffect(() => {
-    if (isClient) {
-      form.setValue('departureDate', format(new Date(), 'yyyy-MM-dd'));
-    }
-  }, [isClient, form]);
 
   const onSubmit = (data: FormData) => {
     setAdjustmentPlan([]);
@@ -128,25 +117,6 @@ export function JetLagRecoveryCalculator() {
     setAdjustmentPlan(plan);
   };
   
-  if (!isClient) {
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle as="h2">Plan Your Jet Lag Recovery</CardTitle>
-                <CardDescription>Enter your travel details to generate a personalized adjustment plan.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-                <Skeleton className="h-10 w-full" />
-                <Skeleton className="h-10 w-full" />
-                <Skeleton className="h-10 w-full" />
-                <div className="flex justify-center">
-                    <Skeleton className="h-11 w-48" />
-                </div>
-            </CardContent>
-        </Card>
-    )
-  }
-
   return (
     <div className="space-y-8">
       <Form {...form}>
