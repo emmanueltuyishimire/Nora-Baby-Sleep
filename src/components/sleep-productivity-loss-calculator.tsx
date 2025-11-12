@@ -20,7 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { Skeleton } from './ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { analyzeProductivity } from '@/app/actions';
+import { analyzeProductivity } from '@/ai/actions';
 
 const avgSleepHoursOptions = ["< 5 hours", "5-6 hours", "6-7 hours", "7-8 hours", "8+ hours"] as const;
 const consistencyOptions = ["Very Consistent", "Mostly Consistent", "Inconsistent / Social Jetlag"] as const;

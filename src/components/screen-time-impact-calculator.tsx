@@ -19,7 +19,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from './ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { analyzeScreenTime } from '@/app/actions';
+import { analyzeScreenTime } from '@/ai/actions';
 
 const totalScreenTimeOptions = ["< 2 hours", "2-4 hours", "4-6 hours", "6-8 hours", "8+ hours"] as const;
 const lastHourScreenTimeOptions = ["None", "0-15 minutes", "15-30 minutes", "30-60 minutes", "More than 60 minutes"] as const;

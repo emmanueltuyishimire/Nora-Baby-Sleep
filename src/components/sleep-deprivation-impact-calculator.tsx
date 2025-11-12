@@ -21,7 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { Skeleton } from './ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { getDeprivationImpact } from '@/app/actions';
+import { getDeprivationImpact } from '@/ai/actions';
 
 const deprivationDurationOptions = [
     "1 day",
