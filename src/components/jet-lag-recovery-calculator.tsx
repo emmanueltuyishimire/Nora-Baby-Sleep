@@ -51,8 +51,6 @@ export function JetLagRecoveryCalculator() {
     setIsClient(true);
   }, []);
   
-  const today = format(new Date(), 'yyyy-MM-dd');
-
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -66,9 +64,9 @@ export function JetLagRecoveryCalculator() {
 
   useEffect(() => {
     if (isClient) {
-      form.setValue('departureDate', today);
+      form.setValue('departureDate', format(new Date(), 'yyyy-MM-dd'));
     }
-  }, [isClient, form, today]);
+  }, [isClient, form]);
 
   const onSubmit = (data: FormData) => {
     setAdjustmentPlan([]);
