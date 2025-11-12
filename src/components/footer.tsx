@@ -20,7 +20,7 @@ export function Footer() {
             <Link href="/privacy-policy" className="transition-colors hover:text-primary" rel="nofollow">Privacy Policy</Link>
             <Link href="/disclaimer" className="transition-colors hover:text-primary" rel="nofollow">Disclaimer</Link>
         </div>
-        <p className="text-sm text-muted-foreground">&copy; {year || new Date().getFullYear()} Nora Baby Sleep. All rights reserved.</p>
+        {year && <p className="text-sm text-muted-foreground">&copy; {year} Nora Baby Sleep. All rights reserved.</p>}
       </div>
     </footer>
   );
