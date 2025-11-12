@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  experimental: {},
   async redirects() {
     return [
       {
