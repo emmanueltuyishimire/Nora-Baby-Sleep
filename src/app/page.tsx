@@ -1,13 +1,10 @@
 import Link from "next/link";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { SleepCalculator } from "@/components/sleep-calculator";
+import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import JsonLd from "@/components/json-ld";
 import calculatorLinks from '@/lib/calculator-links';
 import { Bed, Calculator, Percent, Recycle, Clock, Timer, Baby, CalendarDays, ToyBrick, ClipboardList, Hourglass, TrendingUp, BatteryCharging, BrainCircuit, Sunrise, Plane, Coffee, Smartphone } from "lucide-react";
 import React from "react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-
+import { SleepCalculatorDynamic } from "@/components/sleep-calculator-dynamic";
 
 const iconMap: { [key: string]: React.ReactNode } = {
   Calculator: <Calculator className="w-8 h-8 text-primary" />,
@@ -69,7 +66,7 @@ export default function Home() {
         </div>
 
         <div className="container max-w-5xl mt-16">
-          <SleepCalculator />
+          <SleepCalculatorDynamic />
         </div>
 
         <div className="container max-w-3xl mt-16 text-left prose prose-lg">
@@ -113,17 +110,19 @@ export default function Home() {
           <h3 id="sleep-duration-tools-heading" className="mb-8 text-2xl font-bold text-center text-muted-foreground">Sleep Duration & Quality</h3>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {sleepDurationTools.filter(tool => tool.href !== '/sleep-debt-calculator').map((tool) => (
-              <Link key={tool.title} href={tool.href} className="flex" aria-label={tool.description}>
-                <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
-                  <CardHeader className="items-center text-center">
-                    <div className="p-3 mb-4 rounded-full bg-accent">
-                      {iconMap[tool.icon]}
-                    </div>
-                    <CardTitle as="h4">{tool.title}</CardTitle>
-                    <CardDescription>{tool.description}</CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
+              <section key={tool.href} aria-labelledby={`tool-title-${tool.href.slice(1)}`}>
+                 <Link href={tool.href} className="flex" aria-label={`Learn more about the ${tool.title}`}>
+                    <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
+                    <CardHeader className="items-center text-center">
+                        <div className="p-3 mb-4 rounded-full bg-accent">
+                        {iconMap[tool.icon]}
+                        </div>
+                        <CardTitle as="h2" id={`tool-title-${tool.href.slice(1)}`}>{tool.title}</CardTitle>
+                        <CardDescription>{tool.description}</CardDescription>
+                    </CardHeader>
+                    </Card>
+                </Link>
+              </section>
             ))}
           </div>
         </section>
@@ -132,17 +131,19 @@ export default function Home() {
           <h3 id="baby-sleep-tools-heading" className="mb-8 text-2xl font-bold text-center text-muted-foreground">Baby &amp; Child Sleep</h3>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {babySleepTools.map((tool) => (
-              <Link key={tool.title} href={tool.href} className="flex" aria-label={tool.description}>
-                <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
-                  <CardHeader className="items-center text-center">
-                    <div className="p-3 mb-4 rounded-full bg-accent">
-                      {iconMap[tool.icon]}
-                    </div>
-                    <CardTitle as="h4">{tool.title}</CardTitle>
-                    <CardDescription>{tool.description}</CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
+             <section key={tool.href} aria-labelledby={`tool-title-${tool.href.slice(1)}`}>
+                <Link href={tool.href} className="flex" aria-label={`Learn more about the ${tool.title}`}>
+                    <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
+                    <CardHeader className="items-center text-center">
+                        <div className="p-3 mb-4 rounded-full bg-accent">
+                        {iconMap[tool.icon]}
+                        </div>
+                        <CardTitle as="h2" id={`tool-title-${tool.href.slice(1)}`}>{tool.title}</CardTitle>
+                        <CardDescription>{tool.description}</CardDescription>
+                    </CardHeader>
+                    </Card>
+                </Link>
+             </section>
             ))}
           </div>
         </section>
@@ -151,17 +152,19 @@ export default function Home() {
           <h3 id="recovery-tools-heading" className="mb-8 text-2xl font-bold text-center text-muted-foreground">Recovery, Performance & Health</h3>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {recoveryTools.map((tool) => (
-              <Link key={tool.title} href={tool.href} className="flex" aria-label={tool.description}>
-                <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1_iconhover:-translate-y-1">
+             <section key={tool.href} aria-labelledby={`tool-title-${tool.href.slice(1)}`}>
+              <Link href={tool.href} className="flex" aria-label={`Learn more about the ${tool.title}`}>
+                <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
                   <CardHeader className="items-center text-center">
                     <div className="p-3 mb-4 rounded-full bg-accent">
                       {iconMap[tool.icon]}
                     </div>
-                    <CardTitle as="h4">{tool.title}</CardTitle>
+                    <CardTitle as="h2" id={`tool-title-${tool.href.slice(1)}`}>{tool.title}</CardTitle>
                     <CardDescription>{tool.description}</CardDescription>
                   </CardHeader>
                 </Card>
               </Link>
+             </section>
             ))}
           </div>
         </section>
@@ -170,17 +173,19 @@ export default function Home() {
           <h3 id="lifestyle-tools-heading" className="mb-8 text-2xl font-bold text-center text-muted-foreground">Lifestyle & Habit Integration</h3>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {lifestyleTools.map((tool) => (
-              <Link key={tool.title} href={tool.href} className="flex" aria-label={tool.description}>
-                <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
-                  <CardHeader className="items-center text-center">
-                    <div className="p-3 mb-4 rounded-full bg-accent">
-                      {iconMap[tool.icon]}
-                    </div>
-                    <CardTitle as="h4">{tool.title}</CardTitle>
-                    <CardDescription>{tool.description}</CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
+              <section key={tool.href} aria-labelledby={`tool-title-${tool.href.slice(1)}`}>
+                <Link href={tool.href} className="flex" aria-label={`Learn more about the ${tool.title}`}>
+                    <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
+                    <CardHeader className="items-center text-center">
+                        <div className="p-3 mb-4 rounded-full bg-accent">
+                        {iconMap[tool.icon]}
+                        </div>
+                        <CardTitle as="h2" id={`tool-title-${tool.href.slice(1)}`}>{tool.title}</CardTitle>
+                        <CardDescription>{tool.description}</CardDescription>
+                    </CardHeader>
+                    </Card>
+                </Link>
+              </section>
             ))}
           </div>
         </section>

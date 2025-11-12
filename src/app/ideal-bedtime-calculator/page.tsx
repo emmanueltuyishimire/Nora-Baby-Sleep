@@ -1,6 +1,7 @@
 import { Bed } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from 'next';
+import dynamic from "next/dynamic";
 import {
   Accordion,
   AccordionContent,
@@ -15,9 +16,32 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { IdealBedtimeCalculator } from "@/components/ideal-bedtime-calculator";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import JsonLd from "@/components/json-ld";
+import { Skeleton } from "@/components/ui/skeleton";
+
+const IdealBedtimeCalculator = dynamic(
+  () => import('@/components/ideal-bedtime-calculator').then(mod => mod.IdealBedtimeCalculator),
+  { 
+    ssr: false,
+    loading: () => (
+      <Card>
+        <CardHeader>
+          <CardTitle>Find Your Ideal Bedtime</CardTitle>
+          <CardDescription>Enter your age and desired wake-up time to get started.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <Skeleton className="h-10 w-full" />
+          <Skeleton className="h-10 w-full" />
+           <div className="flex justify-center">
+              <Skeleton className="h-11 w-56" />
+          </div>
+        </CardContent>
+      </Card>
+    )
+  }
+);
+
 
 export const metadata: Metadata = {
   title: "Ideal Bedtime Calculator — Find the Perfect Bedtime for Any Age",

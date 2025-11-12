@@ -1,4 +1,3 @@
-
 import { Menu } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -22,7 +21,7 @@ export function Header() {
         <div className="flex items-center gap-4">
           <nav className="items-center hidden gap-6 text-sm font-medium md:flex" aria-label="Main Navigation">
             {navLinks.map(link => (
-              <Link key={link.label} href={link.href} className="transition-colors text-muted-foreground hover:text-foreground">
+              <Link key={link.href} href={link.href} className="transition-colors text-muted-foreground hover:text-foreground">
                 {link.label}
               </Link>
             ))}
@@ -45,7 +44,7 @@ export function Header() {
                       <span className="text-xl font-bold font-headline">Nora Baby Sleep</span>
                   </Link>
                   {navLinks.map(link => (
-                      <Link key={link.label} href={link.href} className="text-lg font-medium transition-colors text-muted-foreground hover:text-foreground">
+                      <Link key={link.href} href={link.href} className="text-lg font-medium transition-colors text-muted-foreground hover:text-foreground">
                       {link.label}
                       </Link>
                   ))}

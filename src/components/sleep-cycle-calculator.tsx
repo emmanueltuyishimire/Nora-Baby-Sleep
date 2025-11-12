@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -101,7 +100,7 @@ export function SleepCycleCalculator() {
       newResults.reverse(); // Show longer sleep options first
     } else {
       // Calculate bedtimes from a set wake-up time
-      for (let i = ageCycles.from; i <= ageCycles.to; i++) {
+      for (let i = ageCycles.to; i >= ageCycles.from; i--) {
         if(i === 0) continue;
         let bedtime = subMinutes(selectedTime, cycleLength * i);
         bedtime = subMinutes(bedtime, sleepLatency);
@@ -111,7 +110,6 @@ export function SleepCycleCalculator() {
           cycles: i
         });
       }
-      newResults.reverse(); // Show earlier bedtime options first
     }
 
     setResults(newResults);
@@ -134,10 +132,10 @@ export function SleepCycleCalculator() {
                   name="ageGroup"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Age Group</FormLabel>
+                      <FormLabel id="age-group-label" htmlFor="age-group-select-trigger">Age Group</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger id="age-group-select-trigger" aria-labelledby="age-group-label">
                             <User className="w-4 h-4 mr-2" />
                             <SelectValue placeholder="Select an age group" />
                           </SelectTrigger>
@@ -159,8 +157,8 @@ export function SleepCycleCalculator() {
                     <FormLabel>Calculation Goal</FormLabel>
                     <FormControl>
                         <RadioGroup
-                        onValueChange={(value: CalculationMode) => {
-                            field.onChange(value);
+                        onValueChange={(value) => {
+                            field.onChange(value as CalculationMode);
                             setResults([]);
                         }}
                         value={field.value}
@@ -170,13 +168,13 @@ export function SleepCycleCalculator() {
                             <FormControl>
                             <RadioGroupItem value="wakeup" id="wakeup" />
                             </FormControl>
-                            <FormLabel htmlFor="wakeup" className="font-normal">Find wake-up time from bedtime</FormLabel>
+                            <FormLabel htmlFor="wakeup" className="font-normal w-full">Find wake-up time</FormLabel>
                         </FormItem>
                         <FormItem className="flex items-center p-4 border rounded-md space-x-3 space-y-0 has-[:checked]:border-primary">
                             <FormControl>
                             <RadioGroupItem value="bedtime" id="bedtime" />
                             </FormControl>
-                            <FormLabel htmlFor="bedtime" className="font-normal">Find bedtime from wake-up time</FormLabel>
+                            <FormLabel htmlFor="bedtime" className="font-normal w-full">Find bedtime</FormLabel>
                         </FormItem>
                         </RadioGroup>
                     </FormControl>

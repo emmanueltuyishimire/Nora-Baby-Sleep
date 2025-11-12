@@ -61,9 +61,9 @@ export function BedtimeByAgeCalculator() {
       </CardHeader>
       <CardContent className="space-y-6">
         <div>
-            <Label htmlFor="age-group-select">Select Age Group</Label>
+            <Label id="age-group-label" htmlFor="age-group-select">Select Age Group</Label>
             <Select onValueChange={(value: AgeGroup) => setSelectedAge(value)} defaultValue={selectedAge}>
-                <SelectTrigger id="age-group-select" className="w-full mt-1">
+                <SelectTrigger id="age-group-select" aria-labelledby='age-group-label' className="w-full mt-1">
                     <User className="w-4 h-4 mr-2" />
                     <SelectValue placeholder="Select an age group" />
                 </SelectTrigger>

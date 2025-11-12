@@ -43,7 +43,7 @@ export default function AboutPage() {
 
           <h2 className="font-headline">From Science to Serenity: Our Philosophy</h2>
           <p>
-            Our approach is rooted in science and delivered with deep empathy. We synthesize data from pediatric sleep medicine, developmental psychology, and behavioral science, then harness the power of AI to create tools that are both authoritative and intuitive. We saw a gap between clinical research and the practical, real-world needs of parents. Our goal is to bridge that gap, empowering families with evidence-based solutions that provide not just answers, but also understanding and confidence.
+            Our approach is rooted in science and delivered with deep empathy. We synthesize data from pediatric sleep medicine, developmental psychology, and behavioral science, then harness the power of our tools to create solutions that are both authoritative and intuitive. We saw a gap between clinical research and the practical, real-world needs of parents. Our goal is to bridge that gap, empowering families with evidence-based solutions that provide not just answers, but also understanding and confidence.
           </p>
 
           <h2 className="font-headline">A Holistic Approach to Family Sleep</h2>
@@ -54,7 +54,7 @@ export default function AboutPage() {
           <h2 className="font-headline">What We Offer: Your Sleep Toolkit</h2>
           <ul className="list-disc">
               <li><strong>Evidence-Based Tools:</strong> From calculating your baby's ideal wake windows to understanding your own sleep debt, our calculators are built on a foundation of established sleep science to provide reliable, actionable insights.</li>
-              <li><strong>AI-Powered Personalization:</strong> We leverage sophisticated artificial intelligence to deliver tailored analyses and recommendations, moving beyond one-size-fits-all advice to address your unique situation.</li>
+              <li><strong>Personalized Analyses:</strong> We leverage sophisticated tools to deliver tailored analyses and recommendations, moving beyond one-size-fits-all advice to address your unique situation.</li>
               <li><strong>Comprehensive Educational Guides:</strong> Every tool is accompanied by an in-depth guide that demystifies the science, provides practical strategies, and helps you make sense of your results with confidence.</li>
               <li><strong>A Holistic Family Focus:</strong> We recognize that a child's sleep is intrinsically linked to parental well-being. Our resources are designed to support the entire family unit, from newborn to parent.</li>
           </ul>

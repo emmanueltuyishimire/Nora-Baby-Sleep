@@ -1,6 +1,7 @@
 import { Baby } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from 'next';
+import dynamic from "next/dynamic";
 import {
   Accordion,
   AccordionContent,
@@ -15,9 +16,32 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { BabyNapCalculator } from "@/components/baby-nap-calculator";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import JsonLd from "@/components/json-ld";
+import { Skeleton } from "@/components/ui/skeleton";
+
+const BabyNapCalculator = dynamic(
+  () => import('@/components/baby-nap-calculator').then(mod => mod.BabyNapCalculator),
+  { 
+    ssr: false,
+    loading: () => (
+      <Card>
+        <CardHeader>
+          <CardTitle>Plan Your Baby's Naps</CardTitle>
+          <CardDescription>Enter your baby's age and wake-up time to generate a nap schedule.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <Skeleton className="w-1/2 h-8" />
+          <Skeleton className="w-full h-10" />
+           <div className="flex justify-center">
+              <Skeleton className="h-11 w-56" />
+          </div>
+        </CardContent>
+      </Card>
+    )
+  }
+);
+
 
 export const metadata: Metadata = {
   title: "Baby Nap Calculator — Simplify Your Baby’s Nap Schedule",
