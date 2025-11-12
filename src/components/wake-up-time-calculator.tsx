@@ -108,10 +108,10 @@ export function WakeUpTimeCalculator() {
                   name="ageGroup"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Age Group</FormLabel>
+                      <FormLabel id="age-group-label">Age Group</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger aria-labelledby="age-group-label">
                             <User className="w-4 h-4 mr-2" />
                             <SelectValue placeholder="Select an age group" />
                           </SelectTrigger>

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { User, Info } from 'lucide-react';
+import { Label } from '@/components/ui/label';
 
 const bedtimeData = {
   "Newborns (0-3 months)": {
@@ -60,7 +61,7 @@ export function BedtimeByAgeCalculator() {
       </CardHeader>
       <CardContent className="space-y-6">
         <div>
-            <label htmlFor="age-group-select" className="text-sm font-medium">Select Age Group</label>
+            <Label htmlFor="age-group-select">Select Age Group</Label>
             <Select onValueChange={(value: AgeGroup) => setSelectedAge(value)} defaultValue={selectedAge}>
                 <SelectTrigger id="age-group-select" className="w-full mt-1">
                     <User className="w-4 h-4 mr-2" />
@@ -86,7 +87,7 @@ export function BedtimeByAgeCalculator() {
                     <p className="text-3xl font-bold text-primary">{selectedData.totalSleep}</p>
                 </div>
              </div>
-             <div className="p-4 text-left border-l-4 rounded-md bg-muted/50 border-primary">
+             <div className="p-4 text-left border-l-4 rounded-md bg-muted/50 border-primary" role="alert">
                 <div className="flex items-start gap-3">
                     <Info className="w-5 h-5 mt-1 text-primary shrink-0"/>
                     <div>

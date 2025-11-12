@@ -53,7 +53,7 @@ export default function CalculatorsPage() {
                  <ul className="space-y-4">
                     {allTools.map((tool) => (
                        <li key={tool.title} className="p-0 border-b">
-                         <Link href={tool.href} className="block py-3 text-lg transition-colors text-foreground hover:text-primary">
+                         <Link href={tool.href} aria-label={`Go to ${tool.title}`} className="block py-3 text-lg transition-colors text-foreground hover:text-primary">
                            {tool.title}
                          </Link>
                        </li>

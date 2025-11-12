@@ -20,7 +20,7 @@ export function Header() {
         </Link>
         
         <div className="flex items-center gap-4">
-          <nav className="items-center hidden gap-6 text-sm font-medium md:flex">
+          <nav className="items-center hidden gap-6 text-sm font-medium md:flex" aria-label="Main Navigation">
             {navLinks.map(link => (
               <Link key={link.label} href={link.href} className="transition-colors text-muted-foreground hover:text-foreground">
                 {link.label}
@@ -33,7 +33,7 @@ export function Header() {
           <div className="md:hidden">
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="outline" size="icon">
+                <Button variant="outline" size="icon" aria-label="Open mobile menu">
                   <Menu className="w-5 h-5" />
                   <span className="sr-only">Open menu</span>
                 </Button>
