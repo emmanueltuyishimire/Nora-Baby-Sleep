@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useState, useTransition, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -51,11 +51,16 @@ export function JetLagRecoveryCalculator() {
     defaultValues: {
       departureTimezone: 'UTC-5', // e.g., New York (EST)
       arrivalTimezone: 'UTC+1', // e.g., Paris
-      departureDate: format(new Date(), 'yyyy-MM-dd'),
+      departureDate: '', // Set initial value to empty string
       departureTime: '22:00',
       chronotype: 'hummingbird',
     },
   });
+
+  useEffect(() => {
+    // Set the default value for departureDate only on the client side
+    form.setValue('departureDate', format(new Date(), 'yyyy-MM-dd'));
+  }, [form]);
 
   const onSubmit = (data: FormData) => {
     setAdjustmentPlan([]);
