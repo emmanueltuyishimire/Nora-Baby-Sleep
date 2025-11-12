@@ -30,7 +30,7 @@ import { Separator } from '@/components/ui/separator';
 import { Slider } from '@/components/ui/slider';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
-import { getSleepTips } from '@/app/actions';
+import { getSleepTips } from '@/ai/actions';
 import { useToast } from '@/hooks/use-toast';
 import { SleepChart } from './sleep-chart';
 import { SleepTips } from './sleep-tips';
@@ -211,7 +211,7 @@ export function SleepCalculator() {
                     <FormItem>
                       <div className="flex items-center justify-between">
                          <FormLabel>Daily Sleep Target</FormLabel>
-                         <span className="text-lg font-bold text-primary">{targetSleepValue} hours</span>
+                         <span className="text-lg font-bold text-primary">{field.value} hours</span>
                       </div>
                       <FormControl>
                         <Slider
@@ -219,7 +219,7 @@ export function SleepCalculator() {
                           max={currentRecommendation.max}
                           step={0.5}
                           onValueChange={(value) => field.onChange(value[0])}
-                          value={[field.value]}
+                          defaultValue={[field.value]}
                         />
                       </FormControl>
                       <FormMessage />
