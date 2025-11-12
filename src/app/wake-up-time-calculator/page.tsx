@@ -1,7 +1,6 @@
 import { Clock } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from 'next';
-import dynamic from 'next/dynamic';
 import {
   Accordion,
   AccordionContent,
@@ -17,31 +16,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { WakeUpTimeCalculator } from "@/components/wake-up-time-calculator";
 import JsonLd from "@/components/json-ld";
-import { Skeleton } from "@/components/ui/skeleton";
-
-const WakeUpTimeCalculator = dynamic(
-  () => import('@/components/wake-up-time-calculator').then(mod => mod.WakeUpTimeCalculator),
-  { 
-    ssr: false,
-    loading: () => (
-       <Card>
-            <CardHeader>
-                <CardTitle>Plan Your Morning</CardTitle>
-                <CardDescription>Enter your age and planned bedtime to find the best times to wake up.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-                <Skeleton className="h-10 w-full" />
-                <Skeleton className="h-10 w-full" />
-                 <div className="flex justify-center">
-                    <Skeleton className="h-11 w-56" />
-                </div>
-            </CardContent>
-        </Card>
-    )
-  }
-);
-
 
 export const metadata: Metadata = {
   title: "Wake-Up Time Calculator — Find Your Perfect Wake-Up Time",
