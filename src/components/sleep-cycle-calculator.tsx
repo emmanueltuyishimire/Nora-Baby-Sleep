@@ -161,11 +161,6 @@ export function SleepCycleCalculator() {
                         field.onChange(value);
                         setMode(value as CalculationMode);
                         setResults([]);
-                        if(value === 'wakeup') {
-                            form.setValue('time', '23:00');
-                        } else {
-                            form.setValue('time', '07:00');
-                        }
                       }}
                       defaultValue={field.value}
                       className="grid grid-cols-1 md:grid-cols-2 gap-4"
@@ -254,5 +249,3 @@ export function SleepCycleCalculator() {
     </div>
   );
 }
-
-    
