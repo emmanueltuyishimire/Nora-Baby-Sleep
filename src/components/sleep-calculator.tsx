@@ -173,7 +173,7 @@ export function SleepCalculator() {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
             <Card>
               <CardHeader>
-                <CardTitle>Calculate Your Sleep Debt</CardTitle>
+                <CardTitle as="h2">Calculate Your Sleep Debt</CardTitle>
                 <CardDescription>Enter your age group and daily schedule to calculate your sleep debt.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -306,7 +306,7 @@ export function SleepCalculator() {
         {sleepDebt !== null && (
           <Card className="text-center animate-in fade-in-0 duration-500">
             <CardHeader>
-              <CardTitle className="text-2xl">Your Weekly Sleep Debt Is</CardTitle>
+              <CardTitle as="h2" className="text-2xl">Your Weekly Sleep Debt Is</CardTitle>
             </CardHeader>
             <CardContent>
               <p className={`text-6xl font-bold ${sleepDebt > 0 ? 'text-destructive' : 'text-green-600'}`}>

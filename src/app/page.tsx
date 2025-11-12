@@ -107,7 +107,7 @@ export default function Home() {
         </div>
 
         <section className="container max-w-6xl mt-8" aria-labelledby="sleep-duration-tools-heading">
-          <h3 id="sleep-duration-tools-heading" className="mb-8 text-2xl font-bold text-center text-muted-foreground">Sleep Duration & Quality</h3>
+          <h2 id="sleep-duration-tools-heading" className="mb-8 text-2xl font-bold text-center text-muted-foreground">Sleep Duration & Quality</h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {sleepDurationTools.filter(tool => tool.href !== '/sleep-debt-calculator').map((tool) => (
               <section key={tool.href} aria-labelledby={`tool-title-${tool.href.slice(1)}`}>
@@ -117,7 +117,7 @@ export default function Home() {
                         <div className="p-3 mb-4 rounded-full bg-accent">
                         {iconMap[tool.icon]}
                         </div>
-                        <CardTitle as="h2" id={`tool-title-${tool.href.slice(1)}`}>{tool.title}</CardTitle>
+                        <CardTitle as="h3" id={`tool-title-${tool.href.slice(1)}`}>{tool.title}</CardTitle>
                         <CardDescription>{tool.description}</CardDescription>
                     </CardHeader>
                     </Card>
@@ -128,7 +128,7 @@ export default function Home() {
         </section>
 
         <section className="container max-w-6xl mt-16" aria-labelledby="baby-sleep-tools-heading">
-          <h3 id="baby-sleep-tools-heading" className="mb-8 text-2xl font-bold text-center text-muted-foreground">Baby &amp; Child Sleep</h3>
+          <h2 id="baby-sleep-tools-heading" className="mb-8 text-2xl font-bold text-center text-muted-foreground">Baby &amp; Child Sleep</h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {babySleepTools.map((tool) => (
              <section key={tool.href} aria-labelledby={`tool-title-${tool.href.slice(1)}`}>
@@ -138,7 +138,7 @@ export default function Home() {
                         <div className="p-3 mb-4 rounded-full bg-accent">
                         {iconMap[tool.icon]}
                         </div>
-                        <CardTitle as="h2" id={`tool-title-${tool.href.slice(1)}`}>{tool.title}</CardTitle>
+                        <CardTitle as="h3" id={`tool-title-${tool.href.slice(1)}`}>{tool.title}</CardTitle>
                         <CardDescription>{tool.description}</CardDescription>
                     </CardHeader>
                     </Card>
@@ -148,8 +148,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="container max-w-6xl mt-16" aria-labelledby="recovery-tools-heading">
-          <h3 id="recovery-tools-heading" className="mb-8 text-2xl font-bold text-center text-muted-foreground">Recovery, Performance & Health</h3>
+        <section className="container max-w-6xl mt-16" aria_labelledby="recovery-tools-heading">
+          <h2 id="recovery-tools-heading" className="mb-8 text-2xl font-bold text-center text-muted-foreground">Recovery, Performance & Health</h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {recoveryTools.map((tool) => (
              <section key={tool.href} aria-labelledby={`tool-title-${tool.href.slice(1)}`}>
@@ -159,7 +159,7 @@ export default function Home() {
                     <div className="p-3 mb-4 rounded-full bg-accent">
                       {iconMap[tool.icon]}
                     </div>
-                    <CardTitle as="h2" id={`tool-title-${tool.href.slice(1)}`}>{tool.title}</CardTitle>
+                    <CardTitle as="h3" id={`tool-title-${tool.href.slice(1)}`}>{tool.title}</CardTitle>
                     <CardDescription>{tool.description}</CardDescription>
                   </CardHeader>
                 </Card>
@@ -169,8 +169,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="container max-w-6xl mt-16" aria-labelledby="lifestyle-tools-heading">
-          <h3 id="lifestyle-tools-heading" className="mb-8 text-2xl font-bold text-center text-muted-foreground">Lifestyle & Habit Integration</h3>
+        <section className="container max-w-6xl mt-16" aria_labelledby="lifestyle-tools-heading">
+          <h2 id="lifestyle-tools-heading" className="mb-8 text-2xl font-bold text-center text-muted-foreground">Lifestyle & Habit Integration</h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {lifestyleTools.map((tool) => (
               <section key={tool.href} aria-labelledby={`tool-title-${tool.href.slice(1)}`}>
@@ -180,7 +180,7 @@ export default function Home() {
                         <div className="p-3 mb-4 rounded-full bg-accent">
                         {iconMap[tool.icon]}
                         </div>
-                        <CardTitle as="h2" id={`tool-title-${tool.href.slice(1)}`}>{tool.title}</CardTitle>
+                        <CardTitle as="h3" id={`tool-title-${tool.href.slice(1)}`}>{tool.title}</CardTitle>
                         <CardDescription>{tool.description}</CardDescription>
                     </CardHeader>
                     </Card>

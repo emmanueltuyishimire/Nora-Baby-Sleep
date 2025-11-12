@@ -132,7 +132,7 @@ export function JetLagRecoveryCalculator() {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Plan Your Jet Lag Recovery</CardTitle>
+                <CardTitle as="h2">Plan Your Jet Lag Recovery</CardTitle>
                 <CardDescription>Enter your travel details to generate a personalized adjustment plan.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -153,7 +153,7 @@ export function JetLagRecoveryCalculator() {
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <Card>
             <CardHeader>
-              <CardTitle>Plan Your Jet Lag Recovery</CardTitle>
+              <CardTitle as="h2">Plan Your Jet Lag Recovery</CardTitle>
               <CardDescription>Enter your travel details to generate a personalized adjustment plan.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -249,7 +249,7 @@ export function JetLagRecoveryCalculator() {
           <CardHeader>
             <div className="flex items-center justify-center gap-3 text-2xl">
                 <Plane className="w-6 h-6" />
-                <CardTitle>Your {totalDays}-Day Recovery Plan</CardTitle>
+                <CardTitle as="h2">Your {totalDays}-Day Recovery Plan</CardTitle>
             </div>
             <CardDescription className="text-center">Follow this daily guide to shift your body clock and minimize jet lag.</CardDescription>
           </CardHeader>
