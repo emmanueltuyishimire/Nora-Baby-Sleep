@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Skeleton } from './ui/skeleton';
 
 const formSchema = z.object({
   startTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, "Invalid time format"),
@@ -34,13 +35,24 @@ interface Result {
 
 export function NapDurationCalculator() {
   const [results, setResults] = useState<Result[]>([]);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      startTime: '14:00',
+      startTime: format(new Date(), 'HH:mm'),
     },
   });
+  
+  useEffect(() => {
+    form.setValue('startTime', format(new Date(), 'HH:mm'));
+  }, [form]);
+
 
   const onSubmit = (data: FormData) => {
     const [hours, minutes] = data.startTime.split(':').map(Number);
@@ -74,6 +86,23 @@ export function NapDurationCalculator() {
       },
     ]);
   };
+
+  if (!isClient) {
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Plan Your Perfect Nap</CardTitle>
+                <CardDescription>Enter the time you plan to lie down to see your optimal wake-up times.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Skeleton className="h-10 w-full" />
+                 <div className="flex justify-center mt-8">
+                    <Skeleton className="h-11 w-64" />
+                </div>
+            </CardContent>
+        </Card>
+    );
+  }
 
   return (
     <div className="space-y-8">
