@@ -89,21 +89,9 @@ export default function RootLayout({
           <div className="flex flex-col min-h-screen">
             <Header />
             <div className="flex-grow w-full">
-              <div className="container grid grid-cols-12 gap-8 mx-auto">
-                <aside className="hidden col-span-2 py-8 xl:block" role="complementary" aria-label="Left advertisement space">
-                  <div className="sticky top-20 flex flex-col items-center justify-center h-[600px] bg-muted/50 border rounded-lg">
-                     <p className="text-sm text-muted-foreground">Ad Space</p>
-                  </div>
-                </aside>
-                <main className="col-span-12 xl:col-span-8">
+              <main className="container mx-auto">
                   {children}
-                </main>
-                 <aside className="hidden col-span-2 py-8 xl:block" role="complementary" aria-label="Right advertisement space">
-                  <div className="sticky top-20 flex flex-col items-center justify-center h-[600px] bg-muted/50 border rounded-lg">
-                     <p className="text-sm text-muted-foreground">Ad Space</p>
-                  </div>
-                </aside>
-              </div>
+              </main>
             </div>
             <Footer />
           </div>
