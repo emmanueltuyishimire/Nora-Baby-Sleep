@@ -65,7 +65,6 @@ interface Result {
 
 export function SleepCycleCalculator() {
   const [results, setResults] = useState<Result[]>([]);
-  const [mode, setMode] = useState<CalculationMode>('wakeup');
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -90,7 +89,7 @@ export function SleepCycleCalculator() {
     if (data.mode === 'wakeup') {
       // Calculate wake-up times from a set bedtime
       const sleepTime = addMinutes(selectedTime, sleepLatency);
-      for (let i = ageCycles.to; i >= ageCycles.from; i--) {
+      for (let i = ageCycles.from; i <= ageCycles.to; i++) {
         if(i === 0) continue;
         const wakeTime = addMinutes(sleepTime, cycleLength * i);
         newResults.push({
@@ -99,9 +98,10 @@ export function SleepCycleCalculator() {
           cycles: i
         });
       }
+      newResults.reverse(); // Show longer sleep options first
     } else {
       // Calculate bedtimes from a set wake-up time
-      for (let i = ageCycles.to; i >= ageCycles.from; i--) {
+      for (let i = ageCycles.from; i <= ageCycles.to; i++) {
         if(i === 0) continue;
         let bedtime = subMinutes(selectedTime, cycleLength * i);
         bedtime = subMinutes(bedtime, sleepLatency);
@@ -111,6 +111,7 @@ export function SleepCycleCalculator() {
           cycles: i
         });
       }
+      newResults.reverse(); // Show earlier bedtime options first
     }
 
     setResults(newResults);
@@ -156,28 +157,29 @@ export function SleepCycleCalculator() {
                 render={({ field }) => (
                   <FormItem className="space-y-3">
                     <FormLabel>Calculation Goal</FormLabel>
-                    <RadioGroup
-                      onValueChange={(value) => {
-                        field.onChange(value);
-                        setMode(value as CalculationMode);
-                        setResults([]);
-                      }}
-                      defaultValue={field.value}
-                      className="grid grid-cols-1 md:grid-cols-2 gap-4"
-                    >
-                      <FormItem className="flex items-center p-4 border rounded-md space-x-3 space-y-0 has-[:checked]:border-primary">
-                        <FormControl>
-                          <RadioGroupItem value="wakeup" id="wakeup" />
-                        </FormControl>
-                        <FormLabel htmlFor="wakeup" className="font-normal">Find wake-up time from bedtime</FormLabel>
-                      </FormItem>
-                      <FormItem className="flex items-center p-4 border rounded-md space-x-3 space-y-0 has-[:checked]:border-primary">
-                        <FormControl>
-                          <RadioGroupItem value="bedtime" id="bedtime" />
-                        </FormControl>
-                        <FormLabel htmlFor="bedtime" className="font-normal">Find bedtime from wake-up time</FormLabel>
-                      </FormItem>
-                    </RadioGroup>
+                    <FormControl>
+                        <RadioGroup
+                        onValueChange={(value: CalculationMode) => {
+                            field.onChange(value);
+                            setResults([]);
+                        }}
+                        value={field.value}
+                        className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                        >
+                        <FormItem className="flex items-center p-4 border rounded-md space-x-3 space-y-0 has-[:checked]:border-primary">
+                            <FormControl>
+                            <RadioGroupItem value="wakeup" id="wakeup" />
+                            </FormControl>
+                            <FormLabel htmlFor="wakeup" className="font-normal">Find wake-up time from bedtime</FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center p-4 border rounded-md space-x-3 space-y-0 has-[:checked]:border-primary">
+                            <FormControl>
+                            <RadioGroupItem value="bedtime" id="bedtime" />
+                            </FormControl>
+                            <FormLabel htmlFor="bedtime" className="font-normal">Find bedtime from wake-up time</FormLabel>
+                        </FormItem>
+                        </RadioGroup>
+                    </FormControl>
                   </FormItem>
                 )}
               />
@@ -215,12 +217,12 @@ export function SleepCycleCalculator() {
         <Card className="animate-in fade-in-0 duration-500">
           <CardHeader>
             <CardTitle>
-                {mode === 'wakeup' ? "Optimal Wake-up Times" : "Optimal Bedtimes"}
+                {watchedMode === 'wakeup' ? "Optimal Wake-up Times" : "Optimal Bedtimes"}
             </CardTitle>
             <CardDescription>
-                {mode === 'wakeup' 
+                {watchedMode === 'wakeup' 
                 ? "To feel rested, you should try to wake up at one of the following times:"
-                : "To wake up refreshed, you should aim to fall asleep at one of the following times:"
+                : "To wake up refreshed, you should aim to go to bed at one of the following times:"
                 }
             </CardDescription>
           </CardHeader>
