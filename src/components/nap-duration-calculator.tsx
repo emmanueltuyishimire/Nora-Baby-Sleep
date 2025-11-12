@@ -34,31 +34,25 @@ interface Result {
 
 export function NapDurationCalculator() {
   const [results, setResults] = useState<Result[]>([]);
-  const [currentTime, setCurrentTime] = useState('');
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    // Set current time only on the client to avoid hydration mismatch
-    setCurrentTime(format(new Date(), 'HH:mm'));
+    setIsClient(true);
   }, []);
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    values: {
-        startTime: currentTime || '14:00',
-    },
-    // Keep this in sync or it might submit with the wrong value on first load
-    // defaultValues are not updated with `values` prop
     defaultValues: {
-        startTime: '14:00'
-    }
+      startTime: '14:00',
+    },
   });
 
-  // Update default values once current time is available
+  // Update default values once current time is available and component has mounted
   useEffect(() => {
-    if (currentTime) {
-      form.reset({ startTime: currentTime });
+    if (isClient) {
+      form.reset({ startTime: format(new Date(), 'HH:mm') });
     }
-  }, [currentTime, form]);
+  }, [isClient, form]);
 
   const onSubmit = (data: FormData) => {
     const [hours, minutes] = data.startTime.split(':').map(Number);
