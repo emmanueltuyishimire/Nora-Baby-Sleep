@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { SleepCalculator } from "@/components/sleep-calculator";
 import JsonLd from "@/components/json-ld";
 import calculatorLinks from '@/lib/calculator-links';
 import { Bed, Calculator, Percent, Recycle, Clock, Timer, Baby, CalendarDays, ToyBrick, ClipboardList, Hourglass, TrendingUp, BatteryCharging, BrainCircuit, Sunrise, Plane, Coffee, Smartphone } from "lucide-react";
 import React from "react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
 
 const iconMap: { [key: string]: React.ReactNode } = {
   Calculator: <Calculator className="w-8 h-8 text-primary" />,
@@ -30,8 +33,8 @@ const iconMap: { [key: string]: React.ReactNode } = {
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Nora Baby Sleep — AI-Powered Sleep Calculators & Guides",
-  "description": "A comprehensive suite of free, evidence-based sleep calculators and AI-driven educational guides for adults, children, and babies.",
+  "name": "Nora Baby Sleep — Evidence-Based Sleep Calculators & Guides",
+  "description": "A comprehensive suite of free, evidence-based sleep calculators and educational guides for adults, children, and babies.",
   "url": "https://norababysleep.store",
   "mainEntity": {
     "@type": "ItemList",
@@ -69,14 +72,47 @@ export default function Home() {
           <SleepCalculator />
         </div>
 
-        <div className="container max-w-6xl mt-16">
+        <div className="container max-w-3xl mt-16 text-left prose prose-lg">
+          <h2 className="mb-4 text-3xl font-bold text-center font-headline">Understanding Your Sleep Debt</h2>
+          
+          <p>
+            Welcome to the Sleep Debt Calculator, a foundational tool from Nora Baby Sleep designed to help you quantify one of the most critical metrics for your health and well-being: your sleep deficit. Sleep debt, also known as a sleep deficit, is the cumulative effect of not getting enough sleep. Think of it like a financial debt; every hour of sleep you miss is an hour you 'owe' your body. Over time, this debt can accumulate, leading to significant impacts on your physical, mental, and emotional health. This is especially crucial for parents and caregivers, whose sleep is often fragmented. By understanding your sleep debt, you can take proactive steps to 'repay' it and improve your overall wellness. This calculator is your first step towards better sleep hygiene. For a more granular view of your sleep patterns, consider using our <Link href="/sleep-efficiency-calculator">Sleep Efficiency Calculator</Link> to analyze how much of your time in bed is spent in restful sleep, or the <Link href="/ideal-bedtime-calculator">Ideal Bedtime Calculator</Link> to align your schedule with your body's natural rhythms.
+          </p>
+
+          <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">How the Calculator Works</h3>
+          <p>
+            Our Sleep Debt Calculator uses a straightforward, evidence-based formula to determine your sleep deficit over a one-week period. It compares the amount of sleep you actually get against your recommended sleep target, which is personalized based on your selected age group according to guidelines from the American Academy of Sleep Medicine.
+          </p>
+          
+          <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Features of the Sleep Debt Tool</h3>
+          <ul className="pl-6 list-disc">
+            <li><strong>Age-Based Recommendations:</strong> Automatically sets your sleep target based on AASM guidelines for newborns, infants, adults, and more.</li>
+            <li><strong>Personalized Sleep Target:</strong> Adjust your target within the recommended range to fit individual needs.</li>
+            <li><strong>Weekly Data Visualization:</strong> A bar chart instantly shows you your daily sleep hours against your target, making it easy to spot patterns.</li>
+            <li><strong>Personalized Sleep Tips:</strong> Enter your sleep habits to receive actionable advice to help you reduce your sleep debt.</li>
+            <li><strong>Sleep Surplus/Deficit:</strong> The final calculation clearly states whether you have a sleep debt or a surplus for the week.</li>
+          </ul>
+
+          <h3 className="mt-8 mb-4 text-2xl font-bold font-headline">Step-by-Step Instructions</h3>
+          <ol className="pl-6 list-decimal">
+            <li><strong>Select Your Age Group:</strong> Choose the appropriate age range from the dropdown menu to set the recommended sleep target.</li>
+            <li><strong>Adjust Your Goal:</strong> Use the "Daily Sleep Target" slider to fine-tune the number of hours you or your child should ideally sleep per night.</li>
+            <li><strong>Enter Your Schedule:</strong> For each day from Monday to Sunday, enter your typical "Bed Time" and "Wake Time" using the time input fields.</li>
+            <li><strong>Describe Your Habits (Optional):</strong> For personalized advice, briefly describe your pre-sleep routine, sleep environment, or any issues you face in the "Describe Your Sleep Habits" text box.</li>
+            <li><strong>Calculate:</strong> Click the "Calculate Sleep Debt" button.</li>
+            <li><strong>View Your Results:</strong> The tool will display your total weekly sleep debt (or surplus), a chart visualizing your week's sleep, and an option to generate personalized tips.</li>
+          </ol>
+        </div>
+
+
+        <div className="container max-w-6xl mt-24">
           <h2 className="mb-8 text-3xl font-bold text-center font-headline">Explore More Sleep Tools</h2>
         </div>
 
         <div className="container max-w-6xl mt-8">
           <h3 className="mb-8 text-2xl font-bold text-center text-muted-foreground">Sleep Duration & Quality</h3>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {sleepDurationTools.map((tool) => (
+            {sleepDurationTools.filter(tool => tool.href !== '/sleep-debt-calculator').map((tool) => (
               <Link key={tool.title} href={tool.href} className="flex">
                 <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
                   <CardHeader className="items-center text-center">
@@ -116,7 +152,7 @@ export default function Home() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {recoveryTools.map((tool) => (
               <Link key={tool.title} href={tool.href} className="flex">
-                <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
+                <Card className="flex flex-col w-full transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1_iconhover:-translate-y-1">
                   <CardHeader className="items-center text-center">
                     <div className="p-3 mb-4 rounded-full bg-accent">
                       {iconMap[tool.icon]}

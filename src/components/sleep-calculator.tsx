@@ -4,7 +4,7 @@ import { useState, useTransition, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { Clock, HelpCircle, LoaderCircle, User } from 'lucide-react';
+import { Clock, HelpCircle, LoaderCircle, User, Sparkles } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -173,7 +173,7 @@ export function SleepCalculator() {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
             <Card>
               <CardHeader>
-                <CardTitle>Your Weekly Sleep</CardTitle>
+                <CardTitle>Calculate Your Sleep Debt</CardTitle>
                 <CardDescription>Enter your age group and daily schedule to calculate your sleep debt.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -278,7 +278,7 @@ export function SleepCalculator() {
                             <HelpCircle className="w-4 h-4 text-muted-foreground" />
                           </TooltipTrigger>
                           <TooltipContent>
-                            <p className="max-w-xs">Provide details about your pre-sleep routine, sleep environment, or any issues you face. This helps the AI give you better tips.</p>
+                            <p className="max-w-xs">Provide details about your pre-sleep routine, sleep environment, or any issues you face. This helps get better tips.</p>
                           </TooltipContent>
                         </Tooltip>
                       </FormLabel>
@@ -332,7 +332,12 @@ export function SleepCalculator() {
                   <LoaderCircle className="w-5 h-5 mr-2 animate-spin" />
                   Generating...
                 </>
-              ) : "Get Personalized Tips"}
+              ) : (
+                <>
+                  <Sparkles className="w-5 h-5 mr-2" />
+                  Get Personalized Tips
+                </>
+              )}
             </Button>
             
             {(tips.length > 0 || isPending) && <SleepTips tips={tips} isLoading={isPending} />}
