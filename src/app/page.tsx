@@ -58,10 +58,10 @@ export default function Home() {
             <Bed className="w-10 h-10 text-primary" />
           </div>
           <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl font-headline">
-            AI-Powered Sleep Calculators & Guides
+            Evidence-Based Sleep Calculators & Guides
           </h1>
           <p className="max-w-3xl text-lg text-muted-foreground">
-            Explore a complete suite of free, science-backed sleep calculators and AI-driven guides. Take control of your rest, from understanding your sleep debt to optimizing your family's schedule.
+            Explore a complete suite of free, science-backed sleep calculators and insightful guides. Take control of your rest, from understanding your sleep debt to optimizing your family's schedule.
           </p>
         </div>
 
