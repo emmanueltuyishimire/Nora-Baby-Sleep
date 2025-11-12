@@ -1,6 +1,7 @@
 import { Clock } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import {
   Accordion,
   AccordionContent,
@@ -16,8 +17,31 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { WakeUpTimeCalculator } from "@/components/wake-up-time-calculator";
 import JsonLd from "@/components/json-ld";
+import { Skeleton } from "@/components/ui/skeleton";
+
+const WakeUpTimeCalculator = dynamic(
+  () => import('@/components/wake-up-time-calculator').then(mod => mod.WakeUpTimeCalculator),
+  { 
+    ssr: false,
+    loading: () => (
+       <Card>
+            <CardHeader>
+                <CardTitle>Plan Your Morning</CardTitle>
+                <CardDescription>Enter your age and planned bedtime to find the best times to wake up.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                 <div className="flex justify-center">
+                    <Skeleton className="h-11 w-56" />
+                </div>
+            </CardContent>
+        </Card>
+    )
+  }
+);
+
 
 export const metadata: Metadata = {
   title: "Wake-Up Time Calculator — Find Your Perfect Wake-Up Time",
@@ -176,7 +200,7 @@ export default function WakeUpTimeCalculatorPage() {
                   <li>Recommended Wake-Up Time for 5 cycles (7.5 hours of sleep): <strong>6:00 AM</strong>.</li>
                   <li>Recommended Wake-Up Time for 6 cycles (9 hours of sleep): <strong>7:30 AM</strong>.</li>
               </ul>
-              <p className="mt-2">This helps the user pick a wake-up time that fits their schedule while maximizing the chance of waking up feeling energized.</p>
+              <p className="mt-2">This helps the user pick a wake-up time that fits their schedule while maximizing the chance of waking up energized.</p>
             </CardContent>
           </Card>
 
